@@ -1,7 +1,7 @@
 <!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Derecho · Temas 1 a 14</title>
 <link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel=stylesheet>
-<meta name=color-scheme content="light dark"><meta name=theme-color content="#F7F6F2"><script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><style id="tokens">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel=stylesheet>
+<meta name=color-scheme content="light dark"><meta name=theme-color content="#E3DFD3"><script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><style id="tokens">
 :root{
   /* Atelier · color: papel, tinta y un gris */
   --papel:#FFFFFF; --bruma:#EFEEE9; --tinta:#000000; --gris:#2B2A26; --filete:rgba(13,12,11,.5);
@@ -125,12 +125,173 @@ html.doc section:not(.sl),html.doc #pv,html.doc #nx,html.doc #ct,html.doc #bar,h
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root,:root:not([data-theme=light]),:root[data-theme]{color-scheme:light;--papel:#fff;--bruma:#F1F0EB;--tinta:#000;--gris:#2B2A26;--filete:rgba(0,0,0,.5);--ok:#0A4D24;--aviso:#5E3400;--error:#8A0F07;--n:#002F9E;--p:#004F47;--o:#3E0F8F;--tinte-c:14%;--tinte-x:16%}html,body{height:auto!important;background:#fff!important}body{padding:0!important;font-size:9pt;line-height:1.35}.sl{display:flex!important;position:static!important;inset:auto!important;overflow:visible!important;padding:.5em 0!important}section:not(.sl),#tabs,#ft,#bar,#rt,.id,.skip{display:none!important}body.pv .sl{display:none!important}body.pv section.on{display:flex!important;position:static!important;overflow:visible!important}.a{opacity:1!important;animation:none!important}.c,.dt{break-inside:avoid}.g{grid-template-columns:1fr 1fr}h2{break-after:avoid}a{color:inherit;text-decoration:none}body.rc .z:not(.r){background:none!important;color:inherit!important}body.rc .x.z:not(.r){color:var(--tinta)!important;border-color:color-mix(in srgb,var(--c,var(--gris)) 55%,transparent)!important}body.tr .c:not(.t)>:not(h3){display:block!important}body.norf .rfs{display:none!important}[hidden]{display:none!important}}
 </style>
 
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 24 40"><path fill="currentColor" d="M12 0c1 9 9.5 13 9.5 24.5S17 34 12 40C7 34 2.5 30.5 2.5 24.5S11 9 12 0z"/></symbol></svg><a class=skip id=sk href="#">Saltar al contenido</a>
-<div id=tabs><svg class="marca" viewBox="0 0 24 40" role="img" aria-label="Marca"><use href="#m"/></svg><button data-t=0>Índice</button><button data-t=1>T1</button><button data-t=2>T2</button><button data-t=3>T3</button><button data-t=4>T4</button><button data-t=5>T5</button><button data-t=6>T6</button><button data-t=7>T7</button><button data-t=8>T8</button><button data-t=9>T9</button><button data-t=10>T10</button><button data-t=11>T11</button><button data-t=12>T12</button><button data-t=13>T13</button><button data-t=14>T14</button><button data-t=15>Cruces INE</button><button data-t=16>★ Mando</button><button data-t=17>Cifras</button><button data-t=18>Explicar</button><button data-t=19>Comparar</button><button data-t=20>Trampas</button><button data-t=21>Normas</button></div>
+<style id="verba">
+/* ===== VERBA × Aula Editorial ===== */
+:root{
+ --serif:"Plus Jakarta Sans",system-ui,sans-serif;--titulo:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media screen{
+:root{
+ --canvas:#E3DFD3;--ivory:#F6F5F0;--inner:#ECE9DF;--papel:#F6F5F0;--bruma:#ECE9DF;--tinta:#191919;--gris:#4A4843;--filete:#6B675F;--borde:#B8B4A9;
+ --ok:#14532D;--aviso:#7A5212;--error:#8A1C1C;--n:#2F5F96;--p:#7A5212;--o:#9A4455;--d:#2F6B55;--s:#702420;--t:#A04024;--i:#0B4646;--acento:#A04024;--foco:#1F4E8C;
+ --n-bg:#EBF1F6;--p-bg:#F7EAD1;--o-bg:#F7ECEC;--d-bg:#E7F0EA;--s-bg:#E8D5D5;--t-bg:#F4E2DC;--i-bg:#DFECEA;--ok-bg:#D8EFE0;--bad-bg:#F8DADA;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#1A0E11;--ivory:#261216;--inner:#361B21;--papel:#261216;--bruma:#361B21;--tinta:#F6F5F0;--gris:#D9CFD1;--filete:#9C868B;--borde:#6E525A;--ok:#8FD0B5;--aviso:#E4A84D;--error:#FFB4AB;--n:#A9C4E6;--p:#E4A84D;--o:#EDB2BB;--d:#8FD0B5;--s:#FFB4AB;--t:#F0A080;--i:#8FDADA;--acento:#E58A68;--foco:#F6F5F0;--n-bg:#1F2A3C;--p-bg:#3A2A14;--o-bg:#45222C;--d-bg:#16332A;--s-bg:#4A1C1C;--t-bg:#46231A;--i-bg:#0E3434;--ok-bg:#16332A;--bad-bg:#4A1C1C;}}
+:root[data-theme="dark"]{--canvas:#1A0E11;--ivory:#261216;--inner:#361B21;--papel:#261216;--bruma:#361B21;--tinta:#F6F5F0;--gris:#D9CFD1;--filete:#9C868B;--borde:#6E525A;--ok:#8FD0B5;--aviso:#E4A84D;--error:#FFB4AB;--n:#A9C4E6;--p:#E4A84D;--o:#EDB2BB;--d:#8FD0B5;--s:#FFB4AB;--t:#F0A080;--i:#8FDADA;--acento:#E58A68;--foco:#F6F5F0;--n-bg:#1F2A3C;--p-bg:#3A2A14;--o-bg:#45222C;--d-bg:#16332A;--s-bg:#4A1C1C;--t-bg:#46231A;--i-bg:#0E3434;--ok-bg:#16332A;--bad-bg:#4A1C1C;}
+:root{--et:max(13px,.8em);--alto-tabs:3.8rem;--alto-ft:3.6rem}
+
+body{background:var(--canvas);font:400 clamp(16px,1.15vw,19px)/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+html{background:var(--canvas)}
+b,strong{font-weight:700;font-style:normal}
+small,kbd,#rt button small{font-size:max(13px,.85em)}
+a{text-underline-offset:3px}
+:focus-visible,input:focus-visible,.area:focus-visible{outline:3px solid var(--foco);outline-offset:3px;box-shadow:none}
+
+/* panel de diapositiva */
+section{inset:calc(var(--alto-tabs) + var(--sat) + .75rem) clamp(.5rem,2vw,1.75rem) calc(var(--alto-ft) + var(--sab) + .75rem);background:var(--ivory);border:1px solid var(--borde);border-radius:28px;padding:1.5rem clamp(1rem,4vw,3.5rem)}
+html:not(.doc) section{padding-bottom:3rem}
+h2,.big{font-family:var(--titulo);font-style:normal;font-weight:700;letter-spacing:0}
+h2{font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.2}
+section>.k:first-child{font-weight:600;font-size:max(13px,.8em);letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+.gh,.dt caption,.dt>table>caption{font-family:var(--titulo);font-style:normal;font-weight:700}
+
+/* portada: VERBA oscuro */
+section[data-t="0"]{--canvas:#1A0E11;--ivory:#261216;--inner:#361B21;--papel:#261216;--bruma:#361B21;--tinta:#F6F5F0;--gris:#D9CFD1;--filete:#9C868B;--borde:#6E525A;--ok:#8FD0B5;--aviso:#E4A84D;--error:#FFB4AB;--n:#A9C4E6;--p:#E4A84D;--o:#EDB2BB;--d:#8FD0B5;--s:#FFB4AB;--t:#F0A080;--i:#8FDADA;--acento:#E58A68;--foco:#F6F5F0;--n-bg:#1F2A3C;--p-bg:#3A2A14;--o-bg:#45222C;--d-bg:#16332A;--s-bg:#4A1C1C;--t-bg:#46231A;--i-bg:#0E3434;--ok-bg:#16332A;--bad-bg:#4A1C1C; color:var(--tinta);background:#361B21 linear-gradient(145deg,#261216 0%,#361B21 50%,#0B4646 100%)}
+section[data-t="0"]>h2{font-style:italic;font-weight:400;font-size:clamp(2.4rem,6vw,4rem)}
+
+/* tarjetas */
+.c{--bg:var(--inner)}
+.n{--bg:var(--n-bg)}.p{--bg:var(--p-bg)}.o{--bg:var(--o-bg)}.d{--bg:var(--d-bg)}.s{--bg:var(--s-bg)}.t{--bg:var(--t-bg)}.i{--bg:var(--i-bg)}
+.c{border:1px solid var(--borde);border-left:8px solid var(--c,var(--filete));border-radius:18px;background:var(--bg);padding:.9rem 1.15rem}
+.c.t{border:2px dashed var(--t);border-left-width:8px}
+.rfs .c{border-left-style:dashed}
+.c h3{font:700 1.2em/1.25 var(--titulo)}
+.c small{color:var(--gris)}
+[data-go]:hover{background:var(--bruma);border-color:var(--c,var(--tinta))}
+button[data-go]:hover{background:var(--inner)}
+.f>div{border-top-color:var(--c,var(--filete))}.f b{font-family:var(--titulo);font-size:1.15em}
+.x{border:1.5px solid var(--c,var(--filete));border-radius:999px;background:var(--bg,var(--ivory));font-weight:600;padding:.15em .75em}
+.x.rf{background:none}
+.lb[class],[data-lb]::before{font-family:var(--mono)}
+
+/* tablas */
+section>*,#cf>*{flex-shrink:0}
+th,td{padding:.65rem .75rem;border-bottom:1px solid var(--borde)}
+th{background:var(--inner);color:var(--gris);font:600 var(--et)/1.35 var(--serif);border-bottom:3px solid var(--c,var(--filete))}
+caption{font-size:var(--et)}
+
+/* barras */
+#tabs,#ft{background:var(--ivory);border-color:var(--borde)}
+#tabs{height:calc(var(--alto-tabs) + var(--sat))}
+#tabs .marca,#tools{background:var(--ivory)}
+#ft{height:calc(var(--alto-ft) + var(--sab));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#ft>*{flex:none}
+#bar{bottom:calc(var(--alto-ft) + var(--sab));height:4px;background:var(--acento);z-index:4}
+button{min-height:44px;min-width:44px;font:600 var(--et)/1.2 var(--serif);letter-spacing:0;border-radius:999px;padding:.4rem .9rem}
+button:hover{background:var(--inner)}
+#tabs button.on{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+button.on{border-color:var(--tinta)}
+button.x{min-height:44px;border:1.5px solid var(--c,var(--filete));color:var(--tinta);border-radius:12px;background:var(--bg,var(--ivory))}
+button[data-c].on{background:var(--tinta);color:var(--papel)}
+#th,#pr,#dm{border:1.5px solid var(--filete);border-radius:12px}
+#dm.on,#th.on{background:var(--tinta);color:var(--papel)}
+.onda{display:none}
+#ft .x{min-height:44px;font-size:var(--et);background:var(--bg);border:1.5px solid var(--c);border-radius:999px;padding:0 .8rem}
+#ft .x.rf{border:1.5px dashed var(--c);background:none}
+#ft .x.on{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c);text-decoration:underline}
+#ft .x.rf.on{background:var(--i-bg)}
+.skip{background:var(--tinta);color:var(--papel);border-radius:8px}
+
+/* campos */
+input,.area{min-height:44px;background:var(--ivory);border:1.5px solid var(--filete);border-radius:12px;padding:.5rem .75rem}
+#q{font-size:var(--et)}
+
+/* ejercicios y estados */
+.op{min-height:44px;border:1.5px solid var(--filete);border-radius:12px;background:var(--ivory);font:600 1rem/1.4 var(--serif)}
+.op.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.op.ko{background:var(--bad-bg);border-color:var(--error);color:var(--error);text-decoration:line-through}
+.op.dim{color:var(--gris)}
+#rt{bottom:calc(var(--alto-ft) + var(--sab) + .6rem);border:1px solid var(--borde);border-radius:18px}
+#rt button{border-radius:12px;background:var(--bg);color:var(--c)}
+#rt button.sg{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.hm{grid-template-columns:repeat(auto-fill,minmax(4.8em,1fr))}
+.hm div{min-height:44px;border-radius:12px;background:var(--ivory)}
+.hm [data-m="1"]{background:var(--p-bg)}
+.hm [data-m="2"],.hm [data-m="3"],.hm [data-m="4"]{background:var(--ok-bg)}
+.hm [data-m="3"]{border-width:2px}.hm [data-m="4"]{border-width:3px}
+.id{font-size:13px;display:inline-block;padding:.25rem .3rem}
+
+/* modo documento */
+html.doc body{padding:calc(var(--alto-tabs) + var(--sat) + .25rem) 0 calc(var(--alto-ft) + var(--sab) + .5rem)}
+html.doc .sl{margin:1rem clamp(.5rem,2vw,1.75rem);padding:1.5rem clamp(1rem,4vw,3.5rem);scroll-margin-top:calc(var(--alto-tabs) + 1rem)}
+
+@media (max-width:700px){#tools{position:static;margin-left:.5rem;padding:0 .75rem 0 0}section{border-radius:18px}#rt{gap:.2rem;padding:.3rem}#rt button{padding:.3rem .6rem}.dt{overflow-x:auto}}
+}
+@media screen and (min-width:701px){
+#tabs{flex-wrap:wrap;height:auto;overflow:visible;padding:.4rem 1.5vw;row-gap:.25rem;column-gap:.15rem}
+#tabs .marca{position:static}#tools{position:static;padding:0}
+#tabs>button{padding:.35rem .6rem}
+}
+@media print{h2,.c h3{font-family:var(--titulo)}}
+</style>
+<style id="verba-a11y">
+main{display:contents}
+/* la categoría se lee, no solo se ve en color */
+.lb:not([hidden]){display:block;font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--c,var(--tinta));margin:0 0 .25rem}
+h3[data-lb]::before,caption[data-lb]::before{content:attr(data-lb) " · ";font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.x[data-lb]::after{content:" · " attr(data-lb);font:400 13px var(--mono)}
+.solo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.rc .z[tabindex]{display:inline-block;min-width:44px;min-height:24px}
+@media screen{
+body{line-height:1.65}
+#rt.on~*{}html:not(.doc) section:not([data-t="0"]){padding-bottom:6rem}
+/* zoom 200-400 %: sin barras fijas, todo fluye */
+@media (max-height:500px),(max-width:360px){
+html,body{height:auto}
+#tabs,#ft{position:static;height:auto;flex-wrap:wrap;overflow:visible}
+#tools{position:static;flex:1 1 100%;min-width:0;flex-wrap:wrap;margin-left:0;padding:0}
+#q{width:100%;max-width:15em}
+#bar{display:none}
+html:not(.doc) section{position:static;margin:.5rem;overflow:visible}
+#rt{position:static;flex-wrap:wrap;margin:.5rem}
+}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.a{animation:none!important;opacity:1}}
+@media (forced-colors:active){.op,.hm div,input,textarea{border:1px solid ButtonText}#bar{background:Highlight}}
+</style>
+<style id="verba-menu">
+@media screen{
+a.id,main a[href]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+a.id{display:flex;width:max-content;float:right;clear:both}
+main .x[data-go],main .x[data-a],main td.cv,input,textarea,.hm div,[data-go]{min-height:44px;min-width:44px}
+body.rc .z[tabindex="0"]{min-height:44px;vertical-align:middle}
+#ct{white-space:nowrap}
+}
+#mn{display:none}
+@media screen and (max-width:700px), screen and (max-height:500px){
+#mn{display:inline-flex;align-items:center;margin-left:auto;flex:none;border:1.5px solid var(--filete);color:var(--tinta);border-radius:12px}
+#tabs{flex-wrap:wrap;overflow:visible;padding:.35rem .75rem}
+#tabs .marca{position:static}
+body:not(.menu) #tabs>:not(.marca,#mn),body:not(.menu) #ft>:not(#pv,#ct,#nx){display:none}
+body.menu #tabs{max-height:100vh;overflow:auto;z-index:15}
+body.menu #tools{position:static;flex:1 1 100%;flex-wrap:wrap;margin:0;padding:0}
+body.menu #ft{flex-wrap:wrap}
+}
+@media screen and (max-width:700px) and (min-height:501px){
+#tabs{height:auto}
+body.menu #tabs{max-height:calc(100dvh - var(--alto-ft) - 1rem)}
+body.menu #ft{height:auto;max-height:40dvh;overflow:auto;z-index:16}
+body.menu #tabs{max-height:55dvh}
+body.menu #rt{display:none}
+}
+</style>
+<style id="verba-logo">.marca svg{display:block}#tabs .marca{width:auto;padding:0 .6rem 0 0}</style>
+<body><a class=skip id=sk href="#">Saltar al contenido</a>
+<div id=tabs><span class="marca" role="img" aria-label="Águila con las alas abiertas"><svg viewBox="0 0 89 55" width="32" height="19.8" aria-hidden="true" fill="currentColor"><path d="M39 21Q21 24 0 0Q0 14 13 21L5 21Q8 34 21 34L13 34Q21 47 39 42Z"/><g transform="matrix(-1 0 0 1 89 0)"><path d="M39 21Q21 24 0 0Q0 14 13 21L5 21Q8 34 21 34L13 34Q21 47 39 42Z"/></g><circle cx="44.5" cy="21" r="6.5"/><path d="M38 21H51V42L55 55L44.5 50L34 55L38 42Z"/></svg></span><button data-t=0>Índice</button><button data-t=1>T1</button><button data-t=2>T2</button><button data-t=3>T3</button><button data-t=4>T4</button><button data-t=5>T5</button><button data-t=6>T6</button><button data-t=7>T7</button><button data-t=8>T8</button><button data-t=9>T9</button><button data-t=10>T10</button><button data-t=11>T11</button><button data-t=12>T12</button><button data-t=13>T13</button><button data-t=14>T14</button><button data-t=15>Cruces INE</button><button data-t=16>★ Mando</button><button data-t=17>Cifras</button><button data-t=18>Explicar</button><button data-t=19>Comparar</button><button data-t=20>Trampas</button><button data-t=21>Normas</button></div>
 <div id=bar></div>
 <div id=ft><button id=pv>‹</button><span id=ct role=status></span><button id=nx>›</button><span class="x n">norma</span><span class="x p">plazo</span><span class="x o">órgano</span><span class="x d">derecho</span><span class="x s">sanción</span><span class="x t">trampa</span><span class="x i">INE</span><span class="x i rf">cruces INE</span></div>
 
-<section data-t=0><p class=k>CSE INE A1 · Derecho</p><h2>Temas 1 a 14</h2><p>Esquemas animados con colores semánticos. Contrasta la vigencia con el BOE antes del examen.</p><div class=g>
+<main id=main><section data-t=0><p class=k>CSE INE A1 · Derecho</p><h2>Temas 1 a 14</h2><p>Esquemas animados con colores semánticos. Contrasta la vigencia con el BOE antes del examen.</p><div class=g>
 <div class=c data-go=1><h3>T1 · La Constitución Española</h3>9 diapositivas</div>
 <div class=c data-go=10><h3>T2 · La Corona. Las Cortes Generales</h3>7 diapositivas</div>
 <div class=c data-go=17><h3>T3 · El Gobierno y la Administración Pública</h3>6 diapositivas</div>
@@ -424,7 +585,7 @@ html.doc section:not(.sl),html.doc #pv,html.doc #nx,html.doc #ct,html.doc #bar,h
 <section data-t=19 id=vm><h2>Comparar</h2><p class=k>Capa de estudio derivada del deck: cada fila cita su tarjeta de origen y no sustituye al texto de la norma.</p><div class="dt"><table class="o"><caption>Órganos de coordinación (T8)</caption><tr><th scope="col">Órgano</th><th scope="col">Quién</th><th scope="col">Tipo</th><th scope="col">Preside</th><th scope="col">Función</th><th scope="col">Fuente</th></tr><tr><td>Consejo Superior (37-39)</td><td>Sociedad civil</td><td>consultivo</td><td>el Ministro (vicepresidente: Presidente del INE)</td><td>dictamina los proyectos de fines estatales y el anteproyecto del PEN</td><td><a href="#T8.3.c3">T8.3.c3</a></td></tr><tr><td>Comité Interterritorial (42-43)</td><td>Estado y CCAA</td><td>coordinación vertical</td><td>el Presidente del INE</td><td>—</td><td><a href="#T8.3.c4">T8.3.c4</a></td></tr><tr><td>Comisión Interministerial (36)</td><td>INE y Ministerios</td><td>coordinación horizontal</td><td>el Presidente del INE</td><td>—</td><td><a href="#T8.3.c5">T8.3.c5</a></td></tr></table></div><div class="dt"><table class="n"><caption>Principios: cuántos y cuáles</caption><tr><th scope="col">Norma</th><th scope="col">Cuántos</th><th scope="col">Cuáles</th><th scope="col">Fuente</th></tr><tr><td>Ley 12/1989 (4.2)</td><td>nueve</td><td>Independencia profesional · Imparcialidad · Objetividad · Fiabilidad · Secreto estadístico · Rentabilidad · Transparencia · Especialidad · Proporcionalidad</td><td><a href="#T8.1.c1">T8.1.c1</a></td></tr><tr><td>Reg. 223/2009 (2)</td><td>seis</td><td>Independencia profesional · Imparcialidad · Objetividad · Fiabilidad · Secreto estadístico · Rentabilidad</td><td><a href="#T10.1.c4">T10.1.c4</a></td></tr><tr><td>RGPD (5)</td><td>siete</td><td>Licitud, lealtad y transparencia · Limitación de la finalidad · Minimización · Exactitud · Limitación del plazo · Integridad y confidencialidad · Responsabilidad proactiva</td><td><a href="#T9.1.c2">T9.1.c2</a></td></tr><tr><td>Gobierno abierto</td><td>cuatro</td><td>Transparencia · Participación · Colaboración · Rendición de cuentas</td><td><a href="#T13.1.c2">T13.1.c2</a></td></tr><tr><td>ENS (5)</td><td>siete (con el RD 3/2010 eran 6)</td><td>seguridad integral · gestión de riesgos · prevención, detección, respuesta y conservación · líneas de defensa · vigilancia continua · reevaluación periódica · diferenciación de responsabilidades</td><td><a href="#T14.2.c3">T14.2.c3</a></td></tr></table></div><div class="dt"><table class="d"><caption>Derechos: LO 3/2018, RGPD y restricción por estadística</caption><tr><th scope="col">Derecho</th><th scope="col">LO 3/2018</th><th scope="col">RGPD</th><th scope="col">89.2 RGPD (finalidad estadística)</th><th scope="col">25.3 LO (secreto estadístico)</th><th scope="col">Fuente</th></tr><tr><td>Acceso</td><td>13</td><td>15</td><td>sí</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr><tr><td>Rectificación</td><td>14</td><td>16</td><td>sí</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr><tr><td>Supresión</td><td>15</td><td>17</td><td>no</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr><tr><td>Limitación</td><td>16</td><td>18</td><td>sí</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr><tr><td>Portabilidad</td><td>17</td><td>20</td><td>no</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr><tr><td>Oposición y decisiones automatizadas</td><td>18</td><td>21-22</td><td>21 sí · 22 no</td><td>sí</td><td><a href="#T9.1.c4">T9.1.c4</a> <a href="#T9.2.c1">T9.2.c1</a></td></tr></table></div><div class="dt"><table class="s"><caption>Sanciones en tres normas</caption><tr><th scope="col">Gravedad</th><th scope="col">Ley 12/1989 (multa · prescribe infracción · sanción)</th><th scope="col">LO 3/2018 (multa máxima · prescribe)</th><th scope="col">Ley 19/2013, art. 30</th><th scope="col">Fuente</th></tr><tr><td>Leve</td><td>60,11 a 300,51 € · 6 meses · 1 año</td><td>— · 1 año</td><td>Amonestación</td><td><a href="#T8.4.t1">T8.4.t1</a> <a href="#T9.2.t1">T9.2.t1</a> <a href="#T13.2.t1">T13.2.t1</a></td></tr><tr><td>Grave</td><td>300,52 a 3.005,06 € · 2 años · 2 años</td><td>10 M€ o 2% · 2 años</td><td>Declaración de incumplimiento en el BOE y pérdida de la indemnización por cese</td><td><a href="#T8.4.t1">T8.4.t1</a> <a href="#T9.2.t1">T9.2.t1</a> <a href="#T13.2.t1">T13.2.t1</a></td></tr><tr><td>Muy grave</td><td>3.005,07 a 30.050,61 € · 3 años · 3 años</td><td>20 M€ o 4% de la facturación global · 3 años</td><td>Lo anterior, destitución e inhabilitación de 5 a 10 años para altos cargos</td><td><a href="#T8.4.t1">T8.4.t1</a> <a href="#T9.2.t1">T9.2.t1</a> <a href="#T13.2.t1">T13.2.t1</a></td></tr></table></div><div class="dt"><table class="p"><caption>¿Ante quién y en cuánto tiempo?</caption><tr><th scope="col">Supuesto</th><th scope="col">Ante quién</th><th scope="col">Plazo</th><th scope="col">Fuente</th></tr><tr><td>Derechos de protección de datos</td><td>el responsable; si no responde, reclamación ante la AEPD</td><td>1 mes, prorrogable 2 meses; silencio estimatorio a los 6 meses (64.1)</td><td><a href="#T9.1.c5">T9.1.c5</a></td></tr><tr><td>Acceso a la información pública</td><td>reclamación potestativa ante el CTBG (24), previa a lo contencioso</td><td>resolución en 1 mes (+1 ampliable)</td><td><a href="#T13.2.c2">T13.2.c2</a></td></tr><tr><td>Rectificación del censo</td><td>Delegación Provincial, fuera de proceso · OCE, en proceso · juez contencioso</td><td>5 días · 3 días · recurso 5 días · sentencia 5 días</td><td><a href="#T11.2.c2">T11.2.c2</a></td></tr><tr><td>Resoluciones de la OCE (30.f)</td><td>agotan la vía administrativa</td><td>—</td><td><a href="#T11.1.c3">T11.1.c3</a></td></tr><tr><td>Actos del INE (31)</td><td>alzada ante el Ministro; en materia técnica o de secreto, el Presidente agota la vía</td><td>—</td><td><a href="#T8.3.c1">T8.3.c1</a></td></tr><tr><td>Notificación electrónica</td><td>—</td><td>rechazada a los 10 días naturales (43.2)</td><td><a href="#T14.1.c4">T14.1.c4</a></td></tr></table></div></section>
 <section data-t=20 id=vt></section>
 <section data-t=21 id=vn><h2>Normas</h2><p class=k>Capa de estudio derivada del deck: cada fila cita su tarjeta de origen y no sustituye al texto de la norma.</p><div class="dt"><table class="n"><caption>Línea temporal de normas</caption><tr><th scope="col">Fecha</th><th scope="col">Hecho</th><th scope="col">Contrastado con BOE/EUR-Lex</th><th scope="col">Fuente</th></tr><tr><td>2009</td><td>223/2009: marco general</td><td></td><td><a href="#T10.2.c6">T10.2.c6</a></td></tr><tr><td>2010</td><td>RD 4/2010: ENI</td><td></td><td><a href="#T14.2.c2">T14.2.c2</a></td></tr><tr><td>2021</td><td>LO 8/2021: la violencia incluye a hijos e hijas (violencia vicaria)</td><td></td><td><a href="#T12.2.c1">T12.2.c1</a></td></tr><tr><td>2022</td><td>Ley 13/2022: redefine los principios (4.3-4.11)</td><td>☐ ____</td><td><a href="#T8.1.c1">T8.1.c1</a></td></tr><tr><td>2022</td><td>RD 311/2022: ENS</td><td>☐ ____</td><td><a href="#T14.2.c3">T14.2.c3</a></td></tr><tr><td>2022</td><td>RD 803/2022: Estatuto del INE</td><td>☐ ____</td><td><a href="#T8.3.c2">T8.3.c2</a></td></tr><tr><td>2023</td><td>Ley 11/2023: el apercibimiento pasa a medida correctiva</td><td>☐ ____</td><td><a href="#T9.2.c3">T9.2.c3</a></td></tr><tr><td>2024</td><td>LO 2/2024 en vigor 22-8-2024: ningún sexo supera el 60% ni baja del 40%</td><td>☐ ____</td><td><a href="#T12.1.c3">T12.1.c3</a></td></tr><tr><td>2024</td><td>RD 1225/2024 de 3 de diciembre: PEN 2025-2028</td><td>☐ ____</td><td><a href="#T8.1.c2">T8.1.c2</a></td></tr><tr><td>2024</td><td>Reforma 2024/3018, desde 26-12-2024: datos en posesión privada</td><td>☐ ____</td><td><a href="#T10.2.c4">T10.2.c4</a></td></tr><tr><td>2024</td><td>RD 615/2024 deroga el RD 919/2014 (CTBG)</td><td>☐ ____</td><td><a href="#T13.2.c3">T13.2.c3</a></td></tr><tr><td>2024</td><td>RD 1125/2024 deroga el RD 806/2014 (gobernanza TIC)</td><td>☐ ____</td><td><a href="#T14.1.c1">T14.1.c1</a></td></tr><tr><td>2025</td><td>Estrategia Estatal LGTBI 2025-2028 (art. 10), cuatrienal</td><td>☐ ____</td><td><a href="#T12.2.c4">T12.2.c4</a></td></tr><tr><td>2026</td><td>Reglamento (UE) 2025/2458: vigente desde 1-1-2026</td><td>☐ ____</td><td><a href="#T10.2.c5">T10.2.c5</a></td></tr><tr><td>2028</td><td>2025/2458 aplicable desde 1-1-2028</td><td>☐ ____</td><td><a href="#T10.2.c5">T10.2.c5</a></td></tr><tr><td>2031</td><td>Censo decenal: primera fecha 31-12-2031</td><td>☐ ____</td><td><a href="#T10.2.c5">T10.2.c5</a></td></tr></table></div></section>
-<template id=t-cf><h3 class=k>Cifras clave · curadas (T8–T14)</h3><div class="dt"><table class="p"><caption>Plazos</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>PEN (arts. 8-9)</td><td>Real Decreto · 4 años</td><td><a href="#T8.1.c2">T8.1.c2</a></td></tr><tr><td>Consulta pública, personas físicas</td><td>25 años desde la muerte · 50 desde la obtención si se ignora</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Consulta pública, legítimo interés</td><td>al menos 25 años desde la recepción</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Consulta pública, personas jurídicas</td><td>nunca menos de 15 años</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Prescripción Ley 12/1989 (infracción · sanción)</td><td>leve 6 meses · 1 año; grave 2 años · 2 años; muy grave 3 años · 3 años</td><td><a href="#T8.4.t1">T8.4.t1</a></td></tr><tr><td>Ejercicio de derechos (RGPD)</td><td>1 mes, prorrogable 2 meses si es compleja; silencio estimatorio a los 6 meses (64.1)</td><td><a href="#T9.1.c5">T9.1.c5</a></td></tr><tr><td>Prescripción LO 3/2018</td><td>muy grave 3 años · grave 2 años · leve 1 año</td><td><a href="#T9.2.t1">T9.2.t1</a></td></tr><tr><td>AEPD, procedimiento sancionador</td><td>12 meses</td><td><a href="#T9.2.c3">T9.2.c3</a></td></tr><tr><td>Reforma 2024/3018</td><td>sin acuerdo en 3 meses: segunda solicitud o decisión de la Comisión</td><td><a href="#T10.2.c4">T10.2.c4</a></td></tr><tr><td>Censo, cierre para cada elección</td><td>día 1.º del 2.º mes anterior a la convocatoria (39.1)</td><td><a href="#T11.2.c1">T11.2.c1</a></td></tr><tr><td>Censo, actualización</td><td>cada mes (34)</td><td><a href="#T11.2.c1">T11.2.c1</a></td></tr><tr><td>Rectificación del censo</td><td>reclamación 5 días (Delegación Provincial, fuera de proceso) o 3 días (OCE, en proceso); recurso contencioso 5 días; sentencia 5 días</td><td><a href="#T11.2.c2">T11.2.c2</a></td></tr><tr><td>Copias del censo</td><td>2 días siguientes a la proclamación</td><td><a href="#T11.2.c5">T11.2.c5</a></td></tr><tr><td>Padrón, extranjeros sin residencia de larga duración</td><td>renovación cada 2 años</td><td><a href="#T11.2.c3">T11.2.c3</a></td></tr><tr><td>Acceso a la información pública</td><td>resolución en 1 mes (+1 ampliable)</td><td><a href="#T13.2.c2">T13.2.c2</a></td></tr><tr><td>Notificación electrónica rechazada</td><td>a los 10 días naturales (43.2)</td><td><a href="#T14.1.c4">T14.1.c4</a></td></tr><tr><td>Sexo registral (Ley 4/2023)</td><td>12 a 14 años: decisión judicial · 14 a 16: consentimiento de la representación legal · desde 16: Registro Civil; confirmación en 4 meses</td><td><a href="#T12.2.c3">T12.2.c3</a></td></tr><tr><td>Permiso de nacimiento</td><td>16 semanas iguales, individuales e intransferibles</td><td><a href="#T12.2.c5">T12.2.c5</a></td></tr><tr><td>Inhabilitación (muy graves)</td><td>de 5 a 10 años</td><td><a href="#T13.2.t1">T13.2.t1</a></td></tr><tr><td>Planes de igualdad obligatorios</td><td>50 o más personas trabajadoras (45.2)</td><td><a href="#T12.1.c2">T12.1.c2</a></td></tr></table></div><div class="dt"><table class="s"><caption>Cuantías</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>Multas Ley 12/1989</td><td>leve 60,11 a 300,51 € · grave 300,52 a 3.005,06 € · muy grave 3.005,07 a 30.050,61 €</td><td><a href="#T8.4.t1">T8.4.t1</a></td></tr><tr><td>Multas LO 3/2018 (RGPD)</td><td>muy grave 20 M€ o 4% de la facturación global · grave 10 M€ o 2%</td><td><a href="#T9.2.t1">T9.2.t1</a></td></tr><tr><td>Reforma 2024/3018</td><td>multas hasta 25.000 € (50.000 € si reincide en 3 años)</td><td><a href="#T10.2.c4">T10.2.c4</a></td></tr></table></div><div class="dt"><table class="n"><caption>Cuántos son</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>Principios Ley 12/1989 (4.2)</td><td>nueve</td><td><a href="#T8.1.c1">T8.1.c1</a></td></tr><tr><td>Principios Reg. 223/2009 (2)</td><td>seis</td><td><a href="#T10.1.c4">T10.1.c4</a></td></tr><tr><td>Principios RGPD (5)</td><td>siete</td><td><a href="#T9.1.c2">T9.1.c2</a></td></tr><tr><td>Código de Buenas Prácticas</td><td>16 principios y 84 indicadores</td><td><a href="#T10.1.c6">T10.1.c6</a></td></tr><tr><td>Bases jurídicas (6 RGPD)</td><td>seis</td><td><a href="#T9.1.c1">T9.1.c1</a></td></tr><tr><td>Gobierno abierto</td><td>cuatro principios</td><td><a href="#T13.1.c2">T13.1.c2</a></td></tr><tr><td>ENS</td><td>siete principios (con el RD 3/2010 eran 6) · cinco dimensiones (40.2)</td><td><a href="#T14.2.c3">T14.2.c3</a></td></tr><tr><td>NTI del ENI</td><td>12, de obligado cumplimiento</td><td><a href="#T14.2.c2">T14.2.c2</a></td></tr><tr><td>JEC (art. 9)</td><td>13 vocales: 8 magistrados del Tribunal Supremo + 5 catedráticos</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>JEP (art. 10)</td><td>3 magistrados de la Audiencia Provincial + 2 vocales nombrados por la JEC</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>JZC (art. 11)</td><td>3 jueces de Primera Instancia e Instrucción + 2 vocales designados por la JEP</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>Competencias de la OCE (art. 30)</td><td>seis</td><td><a href="#T11.1.c3">T11.1.c3</a></td></tr><tr><td>Consejo de Empadronamiento</td><td>Presidencia + 13 vocales (6 AGE, 7 de los Entes Locales)</td><td><a href="#T11.2.c4">T11.2.c4</a></td></tr><tr><td>CCEGE</td><td>siete expertos independientes</td><td><a href="#T10.2.c2">T10.2.c2</a></td></tr><tr><td>Art. 20 LO 3/2007</td><td>seis letras</td><td><a href="#T12.1.c4">T12.1.c4</a></td></tr><tr><td>Fines del CTBG (34)</td><td>cuatro</td><td><a href="#T13.2.c3">T13.2.c3</a></td></tr><tr><td>Estructura Ley 19/2013</td><td>Título I · 2-24 · Título II · 25-32 · Título III · 33-40</td><td><a href="#T13.1.c5">T13.1.c5</a></td></tr></table></div><h3 class=k>Todas las cifras · autogeneradas (T1–T14)</h3></template>
+</main><template id=t-cf><h3 class=k>Cifras clave · curadas (T8–T14)</h3><div class="dt"><table class="p"><caption>Plazos</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>PEN (arts. 8-9)</td><td>Real Decreto · 4 años</td><td><a href="#T8.1.c2">T8.1.c2</a></td></tr><tr><td>Consulta pública, personas físicas</td><td>25 años desde la muerte · 50 desde la obtención si se ignora</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Consulta pública, legítimo interés</td><td>al menos 25 años desde la recepción</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Consulta pública, personas jurídicas</td><td>nunca menos de 15 años</td><td><a href="#T8.2.t1">T8.2.t1</a></td></tr><tr><td>Prescripción Ley 12/1989 (infracción · sanción)</td><td>leve 6 meses · 1 año; grave 2 años · 2 años; muy grave 3 años · 3 años</td><td><a href="#T8.4.t1">T8.4.t1</a></td></tr><tr><td>Ejercicio de derechos (RGPD)</td><td>1 mes, prorrogable 2 meses si es compleja; silencio estimatorio a los 6 meses (64.1)</td><td><a href="#T9.1.c5">T9.1.c5</a></td></tr><tr><td>Prescripción LO 3/2018</td><td>muy grave 3 años · grave 2 años · leve 1 año</td><td><a href="#T9.2.t1">T9.2.t1</a></td></tr><tr><td>AEPD, procedimiento sancionador</td><td>12 meses</td><td><a href="#T9.2.c3">T9.2.c3</a></td></tr><tr><td>Reforma 2024/3018</td><td>sin acuerdo en 3 meses: segunda solicitud o decisión de la Comisión</td><td><a href="#T10.2.c4">T10.2.c4</a></td></tr><tr><td>Censo, cierre para cada elección</td><td>día 1.º del 2.º mes anterior a la convocatoria (39.1)</td><td><a href="#T11.2.c1">T11.2.c1</a></td></tr><tr><td>Censo, actualización</td><td>cada mes (34)</td><td><a href="#T11.2.c1">T11.2.c1</a></td></tr><tr><td>Rectificación del censo</td><td>reclamación 5 días (Delegación Provincial, fuera de proceso) o 3 días (OCE, en proceso); recurso contencioso 5 días; sentencia 5 días</td><td><a href="#T11.2.c2">T11.2.c2</a></td></tr><tr><td>Copias del censo</td><td>2 días siguientes a la proclamación</td><td><a href="#T11.2.c5">T11.2.c5</a></td></tr><tr><td>Padrón, extranjeros sin residencia de larga duración</td><td>renovación cada 2 años</td><td><a href="#T11.2.c3">T11.2.c3</a></td></tr><tr><td>Acceso a la información pública</td><td>resolución en 1 mes (+1 ampliable)</td><td><a href="#T13.2.c2">T13.2.c2</a></td></tr><tr><td>Notificación electrónica rechazada</td><td>a los 10 días naturales (43.2)</td><td><a href="#T14.1.c4">T14.1.c4</a></td></tr><tr><td>Sexo registral (Ley 4/2023)</td><td>12 a 14 años: decisión judicial · 14 a 16: consentimiento de la representación legal · desde 16: Registro Civil; confirmación en 4 meses</td><td><a href="#T12.2.c3">T12.2.c3</a></td></tr><tr><td>Permiso de nacimiento</td><td>16 semanas iguales, individuales e intransferibles</td><td><a href="#T12.2.c5">T12.2.c5</a></td></tr><tr><td>Inhabilitación (muy graves)</td><td>de 5 a 10 años</td><td><a href="#T13.2.t1">T13.2.t1</a></td></tr><tr><td>Planes de igualdad obligatorios</td><td>50 o más personas trabajadoras (45.2)</td><td><a href="#T12.1.c2">T12.1.c2</a></td></tr></table></div><div class="dt"><table class="s"><caption>Cuantías</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>Multas Ley 12/1989</td><td>leve 60,11 a 300,51 € · grave 300,52 a 3.005,06 € · muy grave 3.005,07 a 30.050,61 €</td><td><a href="#T8.4.t1">T8.4.t1</a></td></tr><tr><td>Multas LO 3/2018 (RGPD)</td><td>muy grave 20 M€ o 4% de la facturación global · grave 10 M€ o 2%</td><td><a href="#T9.2.t1">T9.2.t1</a></td></tr><tr><td>Reforma 2024/3018</td><td>multas hasta 25.000 € (50.000 € si reincide en 3 años)</td><td><a href="#T10.2.c4">T10.2.c4</a></td></tr></table></div><div class="dt"><table class="n"><caption>Cuántos son</caption><tr><th scope="col">Concepto</th><th scope="col">Cifra</th><th scope="col">Fuente</th></tr><tr><td>Principios Ley 12/1989 (4.2)</td><td>nueve</td><td><a href="#T8.1.c1">T8.1.c1</a></td></tr><tr><td>Principios Reg. 223/2009 (2)</td><td>seis</td><td><a href="#T10.1.c4">T10.1.c4</a></td></tr><tr><td>Principios RGPD (5)</td><td>siete</td><td><a href="#T9.1.c2">T9.1.c2</a></td></tr><tr><td>Código de Buenas Prácticas</td><td>16 principios y 84 indicadores</td><td><a href="#T10.1.c6">T10.1.c6</a></td></tr><tr><td>Bases jurídicas (6 RGPD)</td><td>seis</td><td><a href="#T9.1.c1">T9.1.c1</a></td></tr><tr><td>Gobierno abierto</td><td>cuatro principios</td><td><a href="#T13.1.c2">T13.1.c2</a></td></tr><tr><td>ENS</td><td>siete principios (con el RD 3/2010 eran 6) · cinco dimensiones (40.2)</td><td><a href="#T14.2.c3">T14.2.c3</a></td></tr><tr><td>NTI del ENI</td><td>12, de obligado cumplimiento</td><td><a href="#T14.2.c2">T14.2.c2</a></td></tr><tr><td>JEC (art. 9)</td><td>13 vocales: 8 magistrados del Tribunal Supremo + 5 catedráticos</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>JEP (art. 10)</td><td>3 magistrados de la Audiencia Provincial + 2 vocales nombrados por la JEC</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>JZC (art. 11)</td><td>3 jueces de Primera Instancia e Instrucción + 2 vocales designados por la JEP</td><td><a href="#T11.1.t1">T11.1.t1</a></td></tr><tr><td>Competencias de la OCE (art. 30)</td><td>seis</td><td><a href="#T11.1.c3">T11.1.c3</a></td></tr><tr><td>Consejo de Empadronamiento</td><td>Presidencia + 13 vocales (6 AGE, 7 de los Entes Locales)</td><td><a href="#T11.2.c4">T11.2.c4</a></td></tr><tr><td>CCEGE</td><td>siete expertos independientes</td><td><a href="#T10.2.c2">T10.2.c2</a></td></tr><tr><td>Art. 20 LO 3/2007</td><td>seis letras</td><td><a href="#T12.1.c4">T12.1.c4</a></td></tr><tr><td>Fines del CTBG (34)</td><td>cuatro</td><td><a href="#T13.2.c3">T13.2.c3</a></td></tr><tr><td>Estructura Ley 19/2013</td><td>Título I · 2-24 · Título II · 25-32 · Título III · 33-40</td><td><a href="#T13.1.c5">T13.1.c5</a></td></tr></table></div><h3 class=k>Todas las cifras · autogeneradas (T1–T14)</h3></template>
 <script>
 const S=[...document.querySelectorAll('section')],B=[...document.querySelectorAll('#tabs button')];let k=0;
 document.querySelectorAll('h2,.c,.f>div,table').forEach(e=>e.classList.add('a'));
@@ -435,7 +596,7 @@ B.forEach(b=>b.classList.toggle('on',b.dataset.t==S[k].dataset.t));try{history.r
 B.forEach(b=>b.onclick=()=>go(S.findIndex(s=>s.dataset.t==b.dataset.t)));
 pv.onclick=()=>go(k-1);nx.onclick=()=>go(k+1);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
-addEventListener('keydown',e=>{const m={ArrowRight:1,PageDown:1,' ':1,ArrowLeft:-1,PageUp:-1}[e.key];if(m){e.preventDefault();go(k+m)}if(e.key=='Home')go(0);if(e.key=='End')go(S.length)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest&&(e.target.closest('input,textarea,select,.dt')&&e.key!=' '||e.target.closest('input,textarea,select')||e.key==' '&&e.target.closest('button,a,[role],[tabindex]:not(section)')))return;const m={ArrowRight:1,PageDown:1,' ':1,ArrowLeft:-1,PageUp:-1}[e.key];if(m){e.preventDefault();go(k+m)}if(e.key=='Home')go(0);if(e.key=='End')go(S.length)});
 let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(k+(d<0?1:-1))});
 go((+location.hash.slice(1)||1)-1);
 </script>
@@ -502,7 +663,7 @@ else if(a=='q'){Q={on:false};dash()}
 else if(a=='r'){const[x,y]=todo(),t=x[0]||y[0];if(t){rcSet(true);go(t)}}};
 cm.onchange=e=>{if(e.target.id=='ex'){DB.ex=e.target.value;DB.t0=day();save();dash()}};
 document.addEventListener('click',e=>{const z=e.target.closest('.z');if(z&&bd.classList.contains('rc')&&!z.classList.contains('r')){z.classList.add('r');sg();e.stopPropagation()}},true);
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toLowerCase();if(c=='r')rcSet(!bd.classList.contains('rc'));else if(c=='t')trB.click();else if(c=='m')go(N);else if(/^[1-4]$/.test(c)){const g=+c-1;if(k==N&&Q.on&&Q.o&&!Q.done)ans(g);else rate(g)}});
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toLowerCase();if(window.sinAtajos)return;if(c=='r')rcSet(!bd.classList.contains('rc'));else if(c=='t')trB.click();else if(c=='m')go(N);else if(/^[1-4]$/.test(c)){const g=+c-1;if(k==N&&Q.on&&Q.o&&!Q.done)ans(g);else rate(g)}});
 /* 5 · cifras clave autogeneradas y recuerdo libre con corrección */
 const cf=$('#cf'),fx=$('#fx'),LB=[],cc={};S.forEach((s,i)=>{const t=s.dataset.t,l=t==15?'INE':'T'+t;cc[l]=(cc[l]||0)+1;LB[i]=l+'.'+cc[l]});
 const GL={d:'Plazos en días',m:'Plazos en meses',a:'Plazos en años',w:'Semanas y horas',e:'Importes',p:'Porcentajes',c:'Recuentos',RD:'Reales Decretos',Ley:'Leyes',LO:'Leyes orgánicas'},nv=a=>parseFloat(a.replace(/\./g,'').replace(',','.'))||0,
@@ -546,7 +707,7 @@ $$('#ft .x').forEach(c=>{const l=c.classList.contains('rf')?'rf':Object.keys(TL)
 c.onclick=()=>{if(l=='rf'){const h=bd.classList.toggle('norf');c.classList.toggle('on',!h);c.setAttribute('aria-pressed',!h);return}FT=FT==l?'':l;$$('#ft .x').forEach(x=>{const on=x.dataset.f==FT;if(x.dataset.f!='rf'){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});docOn(true);run()};
 c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();c.click()}}});
 const mq=matchMedia('(prefers-color-scheme:dark)'),eff=()=>HR.dataset.theme||(mq.matches?'dark':'light');
-function lab(){const d=eff()=='dark',b=$('#th');b.setAttribute('aria-pressed',d);b.classList.toggle('on',d);const m=$('meta[name=theme-color]');if(m)m.content=d?'#0A0A09':'#FFFFFF'}
+function lab(){const d=eff()=='dark',b=$('#th');b.setAttribute('aria-pressed',d);b.classList.toggle('on',d);const m=$('meta[name=theme-color]');if(m)m.content=d?'#1A0E11':'#E3DFD3'}
 $('#th').onclick=()=>{const t=eff()=='dark'?'light':'dark';HR.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(e){}lab()};mq.addEventListener('change',lab);lab();
 function jump(){const id=decodeURIComponent(location.hash.slice(1));if(!id||/^\d+$/.test(id))return;const e=document.getElementById(id);if(!e)return;const s=e.closest('section'),i=S.indexOf(s);if(i<0)return;if(HR.classList.contains('doc')){if(e.hidden||s.hidden){FT='';QS='';qi.value='';$$('#ft .x').forEach(x=>{if(x.dataset.f!='rf')x.classList.remove('on')});run()}}else go(i);setTimeout(()=>{e.scrollIntoView({block:'center'});e.classList.add('tg');setTimeout(()=>e.classList.remove('tg'),2500)},60)}
 addEventListener('hashchange',jump);
@@ -555,7 +716,7 @@ document.addEventListener('keydown',e=>{const c=e.target;if(c.matches&&c.matches
 B.forEach(b=>b.setAttribute('role','tab'));$('#tabs').setAttribute('role','tablist');
 $('#tabs').addEventListener('keydown',e=>{const i=B.indexOf(document.activeElement);if(i<0)return;const j={ArrowRight:(i+1)%B.length,ArrowLeft:(i+B.length-1)%B.length,Home:0,End:B.length-1}[e.key];if(j==null)return;e.preventDefault();e.stopPropagation();B[j].focus();B[j].click()});
 $('#sk').onclick=e=>{e.preventDefault();const s=HR.classList.contains('doc')?$('.sl'):S[k];s.tabIndex=-1;s.focus()};
-addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=='/'){e.preventDefault();qi.focus()}else if(e.key=='d')docOn(!HR.classList.contains('doc'))});
+addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(window.sinAtajos)return;if(e.key=='/'){e.preventDefault();qi.focus()}else if(e.key=='d')docOn(!HR.classList.contains('doc'))});
 function trampas(){let n=0,h='';S.slice(1,N).forEach((s,i)=>{if(s.classList.contains('rfs'))return;const cs=$$('.c.t',s);if(!cs.length)return;n+=cs.length;h+=`<h3 class=gh>${$('.k',s).textContent} · ${$('h2',s).textContent}</h3><div class=g>${cs.map(c=>{const x=c.cloneNode(true);$$('[data-x]',x).forEach(e=>e.remove());return`<div class="c t" data-go=${i+1}>${x.innerHTML}<a class=id data-x href="#${c.id}">${c.id}</a></div>`}).join('')}</div>`});vt.innerHTML=`<h2>Trampas</h2><p class=k>Las ${n} tarjetas marcadas como trampa, con su texto literal. Con Recuerdo (R) se ocultan las cifras para autoevaluarte.</p>`+h;a11y()}
 $$('tr',vn).forEach((r,j)=>{const t=r.cells[2];if(t&&t.textContent.trim()=='☐ ____')t.dataset.c=j});
 function normas(){DB.nv=DB.nv||{};$$('td[data-c]',vn).forEach(td=>{const v=DB.nv[td.dataset.c];td.className='cv';td.tabIndex=0;td.setAttribute('role','checkbox');td.setAttribute('aria-checked',!!v);td.textContent=v?'☑ '+v:'☐ ____'})}
@@ -571,3 +732,44 @@ document.querySelectorAll('section.sl:not([data-t="0"])').forEach(s=>{
 s.querySelectorAll('.c').forEach(c=>{const l=cat(c);if(!l)return;const h=c.querySelector('h3');if(h)h.dataset.lb=TL[l];else{const b=document.createElement('span');b.className='lb';b.dataset.x='';b.textContent=TL[l];c.prepend(b)}});
 s.querySelectorAll('.f>div').forEach(c=>{const l=cat(c);if(!l)return;const b=document.createElement('span');b.className='lb';b.dataset.x='';b.textContent=TL[l];c.prepend(b)});
 s.querySelectorAll('table').forEach(t=>{const l=cat(t);if(!l)return;const cp=t.querySelector('caption');if(cp)cp.dataset.lb=TL[l];else{const b=document.createElement('p');b.className='lb '+l;b.dataset.x='';b.textContent=TL[l];t.before(b)}})})})();</script>
+
+<script>(()=>{const t=document.getElementById("tabs");new ResizeObserver(()=>document.documentElement.style.setProperty("--alto-tabs",document.body.classList.contains("menu")?document.documentElement.style.getPropertyValue("--alto-tabs"):t.offsetHeight+"px")).observe(t,{box:"border-box"})})();</script>
+<script>(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],bd=document.body;
+/* navegación real en vez de tablist sin paneles */
+const t=$('#tabs');t.removeAttribute('role');t.setAttribute('role','navigation');t.setAttribute('aria-label','Temas y herramientas');
+const tabs=$$(':scope>button',t);
+function actual(){tabs.forEach(b=>{b.removeAttribute('role');b.removeAttribute('aria-selected');b.tabIndex=0;b.classList.contains('on')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
+$('#ft').setAttribute('role','contentinfo');$('#sk').setAttribute('href','#main');
+$('#pv').setAttribute('aria-label','Diapositiva anterior');$('#nx').setAttribute('aria-label','Diapositiva siguiente');
+const rt=$('#rt');rt.setAttribute('role','region');rt.setAttribute('aria-label','Valora si lo sabías');
+$('#sk').parentNode.insertBefore(document.createElement('header'),$('#sk')).append($('#sk'),Object.assign(document.createElement('h1'),{className:'solo-sr',textContent:'Derecho · Temas 1 a 14'}));
+/* categorías en los chips de texto */
+const TL={n:'norma',p:'plazo',o:'órgano',d:'derecho',s:'sanción',t:'trampa',i:'INE'};
+$$('main .x:not(button)').forEach(x=>{const l=Object.keys(TL).find(c=>x.classList.contains(c));if(l)x.dataset.lb=TL[l]});
+/* atajos de una tecla: interruptor */
+const at=document.createElement('button');at.type='button';at.id='at';
+const pon=v=>{window.sinAtajos=!v;at.textContent='Atajos: '+(v?'sí':'no');at.setAttribute('aria-pressed',v);try{localStorage.setItem('atajos',v?'1':'0')}catch(e){}};
+let v=true;try{v=localStorage.getItem('atajos')!=='0'}catch(e){}pon(v);at.onclick=()=>pon(window.sinAtajos);$('#tools').append(at);
+/* tablas: scope, caption, cabeceras vacías */
+function tablas(){$$('main table').forEach(tb=>{
+ $$('th',tb).forEach(h=>{if(!h.scope)h.scope=h.parentNode.rowIndex?'row':'col';if(!h.textContent.trim())h.innerHTML='<span class=solo-sr data-x>Concepto</span>'});
+ if(!tb.caption){const s=tb.closest('section'),g=tb.closest('.cg'),c=tb.createCaption();c.className='solo-sr';c.dataset.x='';c.textContent=(g?$('h3',g):$('h2',s)).textContent}})}
+/* recuerdo: los huecos se destapan también con teclado y no se leen antes */
+function huecos(){const on=bd.classList.contains('rc');$$('.z').forEach(z=>{if(on&&!z.classList.contains('r')){z.tabIndex=0;z.setAttribute('role','button');z.setAttribute('aria-label','Dato oculto: mostrar')}else if(z.hasAttribute('aria-label')){z.removeAttribute('role');z.removeAttribute('aria-label');z.tabIndex=-1}})}
+document.addEventListener('keydown',e=>{const z=e.target;if(z.matches&&z.matches('.z[role=button]')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.stopPropagation();z.click();z.focus()}},true);
+/* zonas con desplazamiento enfocables */
+function scroll(){$$('main section').forEach(s=>{if(s.classList.contains('on')){s.tabIndex=0;const h=$('h2',s);s.setAttribute('aria-label',h?h.textContent:'Diapositiva')}})}
+let p;const repasa=()=>{cancelAnimationFrame(p);p=requestAnimationFrame(()=>{ob.disconnect();actual();tablas();huecos();scroll();mira()})};
+const ob=new MutationObserver(repasa),mira=()=>ob.observe(bd,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+actual();tablas();huecos();scroll();mira();
+/* al saltar desde una tarjeta, el foco llega a la diapositiva */
+document.addEventListener('click',e=>{if(e.target.closest('[data-go]'))setTimeout(()=>{const s=$('main section.on');if(s&&!document.documentElement.classList.contains('doc')){s.tabIndex=0;s.focus({preventScroll:true})}},50)});
+})();</script>
+<script>(()=>{
+const t=document.getElementById('tabs'),m=document.createElement('button');m.type='button';m.id='mn';m.textContent='☰ Menú';m.setAttribute('aria-expanded','false');t.querySelector('.marca').after(m);
+const pon=v=>{document.body.classList.toggle('menu',v);m.setAttribute('aria-expanded',v);m.textContent=v?'✕ Cerrar':'☰ Menú'};
+m.onclick=()=>pon(!document.body.classList.contains('menu'));
+document.addEventListener('click',e=>{if(e.target.closest('#tabs>button:not(#mn),#dm,#ft .x'))pon(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('menu')){pon(false);m.focus()}});
+})();</script>
