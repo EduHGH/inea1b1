@@ -1,0 +1,3029 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase Macro · Muestreo (CSE INE A1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style data-stitch-css-vh="0c872bdbb789710b===
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-card-inner: #ECE9DF;
+      --bg-cover: #361B21;
+      --text-primary: #191919;
+      --text-secondary: #46443F;
+      --text-muted: #57554F;
+      --border-stone: #D8D3C6;
+      --border-subtle: #B8B4A9;
+      --border-strong: #6B675F;
+
+      --terra: #963C22;
+      --terra-soft: #F4E2DC;
+      --terra-text: #78301B;
+
+      --forest: #0B4646;
+      --forest-soft: #E3EEEC;
+      --forest-text: #0B4646;
+
+      --burgundy: #361B21;
+      --burgundy-soft: #F3E5E7;
+      --burgundy-text: #702420;
+
+      --amber: #7A5212;
+      --amber-soft: #F7EAD1;
+      --amber-border: #8A5A14;
+
+      --ok-bg: #D8EFE0;
+      --ok-text: #14532D;
+      --ok-border: #14532D;
+      --bad-bg: #F8DADA;
+      --bad-text: #8A1C1C;
+      --bad-border: #8A1C1C;
+      --focus: #191919;
+
+      --f-display: &#34;Newsreader&#34;, Georgia, serif;
+      --f-body: &#34;Plus Jakarta Sans&#34;, system-ui, -apple-system, sans-serif;
+      --f-mono: &#34;JetBrains Mono&#34;, ui-monospace, monospace;
+    }
+
+    :root.dark {
+      --bg-canvas: #161513;
+      --bg-surface: #201F1C;
+      --bg-card-inner: #2A2824;
+      --bg-cover: #261216;
+      --text-primary: #F6F5F0;
+      --text-secondary: #D2CEC4;
+      --text-muted: #B4AFA4;
+      --border-stone: #38352F;
+      --border-subtle: #4A463F;
+      --border-strong: #837D75;
+
+      --terra: #E58A68;
+      --terra-soft: rgba(229, 138, 104, 0.16);
+      --terra-text: #F1BCA9;
+
+      --forest: #88D5D0;
+      --forest-soft: rgba(136, 213, 208, 0.14);
+      --forest-text: #88D5D0;
+
+      --burgundy: #F0BAB7;
+      --burgundy-soft: rgba(240, 186, 183, 0.15);
+      --burgundy-text: #F0BAB7;
+
+      --amber: #E9C380;
+      --amber-soft: rgba(233, 195, 128, 0.16);
+      --amber-border: #E9C380;
+
+      --ok-bg: rgba(76, 194, 127, 0.18);
+      --ok-text: #7BE0A4;
+      --ok-border: #4CC27F;
+      --bad-bg: rgba(255, 138, 128, 0.18);
+      --bad-text: #FFA69E;
+      --bad-border: #FF8A80;
+      --focus: #F6F5F0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang=&#34;es&#34;] .en { display: none !important; }
+    .en {
+      font-family: var(--f-display);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+    .en.block-en { display: block; margin-top: 3px; }
+
+    button, input, summary { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-stone);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .icon-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .brand-mini {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: auto;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      border: 1.5px solid var(--forest);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed=&#34;true&#34;] {
+      background: var(--terra);
+      color: #fff;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .pill-btn[aria-pressed=&#34;true&#34;] {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* TOC Dropdown */
+    .toc-wrap { position: relative; }
+    .toc-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 70vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+      z-index: 50;
+    }
+    .toc-menu[hidden] { display: none; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toc-link:hover { background: var(--bg-card-inner); }
+    .toc-num {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra-text);
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 42px);
+      background-color: #261216;
+      background-image:
+        radial-gradient(ellipse 60% 55% at 15% 30%, rgba(201, 100, 66, 0.32), transparent 75%),
+        radial-gradient(ellipse 55% 60% at 85% 50%, rgba(11, 70, 70, 0.45), transparent 80%);
+      color: #F6F5F0;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #E58A68;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: &#34;&#34;;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E58A68;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #F1BCA9;
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 138, 104, 0.55);
+      text-underline-offset: 6px;
+    }
+    .hero .lede {
+      color: #D9CFD1;
+      max-width: 62ch;
+      margin: 0;
+      font-size: 15.5px;
+    }
+    .hero .en { color: #D9CFD1; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(246, 245, 240, 0.18);
+      font-size: 13px;
+      color: #D9CFD1;
+    }
+    .hero-meta strong { color: #F6F5F0; display: block; font-size: 14.5px; }
+
+    /* Sections */
+    section.panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 28px;
+      padding: clamp(20px, 3.2vw, 32px);
+      margin-top: 20px;
+      scroll-margin-top: 84px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--terra);
+      flex: none;
+    }
+    .sec-badge.forest { background: var(--forest); color: #fff; }
+    :root.dark .sec-badge.forest { color: #161513; }
+    .sec-badge.burgundy { background: #361B21; color: #fff; }
+    .sec-head h2 {
+      font-family: var(--f-display);
+      font-size: clamp(22px, 3vw, 27px);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .cue-pill {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .sub {
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    /* Timeline Bar */
+    .timebar {
+      display: flex;
+      height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid var(--border-stone);
+    }
+    .timebar a {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border-right: 1px solid rgba(255,255,255,0.28);
+      transition: filter .15s;
+    }
+    .timebar a:last-child { border-right: 0; }
+    .timebar a:hover { filter: brightness(1.12); }
+    .c-terra { background: #963C22; }
+    .c-forest { background: #0B4646; }
+    .c-burg { background: #361B21; }
+
+    /* Cards &amp; Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .inner-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .inner-card.accent-terra { border-left: 4px solid var(--terra); }
+    .inner-card.accent-forest { border-left: 4px solid var(--forest); }
+    .inner-card.accent-amber { border-left: 4px solid var(--amber-border); }
+    .inner-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .tag.terra { background: var(--terra-soft); color: var(--terra-text); }
+    .tag.forest { background: var(--forest-soft); color: var(--forest-text); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .callout {
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      border: 1.5px dashed var(--terra);
+      background: var(--terra-soft);
+    }
+    .callout.forest {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+    }
+    .callout.dark-burg {
+      border: 0;
+      background: linear-gradient(135deg, #361B21, #4B232B);
+      color: #F6F5F0;
+    }
+    .callout.dark-burg .en { color: #D9CFD1; }
+
+    /* Interactive Question / Choice Cards */
+    .q-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--terra); transform: translateY(-1px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.fx-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .opt-btn.fx-ok::after { content: &#34; ✓&#34;; }
+    .opt-btn.fx-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+    .opt-btn.fx-bad::after { content: &#34; ✗&#34;; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table.conj {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 14.5px;
+    }
+    table.conj th, table.conj td {
+      border: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    table.conj th {
+      background: var(--bg-card-inner);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* Fill-in inputs */
+    .gap-input {
+      width: 130px;
+      max-width: 100%;
+      border: 0;
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .gap-input.fx-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .gap-input.fx-bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--terra); }
+
+    /* Audio / Chunks */
+    .chunk-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chunk-text {
+      font-family: var(--f-display);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .chunk-bar {
+      color: var(--terra-text);
+      font-weight: 700;
+      padding: 0 5px;
+    }
+    .audio-btns { display: flex; gap: 6px; flex: none; }
+    .audio-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--forest); color: #fff; }
+    :root.dark .audio-btn:hover { color: #161513; }
+
+    /* Details / Hints */
+    details.hint {
+      margin-top: 10px;
+    }
+    details.hint summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      list-style: none;
+    }
+    :root.dark details.hint summary { color: #161513; }
+    details.hint summary::-webkit-details-marker { display: none; }
+    details.hint .hint-body {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    /* Word-order mini-game */
+    .word-slot {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chip.in-slot {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+    }
+
+    /* Matching mini-game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-item.selected { border-color: var(--terra); background: var(--terra-soft); }
+    .match-item.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+
+    /* Branching Dialogue */
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+    }
+    .bubble.npc {
+      align-self: flex-start;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    :root.dark .bubble.user { color: #161513; }
+    .bubble .speaker {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: 0.8;
+      margin-bottom: 3px;
+    }
+
+    /* Checklist */
+    label.ck {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    label.ck input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--terra);
+      flex: none;
+    }
+
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
+  
+    /* BILINGUAL_APPLIED */
+
+    .bubble.user .en { color: rgba(255, 255, 255, 0.85); }
+    :root.dark .bubble.user .en { color: rgba(22, 21, 19, 0.78); }
+    .hero h1 .en.block-en { font-size: clamp(16px, 2vw, 20px); color: #D8C7C4; font-weight: 400; margin-top: 6px; }
+    .hero-meta .en { color: #D8C7C4; font-size: 0.88em; }
+    .btn-primary .en { color: rgba(255, 255, 255, 0.88); font-size: 0.88em; font-weight: 400; }
+    :root.dark .btn-primary .en { color: rgba(22, 21, 19, 0.82); }
+    .opt-btn .en, .match-item .en { font-size: 0.86em; font-weight: 400; color: var(--text-muted); }
+    .opt-btn.fx-ok .en, .opt-btn.fx-bad .en, .match-item.matched .en { color: inherit; opacity: 0.88; }
+    .tag .en { font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--f-display); font-style: italic; font-size: 1.05em; }
+
+    /* Diagrama interactivo en Patrones de hoy */
+    .pat-diag {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .pat-diag-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pat-diag-title {
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .pat-diag-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pat-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s, transform .12s;
+      text-align: left;
+    }
+    .pat-tab:hover { border-color: var(--terra); transform: translateY(-1px); }
+    .pat-tab.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    :root.dark .pat-tab.active { color: #161513; }
+    .pat-tab .en { display: block; font-size: 0.84em; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+    .pat-tab.active .en { color: inherit; opacity: 0.9; }
+    .pat-svg-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 12px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .pat-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      transition: opacity .25s ease, transform .25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-node.dim { opacity: 0.42; }
+    .svg-node.lit { opacity: 1; transform: scale(1.03); }
+    .pat-diag-ex {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-left: 4px solid var(--forest);
+      font-size: 15px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .svg-node, .pat-tab { transition: none !important; transform: none !important; }
+    }
+
+  .pat-diag{margin:14px 0 18px;padding:14px;border-radius:18px;border:1.5px solid var(--border-stone);background:var(--bg-surface)}
+  .pat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pat-tab{padding:8px 14px;border-radius:12px;border:1.5px solid var(--border-stone);background:var(--bg-card-inner);color:var(--text-primary);font-family:var(--f-body);font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+  .pat-tab.active{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .pat-diag-svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--bg-card-inner);padding:6px}
+  .pat-diag-ex{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--bg-card-inner);border:1px solid var(--border-stone);font-size:14.5px;font-weight:500;line-height:1.55}
+  #sPlan .inner-card small{display:block;font-size:12px;font-weight:700;color:var(--terra-text);margin-bottom:4px}
+  #sPlan .inner-card strong{display:block;font-size:15.5px;margin-bottom:4px}
+  #sPlan .inner-card &gt; span{display:block;font-size:13.5px;color:var(--text-muted);line-height:1.45}
+  .katex{font-size:1.04em}
+  .formula-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+  .formula-pill{padding:12px 14px;border-radius:12px;background:var(--bg-card-inner);border:1px solid var(--border-stone);font-size:14px}
+  .formula-pill small{display:block;font-weight:700;color:var(--forest-text);margin-bottom:4px}
+  ">
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-card-inner: #ECE9DF;
+      --bg-cover: #361B21;
+      --text-primary: #191919;
+      --text-secondary: #46443F;
+      --text-muted: #57554F;
+      --border-stone: #D8D3C6;
+      --border-subtle: #B8B4A9;
+      --border-strong: #6B675F;
+
+      --terra: #963C22;
+      --terra-soft: #F4E2DC;
+      --terra-text: #78301B;
+
+      --forest: #0B4646;
+      --forest-soft: #E3EEEC;
+      --forest-text: #0B4646;
+
+      --burgundy: #361B21;
+      --burgundy-soft: #F3E5E7;
+      --burgundy-text: #702420;
+
+      --amber: #7A5212;
+      --amber-soft: #F7EAD1;
+      --amber-border: #8A5A14;
+
+      --ok-bg: #D8EFE0;
+      --ok-text: #14532D;
+      --ok-border: #14532D;
+      --bad-bg: #F8DADA;
+      --bad-text: #8A1C1C;
+      --bad-border: #8A1C1C;
+      --focus: #191919;
+
+      --f-display: "Newsreader", Georgia, serif;
+      --f-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    :root.dark {
+      --bg-canvas: #161513;
+      --bg-surface: #201F1C;
+      --bg-card-inner: #2A2824;
+      --bg-cover: #261216;
+      --text-primary: #F6F5F0;
+      --text-secondary: #D2CEC4;
+      --text-muted: #B4AFA4;
+      --border-stone: #38352F;
+      --border-subtle: #4A463F;
+      --border-strong: #837D75;
+
+      --terra: #E58A68;
+      --terra-soft: rgba(229, 138, 104, 0.16);
+      --terra-text: #F1BCA9;
+
+      --forest: #88D5D0;
+      --forest-soft: rgba(136, 213, 208, 0.14);
+      --forest-text: #88D5D0;
+
+      --burgundy: #F0BAB7;
+      --burgundy-soft: rgba(240, 186, 183, 0.15);
+      --burgundy-text: #F0BAB7;
+
+      --amber: #E9C380;
+      --amber-soft: rgba(233, 195, 128, 0.16);
+      --amber-border: #E9C380;
+
+      --ok-bg: rgba(76, 194, 127, 0.18);
+      --ok-text: #7BE0A4;
+      --ok-border: #4CC27F;
+      --bad-bg: rgba(255, 138, 128, 0.18);
+      --bad-text: #FFA69E;
+      --bad-border: #FF8A80;
+      --focus: #F6F5F0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="es"] .en { display: none !important; }
+    .en {
+      font-family: var(--f-display);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+    .en.block-en { display: block; margin-top: 3px; }
+
+    button, input, summary { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-stone);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .icon-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .brand-mini {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: auto;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      border: 1.5px solid var(--forest);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--terra);
+      color: #fff;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* TOC Dropdown */
+    .toc-wrap { position: relative; }
+    .toc-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 716px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+      z-index: 50;
+    }
+    .toc-menu[hidden] { display: none; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toc-link:hover { background: var(--bg-card-inner); }
+    .toc-num {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra-text);
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 42px);
+      background-color: #261216;
+      background-image:
+        radial-gradient(ellipse 60% 55% at 15% 30%, rgba(201, 100, 66, 0.32), transparent 75%),
+        radial-gradient(ellipse 55% 60% at 85% 50%, rgba(11, 70, 70, 0.45), transparent 80%);
+      color: #F6F5F0;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #E58A68;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E58A68;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #F1BCA9;
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 138, 104, 0.55);
+      text-underline-offset: 6px;
+    }
+    .hero .lede {
+      color: #D9CFD1;
+      max-width: 62ch;
+      margin: 0;
+      font-size: 15.5px;
+    }
+    .hero .en { color: #D9CFD1; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(246, 245, 240, 0.18);
+      font-size: 13px;
+      color: #D9CFD1;
+    }
+    .hero-meta strong { color: #F6F5F0; display: block; font-size: 14.5px; }
+
+    /* Sections */
+    section.panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 28px;
+      padding: clamp(20px, 3.2vw, 32px);
+      margin-top: 20px;
+      scroll-margin-top: 84px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--terra);
+      flex: none;
+    }
+    .sec-badge.forest { background: var(--forest); color: #fff; }
+    :root.dark .sec-badge.forest { color: #161513; }
+    .sec-badge.burgundy { background: #361B21; color: #fff; }
+    .sec-head h2 {
+      font-family: var(--f-display);
+      font-size: clamp(22px, 3vw, 27px);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .cue-pill {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .sub {
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    /* Timeline Bar */
+    .timebar {
+      display: flex;
+      height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid var(--border-stone);
+    }
+    .timebar a {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border-right: 1px solid rgba(255,255,255,0.28);
+      transition: filter .15s;
+    }
+    .timebar a:last-child { border-right: 0; }
+    .timebar a:hover { filter: brightness(1.12); }
+    .c-terra { background: #963C22; }
+    .c-forest { background: #0B4646; }
+    .c-burg { background: #361B21; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .inner-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .inner-card.accent-terra { border-left: 4px solid var(--terra); }
+    .inner-card.accent-forest { border-left: 4px solid var(--forest); }
+    .inner-card.accent-amber { border-left: 4px solid var(--amber-border); }
+    .inner-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .tag.terra { background: var(--terra-soft); color: var(--terra-text); }
+    .tag.forest { background: var(--forest-soft); color: var(--forest-text); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .callout {
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      border: 1.5px dashed var(--terra);
+      background: var(--terra-soft);
+    }
+    .callout.forest {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+    }
+    .callout.dark-burg {
+      border: 0;
+      background: linear-gradient(135deg, #361B21, #4B232B);
+      color: #F6F5F0;
+    }
+    .callout.dark-burg .en { color: #D9CFD1; }
+
+    /* Interactive Question / Choice Cards */
+    .q-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--terra); transform: translateY(-1px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.fx-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .opt-btn.fx-ok::after { content: " ✓"; }
+    .opt-btn.fx-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+    .opt-btn.fx-bad::after { content: " ✗"; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table.conj {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 14.5px;
+    }
+    table.conj th, table.conj td {
+      border: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    table.conj th {
+      background: var(--bg-card-inner);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* Fill-in inputs */
+    .gap-input {
+      width: 130px;
+      max-width: 100%;
+      border: 0;
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .gap-input.fx-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .gap-input.fx-bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--terra); }
+
+    /* Audio / Chunks */
+    .chunk-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chunk-text {
+      font-family: var(--f-display);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .chunk-bar {
+      color: var(--terra-text);
+      font-weight: 700;
+      padding: 0 5px;
+    }
+    .audio-btns { display: flex; gap: 6px; flex: none; }
+    .audio-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--forest); color: #fff; }
+    :root.dark .audio-btn:hover { color: #161513; }
+
+    /* Details / Hints */
+    details.hint {
+      margin-top: 10px;
+    }
+    details.hint summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      list-style: none;
+    }
+    :root.dark details.hint summary { color: #161513; }
+    details.hint summary::-webkit-details-marker { display: none; }
+    details.hint .hint-body {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    /* Word-order mini-game */
+    .word-slot {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chip.in-slot {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+    }
+
+    /* Matching mini-game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-item.selected { border-color: var(--terra); background: var(--terra-soft); }
+    .match-item.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+
+    /* Branching Dialogue */
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+    }
+    .bubble.npc {
+      align-self: flex-start;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    :root.dark .bubble.user { color: #161513; }
+    .bubble .speaker {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: 0.8;
+      margin-bottom: 3px;
+    }
+
+    /* Checklist */
+    label.ck {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    label.ck input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--terra);
+      flex: none;
+    }
+
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
+  
+    /* BILINGUAL_APPLIED */
+
+    .bubble.user .en { color: rgba(255, 255, 255, 0.85); }
+    :root.dark .bubble.user .en { color: rgba(22, 21, 19, 0.78); }
+    .hero h1 .en.block-en { font-size: clamp(16px, 2vw, 20px); color: #D8C7C4; font-weight: 400; margin-top: 6px; }
+    .hero-meta .en { color: #D8C7C4; font-size: 0.88em; }
+    .btn-primary .en { color: rgba(255, 255, 255, 0.88); font-size: 0.88em; font-weight: 400; }
+    :root.dark .btn-primary .en { color: rgba(22, 21, 19, 0.82); }
+    .opt-btn .en, .match-item .en { font-size: 0.86em; font-weight: 400; color: var(--text-muted); }
+    .opt-btn.fx-ok .en, .opt-btn.fx-bad .en, .match-item.matched .en { color: inherit; opacity: 0.88; }
+    .tag .en { font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--f-display); font-style: italic; font-size: 1.05em; }
+
+    /* Diagrama interactivo en Patrones de hoy */
+    .pat-diag {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .pat-diag-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pat-diag-title {
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .pat-diag-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pat-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s, transform .12s;
+      text-align: left;
+    }
+    .pat-tab:hover { border-color: var(--terra); transform: translateY(-1px); }
+    .pat-tab.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    :root.dark .pat-tab.active { color: #161513; }
+    .pat-tab .en { display: block; font-size: 0.84em; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+    .pat-tab.active .en { color: inherit; opacity: 0.9; }
+    .pat-svg-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 12px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .pat-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      transition: opacity .25s ease, transform .25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-node.dim { opacity: 0.42; }
+    .svg-node.lit { opacity: 1; transform: scale(1.03); }
+    .pat-diag-ex {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-left: 4px solid var(--forest);
+      font-size: 15px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .svg-node, .pat-tab { transition: none !important; transform: none !important; }
+    }
+
+  .pat-diag{margin:14px 0 18px;padding:14px;border-radius:18px;border:1.5px solid var(--border-stone);background:var(--bg-surface)}
+  .pat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pat-tab{padding:8px 14px;border-radius:12px;border:1.5px solid var(--border-stone);background:var(--bg-card-inner);color:var(--text-primary);font-family:var(--f-body);font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+  .pat-tab.active{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .pat-diag-svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--bg-card-inner);padding:6px}
+  .pat-diag-ex{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--bg-card-inner);border:1px solid var(--border-stone);font-size:14.5px;font-weight:500;line-height:1.55}
+  #sPlan .inner-card small{display:block;font-size:12px;font-weight:700;color:var(--terra-text);margin-bottom:4px}
+  #sPlan .inner-card strong{display:block;font-size:15.5px;margin-bottom:4px}
+  #sPlan .inner-card > span{display:block;font-size:13.5px;color:var(--text-muted);line-height:1.45}
+  .katex{font-size:1.04em}
+  .formula-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+  .formula-pill{padding:12px 14px;border-radius:12px;background:var(--bg-card-inner);border:1px solid var(--border-stone);font-size:14px}
+  .formula-pill small{display:block;font-weight:700;color:var(--forest-text);margin-bottom:4px}
+  </style>
+</head>
+<body data-lang="es">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-wrap">
+        <button aria-controls="tocMenu" aria-expanded="false" aria-label="Índice de la sesión" class="icon-btn" id="tocBtn" type="button"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 20 20" width="18"><path d="M3 5.5h14M3 10h14M3 14.5h14"></path></svg></button>
+        <nav aria-label="Secciones de la clase" class="toc-menu" hidden id="tocMenu">
+          <a class="toc-link" href="#sPlan"><span>Plan y formulario base</span><span class="toc-num">A–K</span></a>
+          <a class="toc-link" href="#sMicro"><span>⚡ · Micro-reto 60s (20)</span><span class="toc-num">1 min</span></a>
+          <a class="toc-link" href="#s0"><span>0 · Calentamiento (6)</span><span class="toc-num">8 min</span></a>
+          <a class="toc-link" href="#sP"><span>P · Patrones y diagramas (6)</span><span class="toc-num">15 min</span></a>
+          <a class="toc-link" href="#s1"><span>1 · El truco (25 ítems)</span><span class="toc-num">15 min</span></a>
+          <a class="toc-link" href="#sA"><span>A · Fórmulas y términos (25)</span><span class="toc-num">15 min</span></a>
+          <a class="toc-link" href="#sB"><span>B · Reglas mnemotécnicas (8)</span><span class="toc-num">8 min</span></a>
+          <a class="toc-link" href="#sC"><span>C · Casos prácticos (25)</span><span class="toc-num">15 min</span></a>
+          <a class="toc-link" href="#sR"><span>R · Otra vez, sin mirar (25)</span><span class="toc-num">15 min</span></a>
+          <a class="toc-link" href="#sJ"><span>J · Tres minijuegos (60)</span><span class="toc-num">20 min</span></a>
+          <a class="toc-link" href="#sD"><span>D · Defensa CSE INE A1</span><span class="toc-num">12 min</span></a>
+          <a class="toc-link" href="#sE"><span>E · Examen práctico CSE (4)</span><span class="toc-num">20 min</span></a>
+        </nav>
+      </div>
+      <div class="brand-title" style="font-weight:700;font-size:15px">CSE INE A1 · Muestreo</div>
+      <div class="controls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto">
+        <div class="seg" role="group" aria-label="Modo de estudio" style="display:inline-flex;gap:4px">
+          <button type="button" id="btnCompact" class="pat-tab active" aria-pressed="true">Completo</button>
+          <button type="button" id="btnFocus" class="pat-tab" aria-pressed="false">Repaso</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar tema"><svg fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 20 20" width="17"><path d="M16.5 11.8A6.5 6.5 0 0 1 8.2 3.5a6.5 6.5 0 1 0 8.3 8.3Z"></path></svg></button>
+        <button type="button" class="icon-btn" id="soundBtn" aria-label="Sonido de acierto y error" aria-pressed="true"><svg fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 20 20" width="17"><path d="M15 7a5 5 0 0 0-10 0c0 5-2 6.5-2 6.5h14S15 12 15 7ZM8.5 16.5a1.7 1.7 0 0 0 3 0"></path></svg></button>
+        <span class="score-pill" id="scorePill">A la primera: 0 / 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">BLOQUE ESPECÍFICO · OPOSICIÓN CSE INE A1 · TEMARIO COMPLETO (667 FICHAS)</div>
+      <h1><em>Muestreo</em>: del espacio muestral al conglomerado</h1>
+      <p class="hero-sub">Macro-clase integral con notación matemática KaTeX sobre el Formulario (A–K), Capítulos 1–7, Primer Ejercicio del CSE (Parte II) y Sesgos. Auto-corrección con revelación tras el segundo fallo.</p>
+      <div class="hero-meta">
+        <div class="meta-chip"><small>Cobertura</small><strong>Form. A–K + Cap. 1–7 + P-II + Sesgos</strong></div>
+        <div class="meta-chip"><small>Entrenamiento</small><strong>180+ ítems interactivos</strong></div>
+        <div class="meta-chip"><small>Corrección</small><strong>Auto-check (revela al 2º fallo)</strong></div>
+      </div>
+    </section>
+
+    <!-- PLAN DE HOY -->
+    <section class="panel" id="sPlan">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">★</span>
+          <div><h2>Plan de la macro-clase y chuletario KaTeX</h2></div>
+        </div>
+        <span class="cue-pill">⏱ Form. A–K</span>
+      </div>
+      <p class="sub">Cobertura completa del temario oficial de Muestreo CSE INE A1 en seis bloques de entrenamiento.</p>
+      <div class="rail">
+        <div class="rail-seg"></div><div class="rail-seg"></div><div class="rail-seg"></div>
+        <div class="rail-seg"></div><div class="rail-seg"></div><div class="rail-seg"></div>
+      </div>
+      <div class="grid-3">
+        <div class="inner-card"><small>Bloque I · Form. A, B, I, J · Cap. 1–2</small><strong>Espacio muestral, HT/HH y MAS</strong><span>$\pi_i, \pi_{ij}$, SYG, $V_{N,n}, C_{N,n}, CR_{N,n}$, FPC $(1-f)$, Tchebychev y dominios.</span></div>
+        <div class="inner-card"><small>Bloque II · Form. C · Cap. 3</small><strong>Muestreo Estratificado</strong><span>Afijación PRO-Ney-CO, relación de Rao, semimuestras y no respuesta HH.</span></div>
+        <div class="inner-card"><small>Bloque III · Form. D · Cap. 4</small><strong>Razón, Regresión y Producto</strong><span>Sesgo $O(1/n)$, regresión separado/combinado y condición $\rho &lt; -\frac{1}{2}\frac{CV(X)}{CV(Y)}$.</span></div>
+        <div class="inner-card"><small>Bloque IV · Form. E · Cap. 5</small><strong>Probabilidades Desiguales (PPT)</strong><span>HH, HT, Brewer ($n=2$), Midzuno, Durbin, SCG y unidades de certeza ($np_i \ge 1$).</span></div>
+        <div class="inner-card"><small>Bloque V · Form. F · Cap. 6</small><strong>Conglomerados y Bietápico</strong><span>$deff \approx 1+(M-1)\rho$, Smith/Jessen, $m_{opt}$, regla de Durbin y conglomerados últimos.</span></div>
+        <div class="inner-card"><small>Bloque VI · Form. G, P-II · Cap. 7</small><strong>Sistemático, Bifásico, Ocasiones y Sesgos</strong><span>Tendencia/periodo, rotación, Bernoulli/Poisson, MCAR/MAR/NMAR y Hanson-Pritzker.</span></div>
+      </div>
+      <div class="formula-strip">
+        <div class="formula-pill"><small>HT vs HH</small>$$\hat{X}_{HT}=\sum_{i\in s}\frac{x_i}{\pi_i} \quad\Big|\quad \hat{X}_{HH}=\frac{1}{n}\sum_{k=1}^n\frac{x_k}{p_k}$$</div>
+        <div class="formula-pill"><small>Afijación PRO · Ney · CO</small>$$n_h \propto N_h \;\to\; N_h S_h \;\to\; \frac{N_h S_h}{\sqrt{c_h}$$</div>
+        <div class="formula-pill"><small>Conglomerados &amp; $m$ óptimo</small>$$deff \approx 1+(M-1)\rho \quad\Big|\quad m_{opt}=\sqrt{\frac{c_1}{c_2}\frac{1-\rho}{\rho}$$</div>
+      </div>
+    </section>
+
+    <!-- MICRO RETO -->
+    <section class="panel" id="sMicro">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">⚡</span>
+          <div><h2>Micro-reto: 60 segundos sin mirar (banco de 20)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 1 min</span>
+      </div>
+      <p class="sub">Seis preguntas relámpago sorteadas de los 20 ítems del banco completo.</p>
+      <div class="inner-card">
+        <div class="micro-hud" style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+          <span class="cue-pill">⏳ <strong id="microTimer">60s</strong></span>
+          <span class="cue-pill">✓ <strong id="microScore">0 / 6</strong></span>
+        </div>
+        <div id="microBox"><p style="margin:0;color:var(--text-muted)">Pulsa «Empezar» para lanzar una ronda de 6 preguntas en 60 segundos.</p></div>
+        <div class="action-row" style="margin-top:12px">
+          <button type="button" class="btn-primary" id="microStartBtn">Empezar reto 60s</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENTAMIENTO 6 PREGUNTAS -->
+    <section class="panel" id="s0">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">0</span>
+          <div><h2>Calentamiento conceptual (6 pilares del temario)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 8 min</span>
+      </div>
+      <p class="sub">Una pregunta clave por cada bloque del programa antes de desplegar la solución matemática.</p>
+      <div class="q-card">
+        <span class="tag terra">Bloque I · Espacio muestral &amp; HT/HH</span>
+        <p class="q-prompt">1. ¿Por qué $\hat{X}_{HT} = \sum_{i\in s} x_i/\pi_i$ es insesgado sin reposición, y qué exige la forma de Sen-Yates-Grundy para su varianza?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">$E[\hat{X}_{HT}] = \sum_{i=1}^N \frac{x_i}{\pi_i} E[I_i] = \sum x_i = X$. La forma $V_{SYG} = \frac{1}{2}\sum_{i\neq j}(\pi_i\pi_j - \pi_{ij})(\frac{x_i}{\pi_i}-\frac{x_j}{\pi_j})^2$ exige tamaño muestral fijo $n$ (para que $\sum_{j\neq i}\pi_{ij}=(n-1)\pi_i$).</div></details>
+      </div>
+      <div class="q-card">
+        <span class="tag terra">Bloque II · Estratificado &amp; Rao</span>
+        <p class="q-prompt">2. ¿Qué relación guardan las afijaciones PRO, Neyman y Óptima con costes, y qué garantiza la relación de J. N. K. Rao?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">PRO ($n_h \propto N_h$) da muestra autoponderada; Neyman ($n_h \propto N_h S_h$) minimiza $V$ a igual coste; Óptima ($n_h \propto N_h S_h / \sqrt{c_h}$) minimiza $V$ con $C=c_0+\sum c_h n_h$. Rao prueba que $V_{MAS} - V_{prop} \approx \frac{1-f}{n}\sum W_h(\bar{Y}_h-\bar{Y})^2 \ge 0$.</div></details>
+      </div>
+      <div class="q-card">
+        <span class="tag forest">Bloque III · Razón, Regresión y Producto</span>
+        <p class="q-prompt">3. ¿Cuándo supera el estimador de razón $\hat{\bar{Y}_R$ a $\bar{y}$, cuándo el de producto $\hat{\bar{Y}_P$, y cuándo el de regresión?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">Razón mejora si $\rho &gt; \frac{1}{2}\frac{CV(X)}{CV(Y)}$ (recta por el origen); Producto si $\rho &lt; -\frac{1}{2}\frac{CV(X)}{CV(Y)}$; Regresión tiene $V_{reg} \approx \frac{1-f}{n}S_y^2(1-\rho^2) \le \min(V_{MAS}, V_R)$ asintóticamente.</div></details>
+      </div>
+      <div class="q-card">
+        <span class="tag forest">Bloque IV · PPT (Brewer, Midzuno, Durbin, SCG)</span>
+        <p class="q-prompt">4. ¿Qué resuelve cada método PPT sin reposición (Brewer, Midzuno, Durbin) y cómo se tratan las unidades con $n p_i \ge 1$?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">Brewer ($n=2$) y Durbin ($n=2$) logran $\pi_i = 2p_i$ exactas (Durbin además asegura $\pi_i\pi_j \ge \pi_{ij}$); Midzuno hace exactamente insesgado al estimador de razón; SCG reduce $V$ frente a HH; si $n p_i \ge 1$, entra con certeza ($\pi_i=1$).</div></details>
+      </div>
+      <div class="q-card">
+        <span class="tag amber">Bloque V · Conglomerados &amp; Bietápico</span>
+        <p class="q-prompt">5. ¿Cómo influye $\rho$ en $deff$, qué dice la regla de Durbin en dos etapas y cuándo vale «conglomerados últimos»?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">$deff \approx 1 + (M-1)\rho &gt; 1$ si $\rho &gt; 0$. Durbin descompone $\hat{V} = \hat{V}_1(\hat{X}_i) + \sum \pi_i \hat{V}_2(\hat{X}_i)$ (¡con $\pi_i$, no $\pi_i^2$!). Si $f_1$ es despreciable, conglomerados últimos estima $V$ solo con la varianza entre totales de UPM.</div></details>
+      </div>
+      <div class="q-card">
+        <span class="tag amber">Bloque VI · Sistemático, Ocasiones, No Respuesta y Sesgos</span>
+        <p class="q-prompt">6. ¿Qué distingue MCAR, MAR y NMAR, cómo actúa HH ante no respuesta y qué mide el índice de Hanson-Pritzker?</p>
+        <details class="hint"><summary>Ver clave matemática</summary><div class="hint-body">MCAR no depende de nada (sin sesgo); MAR depende solo de $X$ observada (corrige reponderación); NMAR depende de $Y$ oculta (sesgo). HH submuestrea $1/k$ de no respondedores. Hanson-Pritzker $I = g/(2pq)$ mide varianza simple de respuesta en reentrevistas.</div></details>
+      </div>
+    </section>
+
+    <!-- LOS PATRONES DE HOY (6 PESTAÑAS INTERACTIVAS) -->
+    <section class="panel" id="sP">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">P</span>
+          <div><h2>Patrones clave y esquemas interactivos (temario completo)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 15 min</span>
+      </div>
+      <p class="sub">Navega por las 6 pestañas para repasar todo el Formulario A–K, Capítulos 1–7, Parte II y Sesgos con fórmulas KaTeX.</p>
+
+      <div class="pat-diag" id="patDiag">
+        <div class="pat-tabs" role="tablist">
+          <button type="button" class="pat-tab active" data-tab="0">1. Espacio muestral &amp; HT/HH</button>
+          <button type="button" class="pat-tab" data-tab="1">2. MAS &amp; Tamaños ($n_0, n$)</button>
+          <button type="button" class="pat-tab" data-tab="2">3. Estratificado &amp; Mejorados</button>
+          <button type="button" class="pat-tab" data-tab="3">4. PPT (Brewer/Midzuno/SCG)</button>
+          <button type="button" class="pat-tab" data-tab="4">5. Conglomerados &amp; Bietápico</button>
+          <button type="button" class="pat-tab" data-tab="5">6. Sistemático, Ocasiones &amp; Sesgos</button>
+        </div>
+        <div id="patDiagBody"></div>
+        <div class="pat-diag-ex" id="patDiagEx"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="inner-card accent-terra">
+          <span class="tag terra">Form. A, B, I, J</span>
+          <h4>Transversales, MAS y Tamaños</h4>
+          <ul>
+            <li><strong>Espacio muestral:</strong> $N^n$ (ord. c/r), $V_{N,n}$ (ord. s/r), $C_{N,n}$ (no ord. s/r), $CR_{N,n}$ (no ord. c/r).</li>
+            <li><strong>MAS s/r:</strong> $\pi_i=\frac{n}{N}$, $V(\bar{y})=\frac{1-f}{n}S^2$, $n=\frac{n_0}{1+n_0/N}$.</li>
+            <li><strong>Tchebychev:</strong> $n_0 = \frac{S^2}{\alpha E^2}$; ajuste $n_{adj}=n\cdot deff / r$.</li>
+          </ul>
+        </div>
+        <div class="inner-card accent-forest">
+          <span class="tag forest">Form. C, D</span>
+          <h4>Estratificado y Mejorados</h4>
+          <ul>
+            <li><strong>PRO-Ney-CO:</strong> $N_h \to N_h S_h \to N_h S_h / \sqrt{c_h}$.</li>
+            <li><strong>Razón:</strong> sesgo $O(1/n)$, eficiente si $\rho &gt; \frac{1}{2}\frac{CV(X)}{CV(Y)}$.</li>
+            <li><strong>Regresión:</strong> $V_{reg}\approx\frac{1-f}{n}S_y^2(1-\rho^2)$; separado vs combinado.</li>
+            <li><strong>Producto:</strong> eficiente si $\rho &lt; -\frac{1}{2}\frac{CV(X)}{CV(Y)}$.</li>
+          </ul>
+        </div>
+        <div class="inner-card accent-amber">
+          <span class="tag amber">Form. E, F, G, P-II</span>
+          <h4>PPT, Conglomerados y Otros</h4>
+          <ul>
+            <li><strong>PPT:</strong> certeza si $np_i \ge 1$; Brewer ($n=2$), Midzuno, Durbin, SCG.</li>
+            <li><strong>Bietápico:</strong> $deff\approx 1+(M-1)\rho$; $m_{opt}=\sqrt{\frac{c_1}{c_2}\frac{1-\rho}{\rho}}$; Durbin.</li>
+            <li><strong>Otros:</strong> sistemático ($k=N/n$), bifásico, ocasiones, HH/Rao, Hanson-Pritzker, MCAR/MAR/NMAR.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1: EL TRUCO -->
+    <section class="panel" id="s1">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">1</span>
+          <div><h2>El truco: 25 trampas de examen (Cap. 1–7 + P-II)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 15 min</span>
+      </div>
+      <p class="sub">Elige la opción correcta. Primer fallo: te pide revisar; segundo fallo: resalta la respuesta y explica.</p>
+      <div id="trickQuiz"></div>
+    </section>
+
+    <!-- A: FORMAS Y TERMINOS -->
+    <section class="panel" id="sA">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">A</span>
+          <div><h2>Fórmulas, autores y conceptos clave (25 huecos)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 15 min</span>
+      </div>
+      <p class="sub">Auto-corrección instantánea al acertar; si fallas, la solución aparece tras el segundo intento.</p>
+      <div class="inner-card" id="formsEx"></div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="checkFormsBtn">Comprobar todo</button>
+        <button type="button" class="btn-secondary" id="resetFormsBtn">Reiniciar</button>
+        <span id="formsStatus" style="font-weight:700"></span>
+      </div>
+    </section>
+
+    <!-- B: REGLAS MNEMOTECNICAS -->
+    <section class="panel" id="sB">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">B</span>
+          <div><h2>Reglas mnemotécnicas y lectura rápida (Apartado K completo)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 8 min</span>
+      </div>
+      <p class="sub">Ocho bloques de lectura pausada con barra <span class="chunk-bar">|</span> para fijar acrónimos, autores, $-1$ y listas de comprobación.</p>
+      <div id="chunksList"></div>
+    </section>
+
+    <!-- C: CASOS PRACTICOS -->
+    <section class="panel" id="sC">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">C</span>
+          <div><h2>Cálculos rápidos y casos prácticos (25 huecos)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 15 min</span>
+      </div>
+      <p class="sub">25 ejercicios numéricos y de diagnóstico directo (auto-corrección con revelación al segundo intento).</p>
+      <div class="inner-card" id="formulasEx"></div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="checkFormulasBtn">Comprobar casos</button>
+        <button type="button" class="btn-secondary" id="resetFormulasBtn">Reiniciar</button>
+        <span id="formulasStatus" style="font-weight:700"></span>
+      </div>
+    </section>
+
+    <!-- R: OTRA VEZ SIN MIRAR -->
+    <section class="panel" id="sR">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">R</span>
+          <div><h2>Otra vez, sin mirar: 25 contrastes clásicos</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 15 min</span>
+      </div>
+      <p class="sub">Elige la afirmación verdadera entre dos opciones muy parecidas de examen.</p>
+      <div id="mistakeBank"></div>
+    </section>
+
+    <!-- J: TRES MINIJUEGOS -->
+    <section class="panel" id="sJ">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">J</span>
+          <div><h2>Tres minijuegos de consolidación (60 ítems)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 20 min</span>
+      </div>
+      <p class="sub">20 reglas para ordenar (auto-corrección al 2º fallo), 20 parejas y 20 clasificaciones ultrarrápidas.</p>
+
+      <div class="inner-card" style="margin-bottom:16px">
+        <span class="tag terra" style="margin-bottom:8px">Minijuego 1 · Ordena la regla (20 frases, auto-check 2º intento)</span>
+        <div id="mg1Container"></div>
+      </div>
+
+      <div class="inner-card" style="margin-bottom:16px">
+        <span class="tag forest" style="margin-bottom:8px">Minijuego 2 · Empareja concepto y fórmula (20 parejas)</span>
+        <div class="pair-grid">
+          <div id="mg2Left"></div>
+          <div id="mg2Right"></div>
+        </div>
+        <p id="mg2Status" style="font-weight:700;margin:10px 0 0"></p>
+      </div>
+
+      <div class="inner-card">
+        <span class="tag amber" style="margin-bottom:8px">Minijuego 3 · Clasificación rápida (20 ítems)</span>
+        <div id="mg3Box"></div>
+      </div>
+    </section>
+
+    <!-- D: DIALOGO RAMIFICADO CSE INE A1 -->
+    <section class="panel" id="sD">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge terra">D</span>
+          <div><h2>Defensa ante el Tribunal CSE INE A1 y checklist TA-DIN</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 12 min</span>
+      </div>
+      <p class="sub">Paso 1: Defiende 5 decisiones metodológicas ante el tribunal. Paso 2: Verifica los 6 puntos de control TA-DIN.</p>
+      <div class="inner-card" style="margin-bottom:16px">
+        <div id="chatLog" class="chat-log"></div>
+        <div id="chatOpts" class="opts" style="margin-top:10px"></div>
+        <div class="action-row" style="margin-top:10px">
+          <button type="button" class="btn-secondary" id="restartChatBtn">Reiniciar defensa</button>
+        </div>
+      </div>
+
+      <div class="inner-card">
+        <span class="tag forest" style="margin-bottom:8px">Lista de comprobación TA-DIN completa</span>
+        <div class="check-row"><input type="checkbox" id="ck1"><label for="ck1">Domino espacio muestral ($N^n, V_{N,n}, C_{N,n}, CR_{N,n}$), $\pi_i, \pi_{ij}$, HT, HH y condición de SYG ($n$ fijo).</label></div>
+        <div class="check-row"><input type="checkbox" id="ck2"><label for="ck2">Calculo tamaños muestrales ($n_0$, FPC, error relativo $\gamma$, Tchebychev, ajuste $deff$ y tasa $r$).</label></div>
+        <div class="check-row"><input type="checkbox" id="ck3"><label for="ck3">Aplico PRO-Ney-CO, relación de Rao, semimuestras y estimadores de razón, regresión y producto.</label></div>
+        <div class="check-row"><input type="checkbox" id="ck4"><label for="ck4">Distingo Brewer ($n=2$), Midzuno, Durbin ($n=2$), SCG y unidades de certeza ($n p_i \ge 1$).</label></div>
+        <div class="check-row"><input type="checkbox" id="ck5"><label for="ck5">Manejo $deff \approx 1+(M-1)\rho$, Smith/Jessen, $m_{opt}$, regla de Durbin ($\pi_i$, no $\pi_i^2$) y conglomerados últimos.</label></div>
+        <div class="check-row"><input type="checkbox" id="ck6"><label for="ck6">Controlo sistemático, bifásico, ocasiones sucesivas, HH/Rao, MCAR/MAR/NMAR y Hanson-Pritzker.</label></div>
+      </div>
+    </section>
+
+    <!-- E: EJERCICIOS NUMERICOS PASO A PASO (EXAMEN PRACTICO CSE) -->
+    <section class="panel" id="sE">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">E</span>
+          <div><h2>Ejercicios numéricos paso a paso (tipo examen práctico CSE)</h2></div>
+        </div>
+        <span class="cue-pill">⏱ 20 min</span>
+      </div>
+      <p class="sub">Cuatro supuestos prácticos completos del CSE INE A1. Resuelve cada paso con auto-corrección (revela la solución tras el 2º fallo) y consulta el desarrollo KaTeX si lo necesitas.</p>
+      <div id="practicalBox"></div>
+    </section>
+
+    <footer style="text-align:center;color:var(--text-muted);font-size:13px;padding:18px 0 36px">
+      CSE INE A1 · Muestreo · Macro-clase completa con KaTeX
+    </footer>
+  </main>
+
+  <script>
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // ---------- Theme, Compact/Focus, Sound, TOC ----------
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('macro_muestreo_theme') === 'dark') { root.classList.add('dark'); themeBtn.textContent = '☀️'; }
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('macro_muestreo_theme', isDark ? 'dark' : 'light');
+    });
+
+    const btnCompact = document.getElementById('btnCompact');
+    const btnFocus = document.getElementById('btnFocus');
+    btnCompact.addEventListener('click', () => { document.body.classList.remove('focus-mode'); btnCompact.classList.add('active'); btnFocus.classList.remove('active'); });
+    btnFocus.addEventListener('click', () => { document.body.classList.add('focus-mode'); btnFocus.classList.add('active'); btnCompact.classList.remove('active'); });
+
+    let soundOn = true;
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? '🔔' : '🔕'; soundBtn.setAttribute('aria-pressed', String(soundOn)); });
+
+    const tocBtn = document.getElementById('tocBtn');
+    const tocMenu = document.getElementById('tocMenu');
+    tocBtn.addEventListener('click', () => { tocMenu.hidden = !tocMenu.hidden; tocBtn.setAttribute('aria-expanded', String(!tocMenu.hidden)); });
+    tocMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { tocMenu.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); }));
+
+    // ---------- Audio feedback ----------
+    let actx = null;
+    function tone(ok) {
+      if (!soundOn) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = ok ? 'sine' : 'triangle';
+        o.frequency.value = ok ? 660 : 220;
+        g.gain.setValueAtTime(0.08, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.18);
+        o.connect(g); g.connect(actx.destination);
+        o.start(); o.stop(actx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    // ---------- First-try Score Tracker ----------
+    let firstTotal = 0, firstOk = 0;
+    const seenQuestions = new Set();
+    function recordFirstTry(qId, isOk) {
+      if (seenQuestions.has(qId)) return;
+      seenQuestions.add(qId);
+      firstTotal++;
+      if (isOk) firstOk++;
+      document.getElementById('scorePill').textContent = `A la primera: ${firstOk} / ${firstTotal}`;
+    }
+    function norm(s) {
+      return (s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    // ---------- 6 Interactive Diagrams ----------
+    const diagTabs = document.querySelectorAll('.pat-tab[data-tab]');
+    const diagBody = document.getElementById('patDiagBody');
+    const diagEx = document.getElementById('patDiagEx');
+    const diagData = [
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--forest)" stroke-width="1.5"/>
+          <text x="180" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--forest-text)">Espacio muestral (N unidades, tamaño n)</text>
+          <text x="180" y="74" text-anchor="middle" font-size="13" fill="var(--text-primary)">Ordenadas c/r: Nⁿ  |  Ordenadas s/r: V(N,n)</text>
+          <text x="180" y="102" text-anchor="middle" font-size="13" fill="var(--text-primary)">No ord. s/r: C(N,n) | No ord. c/r: CR(N,n)</text>
+          <text x="180" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">Con reposición: E[distintas] = N - Σ(1-pᵢ)ⁿ</text>
+
+          <rect x="380" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--terra)" stroke-width="1.5"/>
+          <text x="540" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--terra-text)">Estimadores Transversales (HT vs HH)</text>
+          <text x="540" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">HT (sin rep.): Σ xᵢ / πᵢ</text>
+          <text x="540" y="98" text-anchor="middle" font-size="12" fill="var(--text-muted)">SYG exige n fijo: ½Σ(πᵢπⱼ - πᵢⱼ)(xᵢ/πᵢ - xⱼ/πⱼ)²</text>
+          <text x="540" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">HH (con rep.): (1/n) Σ xₖ / pₖ</text>
+          <text x="540" y="152" text-anchor="middle" font-size="12" fill="var(--text-muted)">deff = V(diseño) / V(MAS igual n)</text>
+        </svg>`,
+        ex: "<strong>Apartados A &amp; I:</strong> $$\\pi_i = \\sum_{s\\ni i} p(s), \\quad \\pi_{ij} = \\sum_{s\\ni i,j} p(s), \\quad CR_{N,n} = \\binom{N+n-1}{n}$$"
+      },
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="320" height="154" rx="14" fill="var(--ok-bg)" stroke="var(--ok-text)" stroke-width="1.5"/>
+          <text x="180" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ok-text)">MAS sin reposición (FPC = 1 - n/N)</text>
+          <text x="180" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">πᵢ = n/N  |  πᵢⱼ = n(n-1) / [N(N-1)]</text>
+          <text x="180" y="106" text-anchor="middle" font-size="13" fill="var(--text-primary)">V(ȳ) = (1 - f) S² / n</text>
+          <text x="180" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">Dominio D: N·(Σ xᵢ)/n es insesgado</text>
+
+          <rect x="380" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="540" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--amber)">Tamaños muestrales (Form. J)</text>
+          <text x="540" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">Normal: n₀ = z² S² / E²  →  n = n₀ / (1 + n₀/N)</text>
+          <text x="540" y="106" text-anchor="middle" font-size="13" fill="var(--text-primary)">Tchebychev: n₀ = S² / (α E²)</text>
+          <text x="540" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">Ajustes: n_adj = n · deff / r</text>
+        </svg>`,
+        ex: "<strong>Apartados B &amp; J:</strong> Error relativo $\\gamma = E/\\bar{Y} \\implies n_0 = z_{\\alpha/2}^2 CV^2 / \\gamma^2$. Para proporciones: $n_0 = z_{\\alpha/2}^2 P Q / E^2$."
+      },
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="215" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--terra)" stroke-width="1.5"/>
+          <text x="127" y="44" text-anchor="middle" font-weight="700" font-size="13.5" fill="var(--terra-text)">PRO · Ney · CO</text>
+          <text x="127" y="76" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">PRO: nₕ ∝ Nₕ (autopond.)</text>
+          <text x="127" y="104" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">Ney: nₕ ∝ Nₕ Sₕ</text>
+          <text x="127" y="132" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">CO: nₕ ∝ Nₕ Sₕ / √cₕ</text>
+
+          <rect x="252" y="18" width="215" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--forest)" stroke-width="1.5"/>
+          <text x="359" y="44" text-anchor="middle" font-weight="700" font-size="13.5" fill="var(--forest-text)">Razón &amp; Producto</text>
+          <text x="359" y="76" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">Razón: (ȳ/x̄)X̄, sesgo O(1/n)</text>
+          <text x="359" y="104" text-anchor="middle" font-size="12" fill="var(--text-muted)">Mejor si ρ &gt; ½ CV(X)/CV(Y)</text>
+          <text x="359" y="132" text-anchor="middle" font-size="12" fill="var(--text-muted)">Prod.: ρ &lt; -½ CV(X)/CV(Y)</text>
+
+          <rect x="484" y="18" width="216" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="592" y="44" text-anchor="middle" font-weight="700" font-size="13.5" fill="var(--amber)">Regresión &amp; Semimuestras</text>
+          <text x="592" y="76" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">V(reg) ≈ (1-f)Sᵧ²(1-ρ²)/n</text>
+          <text x="592" y="104" text-anchor="middle" font-size="12" fill="var(--text-muted)">Separado vs Combinado</text>
+          <text x="592" y="132" text-anchor="middle" font-size="12" fill="var(--text-muted)">Pseudoreiteraciones (nₕ=2)</text>
+        </svg>`,
+        ex: "<strong>Apartados C &amp; D:</strong> $$V_{MAS} - V_{prop} \\approx \\frac{1-f}{n}\\sum W_h(\\bar{Y}_h - \\bar{Y})^2 \\ge 0 \\;(\\text{Relación de J. N. K. Rao})$$"
+      },
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--terra)" stroke-width="1.5"/>
+          <text x="180" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--terra-text)">PPT con y sin reposición</text>
+          <text x="180" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">HH (c/r): (1/n) Σ xₖ/pₖ</text>
+          <text x="180" y="104" text-anchor="middle" font-size="13" fill="var(--text-primary)">Certeza: si n·pᵢ ≥ 1 → πᵢ = 1</text>
+          <text x="180" y="134" text-anchor="middle" font-size="12" fill="var(--text-muted)">SCG: esquema mixto que mejora a HH</text>
+
+          <rect x="380" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--forest)" stroke-width="1.5"/>
+          <text x="540" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--forest-text)">Métodos clásicos sin reposición</text>
+          <text x="540" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">Brewer (n=2): πᵢ = 2pᵢ exactas</text>
+          <text x="540" y="104" text-anchor="middle" font-size="13" fill="var(--text-primary)">Durbin (n=2): πᵢ=2pᵢ y πᵢπⱼ ≥ πᵢⱼ</text>
+          <text x="540" y="134" text-anchor="middle" font-size="12" fill="var(--text-muted)">Midzuno: 1ª PPT + MAS → razón insesgada</text>
+        </svg>`,
+        ex: "<strong>Apartado E (Cap. 5):</strong> $$V(\\hat{X}_{HH}) = \\frac{1}{n}\\sum_{i=1}^N p_i\\left(\\frac{x_i}{p_i}-X\\right)^2$$"
+      },
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="320" height="154" rx="14" fill="var(--bad-bg)" stroke="var(--bad-text)" stroke-width="1.5"/>
+          <text x="180" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--bad-text)">Conglomerados (deff &gt; 1 si ρ &gt; 0)</text>
+          <text x="180" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">V(ȳ_c) ≈ [S²/(nM)] · [1 + (M-1)ρ]</text>
+          <text x="180" y="106" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">Smith-Jessen: S_w²(M) = A·Mᵍ</text>
+          <text x="180" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">Ideal: conglomerados heterogéneos (ρ ≤ 0)</text>
+
+          <rect x="380" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--forest)" stroke-width="1.5"/>
+          <text x="540" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--forest-text)">Bietápico &amp; Regla de Durbin</text>
+          <text x="540" y="76" text-anchor="middle" font-size="13" fill="var(--text-primary)">m_opt = √[(c₁/c₂)·(1-ρ)/ρ]</text>
+          <text x="540" y="106" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">Durbin: V̂ = V̂₁(X̂ᵢ) + Σ πᵢ V̂₂(X̂ᵢ)</text>
+          <text x="540" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">Conglomerados últimos: solo entre UPM si f₁≈0</text>
+        </svg>`,
+        ex: "<strong>Apartado F (Cap. 6):</strong> Cuidado en Durbin: en el estimador insesgado la componente «dentro» entra multiplicada por $\\pi_i$ (no $\\pi_i^2$)."
+      },
+      {
+        svg: `<svg class="pat-diag-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="180" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--amber)">Sistemático, Bifásico y Ocasiones</text>
+          <text x="180" y="76" text-anchor="middle" font-size="12.5" fill="var(--text-primary)">Tendencia lineal → sistemático mejora MAS</text>
+          <text x="180" y="104" text-anchor="middle" font-size="12.5" fill="var(--bad-text)">Patrón periódico = k → varianza máxima</text>
+          <text x="180" y="134" text-anchor="middle" font-size="12" fill="var(--text-muted)">Bifásico: fase 1 clasifica; Ocasiones: rotación</text>
+
+          <rect x="380" y="18" width="320" height="154" rx="14" fill="var(--bg-surface)" stroke="var(--terra)" stroke-width="1.5"/>
+          <text x="540" y="44" text-anchor="middle" font-weight="700" font-size="14" fill="var(--terra-text)">No Respuesta y Sesgos (P-II)</text>
+          <text x="540" y="74" text-anchor="middle" font-size="12.5" fill="var(--ok-text)">MCAR: sin sesgo | MAR: corrige con X</text>
+          <text x="540" y="102" text-anchor="middle" font-size="12.5" fill="var(--bad-text)">NMAR: depende de Y → Sesgo W₂(Ȳ₁-Ȳ₂)</text>
+          <text x="540" y="134" text-anchor="middle" font-size="12" fill="var(--text-muted)">HH submuestreo | Hanson-Pritzker: g/(2pq)</text>
+        </svg>`,
+        ex: "<strong>Apartado G, P-II &amp; Sesgos:</strong> En muestreo de Bernoulli o Poisson el tamaño $n$ es aleatorio; la imputación por vecino más próximo asume MAR."
+      }
+    ];
+    function renderDiag(idx) {
+      diagTabs.forEach((b, i) => b.classList.toggle('active', i === idx));
+      diagBody.innerHTML = diagData[idx].svg;
+      diagEx.innerHTML = diagData[idx].ex;
+      renderMath(diagEx);
+    }
+    diagTabs.forEach((b, i) => b.addEventListener('click', () => renderDiag(i)));
+    renderDiag(0);
+
+    // ---------- Micro-reto ----------
+    const microPool = [{"id": "m1", "q": "¿Qué estimador es insesgado en muestreo SIN reposición con probabilidades desiguales $\\pi_i$?", "opts": ["Horvitz-Thompson (HT)", "Hansen-Hurwitz (HH)", "Estimador de razón"], "ans": "Horvitz-Thompson (HT)", "exp": "HT pondera por $1/\\pi_i$ sin reposición; HH pondera por $1/(n p_i)$ con reposición."}, {"id": "m2", "q": "En muestreo estratificado, ¿qué afijación produce siempre una muestra autoponderada?", "opts": ["Afijación proporcional", "Afijación de Neyman", "Afijación óptima con costes"], "ans": "Afijación proporcional", "exp": "Con $n_h = n(N_h/N)$, el factor de elevación $N_h/n_h = N/n$ es constante."}, {"id": "m3", "q": "El estimador de producto $\\hat{\\bar{Y}}_P = \\bar{y}\\bar{x}/\\bar{X}$ supera a $\\bar{y}$ cuando:", "opts": ["$\\rho < -\\frac{1}{2}\\frac{CV(X)}{CV(Y)}$", "$\\rho > \\frac{1}{2}\\frac{CV(X)}{CV(Y)}$", "$\\rho = 0$"], "ans": "$\\rho < -\\frac{1}{2}\\frac{CV(X)}{CV(Y)}$", "exp": "Exige correlación suficientemente negativa entre $Y$ y $X$."}, {"id": "m4", "q": "En conglomerados de igual tamaño $M$ con $\\rho > 0$, el efecto de diseño $deff \\approx 1 + (M-1)\\rho$ cumple:", "opts": ["$deff > 1$", "$deff < 1$", "$deff = 0$"], "ans": "$deff > 1$", "exp": "La homogeneidad interna ($\\rho > 0$) infla la varianza frente al MAS."}, {"id": "m5", "q": "En muestreo sistemático ($k = N/n$), si el marco tiene un patrón periódico de periodo $k$:", "opts": ["Aumenta gravemente la varianza", "Equivale al MAS", "La varianza se anula"], "ans": "Aumenta gravemente la varianza", "exp": "Todas las unidades caen en la misma fase del ciclo, disparando la varianza."}, {"id": "m6", "q": "Cuando la falta de respuesta depende del valor oculto de $Y$ (incluso fijando $X$), el mecanismo es:", "opts": ["NMAR (No ignorable)", "MCAR", "MAR"], "ans": "NMAR (No ignorable)", "exp": "NMAR depende de la variable no observada $Y$ y no se corrige solo reponderando por $X$."}, {"id": "m7", "q": "La forma de Sen-Yates-Grundy (SYG) para $V(\\hat{X}_{HT})$ exige:", "opts": ["Tamaño muestral fijo $n$", "Reposición en cada extracción", "Probabilidades iguales"], "ans": "Tamaño muestral fijo $n$", "exp": "Si $n$ es aleatorio (ej. Bernoulli o Poisson), SYG no es válida."}, {"id": "m8", "q": "En afijación óptima con coste $C = c_0 + \\sum c_h n_h$, $n_h$ es proporcional a:", "opts": ["$N_h S_h / \\sqrt{c_h}$", "$N_h S_h \\sqrt{c_h}$", "$N_h / (S_h \\sqrt{c_h})$"], "ans": "$N_h S_h / \\sqrt{c_h}$", "exp": "Más muestra en estratos grandes, variables y baratos ($1/\\sqrt{c_h}$)."}, {"id": "m9", "q": "El estimador de razón $\\hat{Y}_R = (\\bar{y}/\\bar{x}) X$ tiene sesgo de orden:", "opts": ["$O(1/n)$", "$O(1/\\sqrt{n})$", "Nulo siempre"], "ans": "$O(1/n)$", "exp": "Es consistente pero sesgado $O(1/n)$ en muestras finitas (salvo bajo Midzuno)."}, {"id": "m10", "q": "¿Qué método PPT sin reposición para $n = 2$ logra exactamente $\\pi_i = 2p_i$?", "opts": ["Método de Brewer", "Método de Midzuno", "Esquema de Hansen-Hurwitz"], "ans": "Método de Brewer", "exp": "Brewer ($n=2$) sortea la 1ª unidad proporcional a $p_i(1-p_i)/(1-2p_i)$."}, {"id": "m11", "q": "El método de conglomerados últimos en bietápico estima la varianza usando solo:", "opts": ["La varianza entre totales estimados de UPM", "La varianza intra-conglomerado", "El factor $(1-f_2)$"], "ans": "La varianza entre totales estimados de UPM", "exp": "Si $f_1$ es pequeña, la varianza entre totales de UPM captura las dos etapas."}, {"id": "m12", "q": "El índice de Hanson y Pritzker $I = g/(2pq)$ mide:", "opts": ["Varianza simple de respuesta (entrevista repetida)", "Efecto de diseño", "Sesgo del estimador de razón"], "ans": "Varianza simple de respuesta (entrevista repetida)", "exp": "Evalúa la inconsistencia entre dos mediciones independientes."}, {"id": "m13", "q": "En un marco ordenado con tendencia lineal creciente, ¿qué diseño es más preciso?", "opts": ["Sistemático frente a MAS", "MAS frente a sistemático", "Bernoulli frente a MAS"], "ans": "Sistemático frente a MAS", "exp": "El paso $k$ recorre uniformemente toda la tendencia."}, {"id": "m14", "q": "El factor de corrección por población finita (FPC) en MAS sin reposición es:", "opts": ["$1 - n/N$", "$n/N$", "$1 + n/N$"], "ans": "$1 - n/N$", "exp": "Multiplica a $S^2/n$ en $V(\\bar{y})$."}, {"id": "m15", "q": "En la técnica de Hansen-Hurwitz para no respuesta, se submuestrea una fracción de los:", "opts": ["No respondedores iniciales", "Respondedores iniciales", "Estratos más pequeños"], "ans": "No respondedores iniciales", "exp": "Elimina el sesgo de no respuesta submuestreando a los no respondedores."}, {"id": "m16", "q": "¿Cuántas muestras NO ordenadas CON reposición de tamaño $n$ hay en $N$ unidades?", "opts": ["$\\binom{N+n-1}{n}$", "$\\binom{N}{n}$", "$N^n$"], "ans": "$\\binom{N+n-1}{n}$", "exp": "Son combinaciones con repetición $CR_{N,n}$."}, {"id": "m17", "q": "En el modelo de F. Smith, la varianza entre conglomerados decrece con $M$ según $S_b^2(M)$ ligado a:", "opts": ["$S_w^2(M) = A M^g$", "$S_w^2(M) = 0$", "$\\rho = -1$"], "ans": "$S_w^2(M) = A M^g$", "exp": "Permite hallar el tamaño óptimo de conglomerado $M$ junto a Jessen."}, {"id": "m18", "q": "El tamaño óptimo de submuestra por UPM en bietápico con coste $C = c_1 n + c_2 n m$ es:", "opts": ["$m_{opt} = \\sqrt{\\frac{c_1}{c_2}\\frac{1-\\rho}{\\rho}}$", "$m_{opt} = \\sqrt{\\frac{c_2}{c_1}\\frac{\\rho}{1-\\rho}}$", "$m_{opt} = c_1 / c_2$"], "ans": "$m_{opt} = \\sqrt{\\frac{c_1}{c_2}\\frac{1-\\rho}{\\rho}}$", "exp": "A mayor coste de UPM ($c_1$) o menor homogeneidad ($\\rho$), conviene mayor $m$."}, {"id": "m19", "q": "Para ajustar un tamaño muestral $n$ por tasa de respuesta esperada $r$ y efecto de diseño $deff$, calculamos:", "opts": ["$n_{adj} = n \\cdot deff / r$", "$n_{adj} = n \\cdot r / deff$", "$n_{adj} = n / (deff \\cdot r)$"], "ans": "$n_{adj} = n \\cdot deff / r$", "exp": "Se multiplica por $deff$ (complejidad) y se divide por $r$ (caída de campo)."}, {"id": "m20", "q": "En muestreo de Poisson, cada unidad $i$ se incluye independientemente con probabilidad $\\pi_i$. Su tamaño $n$ es:", "opts": ["Aleatorio", "Fijo igual a $\\sum \\pi_i$", "Siempre par"], "ans": "Aleatorio", "exp": "$E[n] = \\sum \\pi_i$, pero $n$ realizado varía en cada muestra."}];
+    let microDeck = [], microIdx = 0, microScore = 0, microTime = 60, microTimerId = null;
+    const microBox = document.getElementById('microBox');
+    const microTimerEl = document.getElementById('microTimer');
+    const microScoreEl = document.getElementById('microScore');
+    const microStartBtn = document.getElementById('microStartBtn');
+
+    function renderMicroStep() {
+      if (microIdx >= microDeck.length || microTime <= 0) {
+        clearInterval(microTimerId); microTimerId = null;
+        microBox.innerHTML = `<p style="font-weight:700;margin:0 0 8px">${microTime <= 0 ? '⏱ ¡Tiempo!' : '✓ ¡Reto completado!'} Aciertos: ${microScore} / ${microDeck.length}</p>`;
+        microStartBtn.style.display = 'inline-flex';
+        microStartBtn.textContent = 'Repetir reto 60s';
+        return;
+      }
+      const item = microDeck[microIdx];
+      microBox.innerHTML = `
+        <p style="font-family:var(--f-mono);font-size:12px;color:var(--text-muted);margin:0 0 6px">Pregunta ${microIdx + 1} de ${microDeck.length}</p>
+        <p class="q-prompt">${item.q}</p>
+        <div class="opts"></div>
+        <div class="feedback"></div>`;
+      const optsDiv = microBox.querySelector('.opts');
+      const fb = microBox.querySelector('.feedback');
+      item.opts.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt-btn'; b.innerHTML = opt;
+        b.addEventListener('click', () => {
+          const ok = opt === item.ans;
+          tone(ok);
+          if (ok) microScore++;
+          microScoreEl.textContent = `${microScore} / ${microDeck.length}`;
+          optsDiv.querySelectorAll('button').forEach((x, xi) => { x.disabled = true; if (item.opts[xi] === item.ans) x.classList.add('fx-ok'); });
+          if (!ok) b.classList.add('fx-bad');
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+          fb.innerHTML = (ok ? '✓ ¡Exacto! ' : '✗ ') + item.exp;
+          renderMath(fb);
+          setTimeout(() => { microIdx++; renderMicroStep(); }, 1100);
+        });
+        optsDiv.appendChild(b);
+      });
+      renderMath(microBox);
+    }
+    microStartBtn.addEventListener('click', () => {
+      clearInterval(microTimerId);
+      microTime = 60; microIdx = 0; microScore = 0;
+      microDeck = [...microPool].sort(() => Math.random() - 0.5).slice(0, 6);
+      microTimerEl.textContent = '60s';
+      microScoreEl.textContent = `0 / ${microDeck.length}`;
+      microStartBtn.style.display = 'none';
+      renderMicroStep();
+      microTimerId = setInterval(() => {
+        microTime--; microTimerEl.textContent = microTime + 's';
+        if (microTime <= 0) renderMicroStep();
+      }, 1000);
+    });
+
+    // ---------- Section 1: El truco (25 ítems, 2-attempt reveal) ----------
+    const trickItems = [{"id": "t1", "q": "En MAS sin reposición de tamaño $n$ sobre $N$, las probabilidades $\\pi_i$ y $\\pi_{ij}$ valen:", "opts": ["$\\pi_i = \\frac{n}{N},\\; \\pi_{ij} = \\frac{n(n-1)}{N(N-1)}$", "$\\pi_i = \\frac{1}{N},\\; \\pi_{ij} = \\frac{1}{N^2}$", "$\\pi_i = \\frac{n}{N},\\; \\pi_{ij} = \\frac{n^2}{N^2}$"], "ans": "$\\pi_i = \\frac{n}{N},\\; \\pi_{ij} = \\frac{n(n-1)}{N(N-1)}$", "exp": "Se obtiene dividiendo las muestras que contienen a $i$ (o a $i,j$) entre $\\binom{N}{n}$."}, {"id": "t2", "q": "En muestreo CON reposición de $n$ extracciones con probabilidad $p_i$, el número esperado de unidades distintas es:", "opts": ["$N - \\sum_{i=1}^N (1-p_i)^n$", "$n(1 - n/N)$", "$\\sum p_i^n$"], "ans": "$N - \\sum_{i=1}^N (1-p_i)^n$", "exp": "La probabilidad de que $i$ salga al menos una vez es $1 - (1-p_i)^n$."}, {"id": "t3", "q": "La varianza de Horvitz-Thompson en su forma de Sen-Yates-Grundy $V_{SYG}(\\hat{X}_{HT}) = \\frac{1}{2}\\sum_{i\\neq j}(\\pi_i\\pi_j - \\pi_{ij})(\\frac{x_i}{\\pi_i}-\\frac{x_j}{\\pi_j})^2$ requiere:", "opts": ["Tamaño muestral fijo $n$", "Muestreo con reposición", "Que $\\pi_i$ sea constante"], "ans": "Tamaño muestral fijo $n$", "exp": "Solo con $n$ fijo se cumple $\\sum_{j\\neq i}\\pi_{ij} = (n-1)\\pi_i$."}, {"id": "t4", "q": "Para estimar un tamaño muestral $n$ en MAS sin normalidad conocida, usamos la desigualdad de Tchebychev:", "opts": ["$n_0 = \\frac{S^2}{\\alpha E^2}$", "$n_0 = \\frac{z_{\\alpha/2}^2 S^2}{E^2}$", "$n_0 = \\frac{p q}{E}$"], "ans": "$n_0 = \\frac{S^2}{\\alpha E^2}$", "exp": "Tchebychev sustituye $z_{\\alpha/2}^2$ por $1/\\alpha$ (cota más conservadora)."}, {"id": "t5", "q": "En MAS sin reposición, el estimador de un total en un dominio $D$ de tamaño muestral aleatorio $n_D$ es $\\hat{X}_D = \\frac{N}{n}\\sum_{i\\in s_D} x_i$, que resulta:", "opts": ["Insesgado", "Sesgado $O(1/n)$", "Inconsistente"], "ans": "Insesgado", "exp": "Al definir $x_i^* = x_i$ si $i\\in D$ y $0$ fuera, es un HT/MAS estándar insesgado."}, {"id": "t6", "q": "Si conocemos el tamaño poblacional $N_D$ del dominio $D$, el estimador post-estratificado $\\hat{X}_{D,post} = N_D \\bar{x}_D$ tiene:", "opts": ["Menor varianza que $\\frac{N}{n}\\sum_{i\\in s_D} x_i$ (condicionado)", "Mayor varianza siempre", "Sesgo constante $N_D$"], "ans": "Menor varianza que $\\frac{N}{n}\\sum_{i\\in s_D} x_i$ (condicionado)", "exp": "Aprovechar $N_D$ conocido elimina la variabilidad aleatoria de $n_D$."}, {"id": "t7", "q": "En muestreo estratificado con presupuesto fijo $C = c_0 + \\sum c_h n_h$, la afijación óptima hace:", "opts": ["$n_h \\propto \\frac{N_h S_h}{\\sqrt{c_h}}$", "$n_h \\propto N_h S_h \\sqrt{c_h}$", "$n_h \\propto \\frac{N_h}{S_h \\sqrt{c_h}}$"], "ans": "$n_h \\propto \\frac{N_h S_h}{\\sqrt{c_h}}$", "exp": "Minimiza $\\sum W_h^2 S_h^2 / n_h$ sujeto a $\\sum c_h n_h = C - c_0$."}, {"id": "t8", "q": "La relación de J. N. K. Rao demuestra que la afijación proporcional frente al MAS:", "opts": ["Gana precisión proporcional a $\\sum W_h (\\bar{Y}_h - \\bar{Y})^2$", "Siempre pierde precisión", "Solo mejora si $S_h$ es igual"], "ans": "Gana precisión proporcional a $\\sum W_h (\\bar{Y}_h - \\bar{Y})^2$", "exp": "Elimina la varianza entre medias de estratos (salvo términos $O(1/N)$)."}, {"id": "t9", "q": "En el método de pseudoreiteraciones (semimuestras repetidas) para varianza estratificada con $n_h = 2$:", "opts": ["Se elige 1 unidad de cada estrato por réplica", "Se duplican los estratos pares", "Se ignora $W_h$"], "ans": "Se elige 1 unidad de cada estrato por réplica", "exp": "Con $n_h = 2$ por estrato, las semimuestras equilibradas (Hadamard) estiman $V(\\bar{y}_{st})$."}, {"id": "t10", "q": "El estimador de razón $\\hat{Y}_R = \\frac{\\bar{y}}{\\bar{x}} X$ mejora a $N\\bar{y}$ aproximadamente cuando:", "opts": ["$\\rho > \\frac{1}{2}\\frac{CV(X)}{CV(Y)}$", "$\\rho < 0$", "$CV(X) > 2 CV(Y)$"], "ans": "$\\rho > \\frac{1}{2}\\frac{CV(X)}{CV(Y)}$", "exp": "Requiere correlación positiva suficientemente fuerte respecto al cociente de CVs."}, {"id": "t11", "q": "La varianza del estimador de regresión lineal $\\hat{\\bar{y}}_{reg} = \\bar{y} + \\hat{b}(\\bar{X} - \\bar{x})$ en muestra grande es aproximadamente:", "opts": ["$\\frac{1-f}{n} S_y^2 (1 - \\rho^2)$", "$\\frac{1-f}{n} S_y^2 (1 + \\rho^2)$", "$\\frac{1-f}{n} S_x^2$"], "ans": "$\\frac{1-f}{n} S_y^2 (1 - \\rho^2)$", "exp": "Reduce la varianza del MAS por el factor $(1 - \\rho^2)$; nunca es peor que la razón en muestra grande."}, {"id": "t12", "q": "Entre el estimador de regresión separado $\\sum W_h [\\bar{y}_h + b_h(\\bar{X}_h - \\bar{x}_h)]$ y el combinado:", "opts": ["El separado es mejor si las pendientes $b_h$ difieren y $n_h$ es grande", "El combinado siempre tiene menor sesgo", "El separado no necesita $\\bar{X}_h$"], "ans": "El separado es mejor si las pendientes $b_h$ difieren y $n_h$ es grande", "exp": "Si $n_h$ es pequeño, estimar $b_h$ por estrato acumula sesgo $O(L/n)$ y conviene el combinado."}, {"id": "t13", "q": "En muestreo PPT con reposición, la varianza del estimador de Hansen-Hurwitz es:", "opts": ["$V(\\hat{X}_{HH}) = \\frac{1}{n}\\sum_{i=1}^N p_i \\left(\\frac{x_i}{p_i} - X\\right)^2$", "$V(\\hat{X}_{HH}) = \\frac{1-f}{n} S^2$", "$V(\\hat{X}_{HH}) = \\sum \\frac{x_i^2}{\\pi_i}$"], "ans": "$V(\\hat{X}_{HH}) = \\frac{1}{n}\\sum_{i=1}^N p_i \\left(\\frac{x_i}{p_i} - X\\right)^2$", "exp": "Si $p_i$ es exactamente proporcional a $x_i$, la varianza de HH es cero."}, {"id": "t14", "q": "En el esquema mixto de Sánchez-Crespo y Gabeiras (SCG) frente a HH:", "opts": ["Reduce la varianza respecto a HH al evitar repeticiones completas", "Tiene mayor varianza que HH", "Solo vale para $n=1$"], "ans": "Reduce la varianza respecto a HH al evitar repeticiones completas", "exp": "SCG combina selección PPT y control sin reposición para mejorar a HH."}, {"id": "t15", "q": "En el método de Midzuno, la 1ª unidad se extrae con probabilidad $X_i/X$ y las $n-1$ restantes por MAS sin reposición. Así $\\pi_i$ vale:", "opts": ["$\\frac{n-1}{N-1} + \\frac{N-n}{N-1}\\frac{X_i}{X}$", "$n \\frac{X_i}{X}$", "$\\frac{n}{N}$"], "ans": "$\\frac{n-1}{N-1} + \\frac{N-n}{N-1}\\frac{X_i}{X}$", "exp": "No es estrictamente PPT ($\\pi_i \\neq n p_i$), pero hace exactamente insesgado al estimador de razón."}, {"id": "t16", "q": "En el método de Durbin ($n=2$), si $p_i$ es la probabilidad PPT, la 2ª unidad dado $i$ se elige proporcional a:", "opts": ["$p_j \\left(\\frac{1}{1-2p_i} + \\frac{1}{1-2p_j}\\right)$", "$p_j$", "$1/(N-1)$"], "ans": "$p_j \\left(\\frac{1}{1-2p_i} + \\frac{1}{1-2p_j}\\right)$", "exp": "Garantiza $\\pi_i = 2p_i$ y $\\pi_{ij} > 0$ con condición $\\pi_i\\pi_j - \\pi_{ij} \\ge 0$ (varianza SYG no negativa)."}, {"id": "t17", "q": "En conglomerados de igual tamaño $M$, la relación exacta con el coeficiente de homogeneidad $\\rho$ es:", "opts": ["$V(\\bar{y}_c) \\approx \\frac{S^2}{nM}[1 + (M-1)\\rho]$", "$V(\\bar{y}_c) \\approx \\frac{S^2}{nM}[1 - (M-1)\\rho]$", "$V(\\bar{y}_c) = \\frac{S^2}{n}$"], "ans": "$V(\\bar{y}_c) \\approx \\frac{S^2}{nM}[1 + (M-1)\\rho]$", "exp": "A mayor $M$ y mayor $\\rho > 0$, mayor pérdida de eficiencia respecto al MAS."}, {"id": "t18", "q": "La regla de Durbin para la varianza en dos etapas establece que $\\hat{V}(\\hat{X})$ es suma de:", "opts": ["Varianza entre UPM (usando $\\hat{X}_i$) + $\\sum \\pi_i \\hat{V}_2(\\hat{X}_i)$", "Solo varianza entre UPM", "Solo varianza dentro de UPM"], "ans": "Varianza entre UPM (usando $\\hat{X}_i$) + $\\sum \\pi_i \\hat{V}_2(\\hat{X}_i)$", "exp": "Nota clave: la segunda etapa entra ponderada por $\\pi_i$ (NO $\\pi_i^2$) en el estimador insesgado."}, {"id": "t19", "q": "En bietápico, ¿cuándo conviene submuestrear $m=2$ unidades por UPM en vez de $m=1$?", "opts": ["Para poder estimar la componente «dentro» de la varianza", "Porque $m=1$ es sesgado", "Cuando $M=1$"], "ans": "Para poder estimar la componente «dentro» de la varianza", "exp": "Con $m=1$ no se puede estimar $S_{2i}^2$, aunque el método de conglomerados últimos siga valiendo si $f_1$ es baja."}, {"id": "t20", "q": "En muestreo sistemático con $k = N/n$, su varianza respecto al MAS es menor cuando:", "opts": ["La correlación intraclase de las muestras sistemáticas $\\rho_{sist} < -\\frac{1}{n-1}$", "$\\rho_{sist} > 0$", "Siempre"], "ans": "$\\rho_{sist} < -\\frac{1}{n-1}$", "exp": "Si $\\rho_{sist} \\approx 0$, el sistemático equivale al MAS; si es muy negativa (ej. tendencia), mejora al MAS."}, {"id": "t21", "q": "En muestreo bifásico (doble) para estratificar con costes $C = c_1 n' + c_2 n$, el tamaño $n'$ de fase 1 es mayor que $n$ porque:", "opts": ["Medir la variable auxiliar $X$ es mucho más barato ($c_1 \\ll c_2$)", "La fase 1 mide $Y$ con error", "No se usa en proporciones"], "ans": "Medir la variable auxiliar $X$ es mucho más barato ($c_1 \\ll c_2$)", "exp": "Permite clasificar a bajo coste en fase 1 y submuestrear $Y$ en fase 2."}, {"id": "t22", "q": "En ocasiones sucesivas (rotación de muestra con fracción $\\mu$ no solapada y correlación $\\rho$ entre t y t-1):", "opts": ["El estimador compuesto aprovecha la correlación $\\rho$ para mejorar la precisión", "La correlación $\\rho$ empeora el estimador del cambio", "No se puede estimar la diferencia"], "ans": "El estimador compuesto aprovecha la correlación $\\rho$ para mejorar la precisión", "exp": "A mayor $\\rho$ entre ocasiones, mayor ganancia al retener parte de la muestra para medir cambios."}, {"id": "t23", "q": "En el tratamiento de no respuesta de Hansen-Hurwitz (fracción $1/k$ de no respondedores), la varianza es suma de:", "opts": ["Varianza de muestra completa + término adicional proporcional a $(k-1) W_2 S_2^2 / n$", "Solo varianza de respondedores", "Varianza cero si $k=1$"], "ans": "Varianza de muestra completa + término adicional proporcional a $(k-1) W_2 S_2^2 / n$", "exp": "En el modelo de Rao (ec. 7.6) se optimizan $n$ y $k$ minimizando el coste esperado."}, {"id": "t24", "q": "El sesgo del estimador reponderado por falta de respuesta (o de la media muestral sin corregir) es:", "opts": ["$B(\\bar{y}_r) = W_2 (\\bar{Y}_1 - \\bar{Y}_2)$", "$B(\\bar{y}_r) = W_1 - W_2$", "$0$ siempre"], "ans": "$B(\\bar{y}_r) = W_2 (\\bar{Y}_1 - \\bar{Y}_2)$", "exp": "Depende tanto de la tasa de no respuesta $W_2$ como de la diferencia entre respondedores y no respondedores."}, {"id": "t25", "q": "En el primer ejercicio del CSE (Parte II), el estimador de Horvitz-Thompson en el muestreo de Bernoulli ($\\pi_i = \\pi$):", "opts": ["Tiene mayor varianza que el HT en MAS de tamaño esperado $n = N\\pi$", "Es idéntico al MAS", "Es sesgado"], "ans": "Tiene mayor varianza que el HT en MAS de tamaño esperado $n = N\\pi$", "exp": "La aleatoriedad de $n$ en Bernoulli penaliza la varianza ($deff > 1$ frente a MAS), salvo usando el estimador de razón $\\hat{Y}_{HT}/\\hat{N}$ (Hájek)."}];
+    const trickQuiz = document.getElementById('trickQuiz');
+    trickItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<p class="q-prompt">${idx + 1}. ${item.q}</p><div class="opts"></div><div class="feedback"></div>`;
+      const optsDiv = card.querySelector('.opts');
+      const fb = card.querySelector('.feedback');
+      let fails = 0;
+      item.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt-btn'; b.innerHTML = opt;
+        b.addEventListener('click', () => {
+          const ok = opt === item.ans;
+          if (!ok) fails++;
+          const showAns = ok || fails >= 2;
+          recordFirstTry(item.id, ok);
+          tone(ok);
+          optsDiv.querySelectorAll('button').forEach((x, xi) => {
+            x.classList.remove('fx-ok', 'fx-bad');
+            if (item.opts[xi] === item.ans && showAns) x.classList.add('fx-ok');
+          });
+          b.classList.add(ok ? 'fx-ok' : 'fx-bad');
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+          if (ok) {
+            fb.innerHTML = '¡Bien! ' + item.exp;
+          } else if (fails >= 2) {
+            fb.innerHTML = `<span style="font-size:16px">Respuesta: <strong style="color:var(--ok-text);background:var(--ok-bg);padding:1px 7px;border-radius:8px">${item.ans}</strong>. ` + item.exp + `</span>`;
+          } else {
+            fb.innerHTML = 'Prueba otra vez. Fíjate en el patrón de arriba.';
+          }
+          renderMath(fb);
+        });
+        optsDiv.appendChild(b);
+      });
+      trickQuiz.appendChild(card);
+    });
+
+    // ---------- Section A: Fórmulas y términos (25 huecos, auto-check 2-attempt) ----------
+    const formsData = [{"pre": "El estimador insesgado del total sin reposición $\\sum_{i\\in s} x_i/\\pi_i$ es el de ", "ans": "Horvitz-Thompson", "post": "."}, {"pre": "El estimador insesgado con reposición $\\frac{1}{n}\\sum x_i/p_i$ es el de ", "ans": "Hansen-Hurwitz", "post": "."}, {"pre": "La varianza HT válida exclusivamente para tamaño muestral fijo $n$ es la forma de ", "ans": "Sen-Yates-Grundy", "post": "."}, {"pre": "El cociente $V_{diseño} / V_{MAS}$ a igual tamaño muestral se denomina efecto de ", "ans": "diseño", "post": "."}, {"pre": "El número de muestras ordenadas sin reposición de tamaño $n$ en $N$ se calcula con ", "ans": "variaciones", "post": " ($V_{N,n}$)."}, {"pre": "El número de muestras no ordenadas con reposición viene dado por combinaciones con ", "ans": "repetición", "post": "."}, {"pre": "En MAS sin reposición, el factor $(1 - n/N)$ es la corrección por población ", "ans": "finita", "post": "."}, {"pre": "Sin hipótesis de normalidad, acotamos el tamaño muestral mediante la desigualdad de ", "ans": "Tchebychev", "post": "."}, {"pre": "Cuando $n_h = n(N_h/N)$, la muestra estratificada resulta ", "ans": "autoponderada", "post": "."}, {"pre": "La afijación que hace $n_h \\propto N_h S_h$ (sin costes) es la de ", "ans": "Neyman", "post": "."}, {"pre": "La relación que cuantifica la ganancia de la estratificación proporcional frente al MAS es la de ", "ans": "Rao", "post": "."}, {"pre": "Para estimar la varianza estratificada con $n_h=2$ se usan pseudoreiteraciones o ", "ans": "semimuestras", "post": "."}, {"pre": "El estimador $\\hat{\\bar{Y}}_R = (\\bar{y}/\\bar{x})\\bar{X}$ se llama estimador de ", "ans": "razón", "post": "."}, {"pre": "El estimador eficiente cuando $\\rho < -\\frac{1}{2}CV(X)/CV(Y)$ es el estimador de ", "ans": "producto", "post": "."}, {"pre": "El método PPT sin reposición para $n=2$ con $\\pi_i = 2p_i$ exactas es el de ", "ans": "Brewer", "post": "."}, {"pre": "El método donde la 1ª unidad sale proporcional a $X_i$ y las $n-1$ restantes por MAS es el de ", "ans": "Midzuno", "post": "."}, {"pre": "El esquema mixto español para selección PPT controlada es el de ", "ans": "Sánchez-Crespo", "post": " y Gabeiras."}, {"pre": "Cuando $n p_i \\ge 1$, la unidad se incluye con $\\pi_i=1$ y se llama unidad de ", "ans": "certeza", "post": "."}, {"pre": "En conglomerados, $\\rho$ en $1+(M-1)\\rho$ es el coeficiente de ", "ans": "homogeneidad", "post": "."}, {"pre": "La regla que suma varianza entre UPM y dentro de UPM en bietápico es la regla de ", "ans": "Durbin", "post": "."}, {"pre": "Los modelos de varianza intra $S_w^2(M)=AM^g$ para tamaño óptimo $M$ son de ", "ans": "Smith", "post": " y Jessen."}, {"pre": "El índice que mide la inconsistencia en entrevistas repetidas es el de ", "ans": "Hanson-Pritzker", "post": "."}, {"pre": "Cuando la no respuesta es independiente de $X$ y de $Y$, el mecanismo es ", "ans": "MCAR", "post": "."}, {"pre": "Cuando la no respuesta depende de $X$ observada pero no de $Y$ dado $X$, es ", "ans": "MAR", "post": "."}, {"pre": "Cuando la no respuesta depende del valor oculto de $Y$, el mecanismo es ", "ans": "NMAR", "post": "."}];
+    const formsEx = document.getElementById('formsEx');
+    function updateFormsStatus() {
+      const inputs = Array.from(formsEx.querySelectorAll('input'));
+      const checkedCount = inputs.filter(x => x.classList.contains('fx-ok') || x.classList.contains('fx-bad')).length;
+      if (checkedCount === 0) { document.getElementById('formsStatus').textContent = ''; return; }
+      const okCount = inputs.filter(x => x.classList.contains('fx-ok')).length;
+      document.getElementById('formsStatus').textContent = `${okCount} / ${formsData.length} correctas`;
+    }
+    function markFormWrong(inp, ans, revealEl) {
+      const val = norm(inp.value);
+      let fails = Number(inp.dataset.fails || 0);
+      if (inp.dataset.lastWrong !== val || fails === 0) { fails++; inp.dataset.fails = String(fails); inp.dataset.lastWrong = val; }
+      inp.classList.remove('fx-ok'); inp.classList.add('fx-bad');
+      if (fails >= 2) { revealEl.textContent = `→ ${ans}`; revealEl.style.display = 'inline'; }
+      else { revealEl.style.display = 'none'; }
+    }
+    formsData.forEach((row, i) => {
+      const p = document.createElement('p');
+      p.style.margin = '10px 0';
+      p.innerHTML = `${i + 1}. ${row.pre}<input type="text" class="gap-input" data-idx="${i}" aria-label="Hueco ${i + 1}" autocomplete="off" /><span class="ans-reveal" style="margin-left:8px;font-size:16px;font-weight:700;color:var(--ok-text);background:var(--ok-bg);padding:2px 9px;border-radius:8px;display:none"></span>${row.post}`;
+      const inp = p.querySelector('input');
+      const reveal = p.querySelector('.ans-reveal');
+      inp.addEventListener('input', () => {
+        const val = norm(inp.value);
+        if (!val) { inp.classList.remove('fx-ok', 'fx-bad'); updateFormsStatus(); return; }
+        if (val === norm(row.ans)) {
+          const wasOk = inp.classList.contains('fx-ok');
+          inp.classList.remove('fx-bad'); inp.classList.add('fx-ok');
+          reveal.style.display = 'none';
+          recordFirstTry('f_' + i, true);
+          if (!wasOk) tone(true);
+        } else { inp.classList.remove('fx-ok', 'fx-bad'); }
+        updateFormsStatus();
+      });
+      inp.addEventListener('blur', () => {
+        const val = norm(inp.value);
+        if (!val) return;
+        if (val !== norm(row.ans)) {
+          const wasBad = inp.classList.contains('fx-bad');
+          markFormWrong(inp, row.ans, reveal);
+          recordFirstTry('f_' + i, false);
+          if (!wasBad) tone(false);
+          updateFormsStatus();
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = norm(inp.value);
+          if (val) {
+            const ok = val === norm(row.ans);
+            if (ok) { inp.classList.remove('fx-bad'); inp.classList.add('fx-ok'); reveal.style.display = 'none'; }
+            else { markFormWrong(inp, row.ans, reveal); }
+            recordFirstTry('f_' + i, ok); tone(ok); updateFormsStatus();
+          }
+          const all = Array.from(formsEx.querySelectorAll('input'));
+          const next = all[all.indexOf(inp) + 1];
+          if (next) next.focus();
+        }
+      });
+      formsEx.appendChild(p);
+    });
+    document.getElementById('checkFormsBtn').addEventListener('click', () => {
+      let okCount = 0;
+      formsEx.querySelectorAll('input').forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        const reveal = inp.parentElement.querySelector('.ans-reveal');
+        const ok = norm(inp.value) === norm(formsData[i].ans);
+        recordFirstTry('f_' + i, ok);
+        if (ok) { inp.classList.remove('fx-bad'); inp.classList.add('fx-ok'); reveal.style.display = 'none'; okCount++; }
+        else { markFormWrong(inp, formsData[i].ans, reveal); }
+      });
+      tone(okCount === formsData.length);
+      document.getElementById('formsStatus').textContent = `${okCount} / ${formsData.length} correctas`;
+    });
+    document.getElementById('resetFormsBtn').addEventListener('click', () => {
+      formsEx.querySelectorAll('input').forEach(inp => {
+        inp.value = ''; inp.dataset.fails = '0'; inp.dataset.lastWrong = '';
+        inp.classList.remove('fx-ok', 'fx-bad');
+        const rev = inp.parentElement.querySelector('.ans-reveal'); if (rev) rev.style.display = 'none';
+      });
+      document.getElementById('formsStatus').textContent = '';
+    });
+
+    // ---------- Section B: Reglas mnemotécnicas (8 bloques, sin audio) ----------
+    const chunks = [
+      "PRO-Ney-CO: | Proporcional usa $N_h$ (autoponderada) | Neyman añade $S_h$ | Óptima divide por $\sqrt{c_h}$.",
+      "La caza de los $-1$: | en cuasivarianza $N-1$ | en SYG $(n-1)\pi_i$ | en $deff$ conglomerados $(M-1)\rho$.",
+      "Los tres $deff$: | Estratificado suele ser $< 1$ | Bernoulli $> 1$ (por $n$ aleatorio) | Conglomerados $> 1$ si $\rho > 0$.",
+      "Sombrero e insesgadez: | HT y HH son insesgados | Razón y Regresión muestral tienen sesgo $O(1/n)$ | Midzuno hace insesgada la razón.",
+      "Autores PPT: | Brewer y Durbin ($n=2$, $\pi_i=2p_i$) | Midzuno (1ª PPT + MAS) | Sánchez-Crespo y Gabeiras (esquema mixto).",
+      "Palacio A–J: | A Transversales, B MAS, C Estratificado | D Razón/Regresión, E PPT, F Conglomerados | G Otras, I Espacio, J Tamaños.",
+      "No respuesta y Sesgos: | MCAR sin sesgo | MAR corrige con $X$ | NMAR depende de $Y$ | HH submuestrea $1/k$ | Hanson-Pritzker $g/(2pq)$.",
+      "Checklist TA-DIN: | Tipo de diseño | Afijación y pesos | Datos auxiliares ($X$) | Insesgadez y varianza | No respuesta y sesgos."
+    ];
+    const chunksList = document.getElementById('chunksList');
+    chunks.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'chunk-box';
+      div.innerHTML = `<div class="chunk-text">${c.replace(/\|/g, '<span class="chunk-bar">|</span>')}</div>`;
+      chunksList.appendChild(div);
+    });
+
+    // ---------- Section C: Casos prácticos (25 huecos, auto-check 2-attempt) ----------
+    const formulasData = [{"pre": "En MAS con $N=2000$ y $n=100$, la fracción de muestreo $f = n/N$ vale ", "ans": "0,05", "post": "."}, {"pre": "Con $N=4$ y $n=2$, el número de muestras ordenadas con reposición $N^n$ es ", "ans": "16", "post": "."}, {"pre": "Con $N=5$ y $n=2$, el número de muestras no ordenadas sin reposición $\\binom{5}{2}$ es ", "ans": "10", "post": "."}, {"pre": "En MAS con $N=100$ y $n=10$, $\\pi_i = n/N$ vale ", "ans": "0,1", "post": "."}, {"pre": "En MAS con $N=5$ y $n=2$, $\\pi_{ij} = \\frac{2\\cdot 1}{5\\cdot 4}$ vale ", "ans": "0,1", "post": "."}, {"pre": "Si en población infinita $n_0 = 400$ y $N = 1200$, tras corrección finita $n = \\frac{400}{1+400/1200}$ es ", "ans": "300", "post": "."}, {"pre": "Con $z_{\\alpha/2}=2$, $p=q=0,5$ y error $E=0,05$, $n_0 = \\frac{4\\cdot 0,25}{0,0025}$ vale ", "ans": "400", "post": "."}, {"pre": "En afijación proporcional, si $W_1 = 0,3$ y $n = 1000$, entonces $n_1 =$ ", "ans": "300", "post": "."}, {"pre": "En Neyman, si $N_1 S_1 = 200$ y $N_2 S_2 = 600$ con $n = 400$, entonces $n_2 =$ ", "ans": "300", "post": "."}, {"pre": "Si $N_1 S_1 = N_2 S_2$ pero $c_1 = 9$ y $c_2 = 1$, en óptima el cociente $n_2 / n_1$ vale ", "ans": "3", "post": "."}, {"pre": "El sesgo del estimador de razón $\\hat{Y}_R$ decrece con el tamaño muestral a orden $1/$", "ans": "n", "post": "."}, {"pre": "Si $\\rho = 0,8$ entre $Y$ y $X$, la varianza aproximada de regresión multiplica a la del MAS por $(1-\\rho^2) =$ ", "ans": "0,36", "post": "."}, {"pre": "En PPT, si $n = 5$ y $p_i = 0,25$, como $n p_i = 1,25 \\ge 1$, la probabilidad $\\pi_i$ asignada es ", "ans": "1", "post": "."}, {"pre": "En Brewer ($n=2$), si $p_i = 0,15$, la probabilidad de inclusión $\\pi_i = 2p_i$ vale ", "ans": "0,3", "post": "."}, {"pre": "En conglomerados de $M = 21$ y $\\rho = 0,1$, el efecto de diseño $1 + (M-1)\\rho$ vale ", "ans": "3", "post": "."}, {"pre": "Si un MAS requiere $n = 300$ y el diseño por conglomerados tiene $deff = 2,5$, necesitamos $n_{eff} =$ ", "ans": "750", "post": "."}, {"pre": "En bietápico, si $c_1 = 90$, $c_2 = 10$ y $\\rho = 0,1$, $m_{opt} = \\sqrt{9 \\cdot 9} =$ ", "ans": "9", "post": "."}, {"pre": "En sistemático con $N = 1000$ y $n = 50$, el intervalo de elevación $k = N/n$ vale ", "ans": "20", "post": "."}, {"pre": "Si la tasa de respuesta es $r = 0,75$ y queremos $600$ entrevistas efectivas, seleccionamos ", "ans": "800", "post": "."}, {"pre": "En no respuesta ($W_2 = 0,2$, $\\bar{Y}_1 = 100$, $\\bar{Y}_2 = 60$), el sesgo $W_2(\\bar{Y}_1-\\bar{Y}_2)$ vale ", "ans": "8", "post": "."}, {"pre": "En el índice Hanson-Pritzker $I = g/(2pq)$, si $g = 0,04$ y $2pq = 0,4$, entonces $I =$ ", "ans": "0,1", "post": "."}, {"pre": "En muestreo de Bernoulli con $\\pi = 0,1$ y $N = 500$, el tamaño esperado $E[n]$ vale ", "ans": "50", "post": "."}, {"pre": "En sustitución circular de una unidad en un marco ordenado, se introduce un ", "ans": "sesgo", "post": "."}, {"pre": "Cuando se imputa por el registro más parecido según $X$, se usa vecino más ", "ans": "próximo", "post": "."}, {"pre": "La omisión sistemática de viviendas en el directorio genera un error de ", "ans": "cobertura", "post": "."}];
+    const formulasEx = document.getElementById('formulasEx');
+    function updateFormulasStatus() {
+      const inputs = Array.from(formulasEx.querySelectorAll('input'));
+      const checkedCount = inputs.filter(x => x.classList.contains('fx-ok') || x.classList.contains('fx-bad')).length;
+      if (checkedCount === 0) { document.getElementById('formulasStatus').textContent = ''; return; }
+      const okCount = inputs.filter(x => x.classList.contains('fx-ok')).length;
+      document.getElementById('formulasStatus').textContent = `${okCount} / ${formulasData.length} correctas`;
+    }
+    function markFormulaWrong(inp, ans, revealEl) {
+      const val = norm(inp.value);
+      let fails = Number(inp.dataset.fails || 0);
+      if (inp.dataset.lastWrong !== val || fails === 0) { fails++; inp.dataset.fails = String(fails); inp.dataset.lastWrong = val; }
+      inp.classList.remove('fx-ok'); inp.classList.add('fx-bad');
+      if (fails >= 2) { revealEl.textContent = `→ ${ans}`; revealEl.style.display = 'inline'; }
+      else { revealEl.style.display = 'none'; }
+    }
+    formulasData.forEach((row, i) => {
+      const p = document.createElement('p');
+      p.style.margin = '10px 0';
+      p.innerHTML = `${i + 1}. ${row.pre}<input type="text" class="gap-input" data-idx="${i}" aria-label="Caso ${i + 1}" autocomplete="off" /><span class="ans-reveal" style="margin-left:8px;font-size:16px;font-weight:700;color:var(--ok-text);background:var(--ok-bg);padding:2px 9px;border-radius:8px;display:none"></span>${row.post}`;
+      const inp = p.querySelector('input');
+      const reveal = p.querySelector('.ans-reveal');
+      inp.addEventListener('input', () => {
+        const val = norm(inp.value);
+        if (!val) { inp.classList.remove('fx-ok', 'fx-bad'); updateFormulasStatus(); return; }
+        if (val === norm(row.ans)) {
+          const wasOk = inp.classList.contains('fx-ok');
+          inp.classList.remove('fx-bad'); inp.classList.add('fx-ok');
+          reveal.style.display = 'none';
+          recordFirstTry('fm_' + i, true);
+          if (!wasOk) tone(true);
+        } else { inp.classList.remove('fx-ok', 'fx-bad'); }
+        updateFormulasStatus();
+      });
+      inp.addEventListener('blur', () => {
+        const val = norm(inp.value);
+        if (!val) return;
+        if (val !== norm(row.ans)) {
+          const wasBad = inp.classList.contains('fx-bad');
+          markFormulaWrong(inp, row.ans, reveal);
+          recordFirstTry('fm_' + i, false);
+          if (!wasBad) tone(false);
+          updateFormulasStatus();
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = norm(inp.value);
+          if (val) {
+            const ok = val === norm(row.ans);
+            if (ok) { inp.classList.remove('fx-bad'); inp.classList.add('fx-ok'); reveal.style.display = 'none'; }
+            else { markFormulaWrong(inp, row.ans, reveal); }
+            recordFirstTry('fm_' + i, ok); tone(ok); updateFormulasStatus();
+          }
+          const all = Array.from(formulasEx.querySelectorAll('input'));
+          const next = all[all.indexOf(inp) + 1];
+          if (next) next.focus();
+        }
+      });
+      formulasEx.appendChild(p);
+    });
+    document.getElementById('checkFormulasBtn').addEventListener('click', () => {
+      let okCount = 0;
+      formulasEx.querySelectorAll('input').forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        const reveal = inp.parentElement.querySelector('.ans-reveal');
+        const ok = norm(inp.value) === norm(formulasData[i].ans);
+        recordFirstTry('fm_' + i, ok);
+        if (ok) { inp.classList.remove('fx-bad'); inp.classList.add('fx-ok'); reveal.style.display = 'none'; okCount++; }
+        else { markFormulaWrong(inp, formulasData[i].ans, reveal); }
+      });
+      tone(okCount === formulasData.length);
+      document.getElementById('formulasStatus').textContent = `${okCount} / ${formulasData.length} correctas`;
+    });
+    document.getElementById('resetFormulasBtn').addEventListener('click', () => {
+      formulasEx.querySelectorAll('input').forEach(inp => {
+        inp.value = ''; inp.dataset.fails = '0'; inp.dataset.lastWrong = '';
+        inp.classList.remove('fx-ok', 'fx-bad');
+        const rev = inp.parentElement.querySelector('.ans-reveal'); if (rev) rev.style.display = 'none';
+      });
+      document.getElementById('formulasStatus').textContent = '';
+    });
+
+    // ---------- Section R: Otra vez, sin mirar (25 contrastes) ----------
+    const mistakeItems = [{"id": "r1", "tag": "HT vs HH", "a": "HT pondera por $1/\\pi_i$ (sin reposición)", "b": "HT pondera por $1/(n p_i)$ (con reposición)", "ok": 0, "exp": "HT es sin reposición ($\\pi_i$); HH es con reposición ($n p_i$)."}, {"id": "r2", "tag": "SYG vs HT general", "a": "SYG exige tamaño muestral fijo $n$", "b": "SYG vale con tamaño aleatorio $n$", "ok": 0, "exp": "Sen-Yates-Grundy falla si $n$ es aleatorio (Bernoulli o Poisson)."}, {"id": "r3", "tag": "Autoponderación", "a": "Neyman da muestra autoponderada", "b": "Proporcional da muestra autoponderada", "ok": 1, "exp": "Solo proporcional mantiene $N_h/n_h = N/n$ constante."}, {"id": "r4", "tag": "Afijación óptima", "a": "$n_h \\propto N_h S_h / \\sqrt{c_h}$", "b": "$n_h \\propto N_h S_h \\sqrt{c_h}$", "ok": 0, "exp": "Cuanto más caro el estrato ($c_h$), menos muestra recibe ($1/\\sqrt{c_h}$)."}, {"id": "r5", "tag": "Estimador de razón", "a": "Insesgado siempre en muestra finita", "b": "Sesgo $O(1/n)$, consistente", "ok": 1, "exp": "Salvo diseño de Midzuno, el cociente $\\bar{y}/\\bar{x}$ tiene sesgo $O(1/n)$."}, {"id": "r6", "tag": "Regresión fija vs muestral", "a": "Con $b_0$ fijo es insesgado", "b": "Con $b_0$ fijo tiene sesgo $O(1/n)$", "ok": 0, "exp": "Con pendiente $b_0$ conocida de antemano, $E[\\bar{y}+b_0(\\bar{X}-\\bar{x})]=\\bar{Y}$."}, {"id": "r7", "tag": "Estimador de producto", "a": "Eficiente si $\\rho < -\\frac{1}{2}CV(X)/CV(Y)$", "b": "Eficiente si $\\rho > \\frac{1}{2}CV(X)/CV(Y)$", "ok": 0, "exp": "El producto aprovecha correlación negativa fuerte."}, {"id": "r8", "tag": "Regresión separado vs combinado", "a": "Separado sufre sesgo si $n_h$ es muy pequeño", "b": "Separado no necesita conocer $\\bar{X}_h$", "ok": 0, "exp": "El separado exige $\\bar{X}_h$ y acumula sesgo $O(L/n)$ si los estratos son pequeños."}, {"id": "r9", "tag": "Unidades de certeza", "a": "Si $n p_i \\ge 1$, entran con $\\pi_i = 1$", "b": "Si $n p_i \\ge 1$, se excluyen del total", "ok": 0, "exp": "Se incluyen con certeza ($\\pi_i=1$) y se sortea el resto."}, {"id": "r10", "tag": "Midzuno", "a": "1ª unidad PPT y $n-1$ por MAS → Razón insesgada", "b": "Todas PPT sin reposición → $\\pi_i = n p_i$", "ok": 0, "exp": "Midzuno no da $\\pi_i = n p_i$, sino insesgadez exacta del estimador de razón."}, {"id": "r11", "tag": "Brewer vs Durbin ($n=2$)", "a": "Ambos logran $\\pi_i = 2p_i$ sin reposición", "b": "Brewer es con reposición", "ok": 0, "exp": "Tanto Brewer como Durbin ($n=2$) son esquemas PPT sin reposición exactos."}, {"id": "r12", "tag": "Conglomerados vs Estratos", "a": "Conglomerados ideales: heterogéneos por dentro", "b": "Conglomerados ideales: homogéneos por dentro", "ok": 0, "exp": "Cuanto más diverso es cada conglomerado ($\\rho$ bajo), menor es $deff$."}, {"id": "r13", "tag": "deff y tamaño óptimo m", "a": "$m_{opt}$ sube si $c_1$ (coste UPM) es alto", "b": "$m_{opt}$ baja si $c_1$ es alto", "ok": 0, "exp": "$m_{opt} = \\sqrt{(c_1/c_2)(1-\\rho)/\\rho}$: si viajar a una UPM es caro, conviene encuestar más unidades dentro."}, {"id": "r14", "tag": "Regla de Durbin", "a": "La 2ª etapa entra ponderada por $\\pi_i$", "b": "La 2ª etapa entra ponderada por $\\pi_i^2$", "ok": 0, "exp": "¡Trampa clásica! En el estimador insesgado de varianza entra $\\pi_i$, no $\\pi_i^2$."}, {"id": "r15", "tag": "Conglomerados últimos", "a": "Requiere $f_1$ despreciable", "b": "Requiere $f_1 = 1$", "ok": 0, "exp": "Si $f_1$ es pequeña, la varianza entre totales de UPM basta para capturar ambas etapas."}, {"id": "r16", "tag": "Sistemático + tendencia", "a": "Mejor que MAS ($\\rho_{sist} < 0$)", "b": "Peor que MAS siempre", "ok": 0, "exp": "Con tendencia lineal creciente, el muestreo sistemático cubre todo el rango."}, {"id": "r17", "tag": "Sistemático + periodo", "a": "Peligroso si $k$ coincide con el periodo", "b": "Óptimo si $k$ coincide con el periodo", "ok": 0, "exp": "Coincidir con la periodicidad selecciona siempre la misma fase."}, {"id": "r18", "tag": "Bifásico", "a": "Fase 1 estima pesos $W_h$ a bajo coste", "b": "Fase 1 es siempre PPT", "ok": 0, "exp": "Se usa cuando el marco no trae la variable de estratificación."}, {"id": "r19", "tag": "Ocasiones sucesivas", "a": "Retener muestra mejora estimación de cambios", "b": "Renovar 100% mejora estimación de cambios", "ok": 0, "exp": "La covarianza positiva entre ocasiones reduce $V(\\hat{Y}_2 - \\hat{Y}_1)$."}, {"id": "r20", "tag": "Mecanismo MAR", "a": "Depende de $X$ observada, no de $Y$", "b": "Depende de $Y$ oculta", "ok": 0, "exp": "Por eso la reponderación por clases $X$ elimina el sesgo bajo MAR."}, {"id": "r21", "tag": "Mecanismo NMAR", "a": "Reponderar por $X$ no elimina todo el sesgo", "b": "Equivale a MCAR", "ok": 0, "exp": "Bajo NMAR la propensión a responder depende del valor faltante $Y$."}, {"id": "r22", "tag": "Hanson-Pritzker", "a": "Mide varianza de respuesta simple", "b": "Mide sesgo de cobertura", "ok": 0, "exp": "Se calcula mediante entrevistas repetidas independientes."}, {"id": "r23", "tag": "Tchebychev vs Normal", "a": "Tchebychev da $n$ más grande (conservador)", "b": "Tchebychev da $n$ menor que la Normal", "ok": 0, "exp": "$1/\\alpha$ es mayor que $z_{\\alpha/2}^2$ para los niveles usuales."}, {"id": "r24", "tag": "Espacio muestral", "a": "$CR_{N,n} = \\binom{N+n-1}{n}$ (no orden, con rep.)", "b": "$V_{N,n} = \\binom{N+n-1}{n}$", "ok": 0, "exp": "Combinaciones con repetición cuentan muestras no ordenadas con reposición."}, {"id": "r25", "tag": "Bernoulli vs Poisson", "a": "Bernoulli usa $\\pi_i = \\pi$ constante; Poisson $\\pi_i$ variable", "b": "Ambos tienen $n$ fijo", "ok": 0, "exp": "Ambos tienen tamaño $n$ aleatorio; Poisson permite probabilidades desiguales."}];
+    const mistakeBank = document.getElementById('mistakeBank');
+    mistakeItems.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<span class="tag terra">${m.tag}</span><div class="opts" style="margin-top:8px"></div><div class="feedback"></div>`;
+      const opts = card.querySelector('.opts');
+      const fb = card.querySelector('.feedback');
+      [m.a, m.b].forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt-btn'; b.innerHTML = txt;
+        b.addEventListener('click', () => {
+          const isOk = idx === m.ok;
+          recordFirstTry(m.id, isOk);
+          tone(isOk);
+          opts.querySelectorAll('button').forEach(x => x.classList.remove('fx-ok', 'fx-bad'));
+          b.classList.add(isOk ? 'fx-ok' : 'fx-bad');
+          fb.className = 'feedback show ' + (isOk ? 'ok' : 'bad');
+          fb.innerHTML = (isOk ? '¡Exacto! ' : 'Casi. ') + m.exp;
+          renderMath(fb);
+        });
+        opts.appendChild(b);
+      });
+      mistakeBank.appendChild(card);
+    });
+
+    // ---------- Minijuego 1: Ordena la regla (20 frases, auto-check 2-attempt) ----------
+    const mg1Sentences = [{"id": "o1", "words": ["El", "estimador", "de", "Horvitz-Thompson", "es", "insesgado", "sin", "reposición."], "shuffled": ["sin", "es", "Horvitz-Thompson", "El", "reposición.", "insesgado", "estimador", "de"], "en": "Insesgadez HT"}, {"id": "o2", "words": ["La", "varianza", "de", "Sen-Yates-Grundy", "exige", "tamaño", "muestral", "fijo."], "shuffled": ["tamaño", "La", "fijo.", "Sen-Yates-Grundy", "muestral", "varianza", "exige", "de"], "en": "Condición SYG"}, {"id": "o3", "words": ["La", "afijación", "proporcional", "produce", "siempre", "una", "muestra", "autoponderada."], "shuffled": ["muestra", "siempre", "autoponderada.", "La", "produce", "proporcional", "una", "afijación"], "en": "Autoponderación"}, {"id": "o4", "words": ["En", "Neyman,", "el", "tamaño", "del", "estrato", "es", "proporcional", "a", "$N_h S_h$."], "shuffled": ["proporcional", "En", "a", "estrato", "Neyman,", "$N_h S_h$.", "es", "el", "del", "tamaño"], "en": "Afijación de Neyman"}, {"id": "o5", "words": ["Con", "costes,", "dividimos", "el", "numerador", "por", "$\\sqrt{c_h}$."], "shuffled": ["por", "$\\sqrt{c_h}$.", "el", "costes,", "Con", "numerador", "dividimos"], "en": "Afijación óptima"}, {"id": "o6", "words": ["La", "relación", "de", "Rao", "muestra", "ganancia", "del", "estratificado", "proporcional."], "shuffled": ["ganancia", "de", "La", "proporcional.", "estratificado", "Rao", "muestra", "del", "relación"], "en": "Relación de Rao"}, {"id": "o7", "words": ["El", "estimador", "de", "razón", "tiene", "sesgo", "de", "orden", "$O(1/n)$."], "shuffled": ["orden", "de", "razón", "sesgo", "El", "$O(1/n)$.", "tiene", "estimador", "de"], "en": "Sesgo de razón"}, {"id": "o8", "words": ["El", "estimador", "de", "producto", "exige", "correlación", "negativa", "suficiente."], "shuffled": ["negativa", "exige", "producto", "suficiente.", "El", "correlación", "estimador", "de"], "en": "Estimador de producto"}, {"id": "o9", "words": ["Si", "$n p_i \\ge 1$,", "la", "unidad", "entra", "con", "certeza."], "shuffled": ["entra", "unidad", "certeza.", "$n p_i \\ge 1$,", "Si", "la", "con"], "en": "Unidad autorrepresentada"}, {"id": "o10", "words": ["El", "método", "de", "Brewer", "logra", "$\\pi_i = 2p_i$", "sin", "reposición."], "shuffled": ["sin", "Brewer", "de", "logra", "$\\pi_i = 2p_i$", "El", "reposición.", "método"], "en": "Brewer (n=2)"}, {"id": "o11", "words": ["El", "método", "de", "Midzuno", "hace", "insesgado", "el", "estimador", "de", "razón."], "shuffled": ["el", "razón.", "de", "hace", "Midzuno", "El", "estimador", "insesgado", "método", "de"], "en": "Midzuno"}, {"id": "o12", "words": ["En", "conglomerados,", "la", "homogeneidad", "interna", "aumenta", "el", "efecto", "de", "diseño."], "shuffled": ["efecto", "interna", "En", "de", "aumenta", "conglomerados,", "homogeneidad", "el", "la", "diseño."], "en": "Conglomerados"}, {"id": "o13", "words": ["En", "Durbin,", "la", "segunda", "etapa", "entra", "ponderada", "por", "$\\pi_i$."], "shuffled": ["etapa", "En", "por", "segunda", "entra", "$\\pi_i$.", "ponderada", "Durbin,", "la"], "en": "Regla de Durbin"}, {"id": "o14", "words": ["Conglomerados", "últimos", "usa", "solo", "la", "varianza", "entre", "UPM."], "shuffled": ["solo", "UPM.", "últimos", "varianza", "la", "entre", "Conglomerados", "usa"], "en": "Conglomerados últimos"}, {"id": "o15", "words": ["Con", "tendencia", "lineal,", "el", "sistemático", "mejora", "al", "MAS."], "shuffled": ["mejora", "sistemático", "al", "Con", "el", "lineal,", "MAS.", "tendencia"], "en": "Sistemático + tendencia"}, {"id": "o16", "words": ["En", "bifásico,", "la", "primera", "fase", "clasifica", "los", "estratos."], "shuffled": ["fase", "estratos.", "clasifica", "En", "los", "primera", "bifásico,", "la"], "en": "Muestreo bifásico"}, {"id": "o17", "words": ["Hansen-Hurwitz", "submuestrea", "los", "no", "respondedores", "para", "corregir", "sesgo."], "shuffled": ["sesgo.", "corregir", "no", "submuestrea", "respondedores", "para", "los", "Hansen-Hurwitz"], "en": "No respuesta HH"}, {"id": "o18", "words": ["En", "NMAR,", "la", "falta", "de", "respuesta", "depende", "de", "$Y$", "oculta."], "shuffled": ["oculta.", "falta", "de", "respuesta", "depende", "En", "de", "NMAR,", "la", "$Y$"], "en": "Mecanismo NMAR"}, {"id": "o19", "words": ["El", "índice", "Hanson-Pritzker", "mide", "varianza", "de", "respuesta", "simple."], "shuffled": ["simple.", "de", "mide", "varianza", "El", "respuesta", "índice", "Hanson-Pritzker"], "en": "Hanson-Pritzker"}, {"id": "o20", "words": ["La", "desigualdad", "de", "Tchebychev", "acota", "$n$", "sin", "suponer", "normalidad."], "shuffled": ["normalidad.", "suponer", "acota", "La", "Tchebychev", "sin", "$n$", "desigualdad", "de"], "en": "Tchebychev"}];
+    const mg1Container = document.getElementById('mg1Container');
+    mg1Sentences.forEach((s, idx) => {
+      const wrap = document.createElement('div');
+      wrap.style.marginBottom = '16px';
+      wrap.innerHTML = `
+        <p style="font-weight:600;margin:0 0 6px">Regla ${idx + 1} · ${s.en}:</p>
+        <div class="word-slot" aria-label="Tu regla ${idx + 1}"></div>
+        <div class="word-bank"></div>
+        <div class="action-row" style="margin-top:6px">
+          <button type="button" class="btn-secondary check-o">Comprobar</button>
+          <button type="button" class="btn-secondary reset-o">Limpiar</button>
+          <span class="o-msg" style="font-weight:600"></span>
+        </div>`;
+      const slot = wrap.querySelector('.word-slot');
+      const bank = wrap.querySelector('.word-bank');
+      const msg = wrap.querySelector('.o-msg');
+      let fails = 0;
+
+      function checkOrder() {
+        const built = Array.from(slot.querySelectorAll('.chip')).map(c => c.dataset.raw).join(' ');
+        const target = s.words.join(' ');
+        const ok = built === target;
+        recordFirstTry(s.id, ok);
+        tone(ok);
+        if (ok) {
+          msg.textContent = '✓ ¡Perfecto!';
+          msg.style.color = 'var(--ok-text)';
+        } else {
+          fails++;
+          msg.style.color = 'var(--bad-text)';
+          if (fails >= 2) {
+            msg.innerHTML = `<span style="font-size:16px">✗ Revisa el orden. Respuesta: <strong style="color:var(--ok-text);background:var(--ok-bg);padding:2px 9px;border-radius:8px">${target}</strong></span>`;
+            renderMath(msg);
+          } else {
+            msg.textContent = '✗ Revisa el orden. Inténtalo otra vez.';
+          }
+        }
+      }
+
+      function renderChips() {
+        bank.innerHTML = '';
+        s.shuffled.forEach(w => {
+          const c = document.createElement('button');
+          c.type = 'button'; c.className = 'chip'; c.dataset.raw = w; c.innerHTML = w;
+          c.addEventListener('click', () => {
+            if (c.parentElement === bank) { c.classList.add('in-slot'); slot.appendChild(c); }
+            else { c.classList.remove('in-slot'); bank.appendChild(c); }
+            if (bank.querySelectorAll('.chip').length === 0) checkOrder();
+            else msg.textContent = '';
+          });
+          bank.appendChild(c);
+        });
+        renderMath(bank);
+      }
+      renderChips();
+      wrap.querySelector('.check-o').addEventListener('click', checkOrder);
+      wrap.querySelector('.reset-o').addEventListener('click', () => {
+        fails = 0; slot.innerHTML = ''; msg.textContent = ''; renderChips();
+      });
+      mg1Container.appendChild(wrap);
+    });
+
+    // ---------- Minijuego 2: Empareja (20 parejas) ----------
+    const pairs = [{"id": "p1", "l": "Horvitz-Thompson", "r": "$\\sum_{i\\in s} x_i/\\pi_i$ (sin reposición)"}, {"id": "p2", "l": "Hansen-Hurwitz", "r": "$\\frac{1}{n}\\sum x_i/p_i$ (con reposición)"}, {"id": "p3", "l": "Sen-Yates-Grundy", "r": "Varianza HT para $n$ fijo"}, {"id": "p4", "l": "Afijación proporcional", "r": "$n_h = n(N_h/N)$ → autoponderada"}, {"id": "p5", "l": "Afijación de Neyman", "r": "$n_h \\propto N_h S_h$"}, {"id": "p6", "l": "Afijación óptima", "r": "$n_h \\propto N_h S_h / \\sqrt{c_h}$"}, {"id": "p7", "l": "Relación de J. N. K. Rao", "r": "Ganancia proporcional vs MAS"}, {"id": "p8", "l": "Estimador de producto", "r": "Eficiente si $\\rho < -\\frac{1}{2}CV(X)/CV(Y)$"}, {"id": "p9", "l": "Método de Midzuno", "r": "1ª PPT + MAS → razón insesgada"}, {"id": "p10", "l": "Método de Brewer", "r": "PPT sin reposición para $n=2$"}, {"id": "p11", "l": "Sánchez-Crespo y Gabeiras", "r": "Esquema mixto PPT controlado"}, {"id": "p12", "l": "Método de Durbin", "r": "PPT $n=2$ con $\\pi_i\\pi_j - \\pi_{ij} \\ge 0$"}, {"id": "p13", "l": "$deff \\approx 1 + (M-1)\\rho$", "r": "Efecto de diseño en conglomerados"}, {"id": "p14", "l": "Regla de Durbin (2 etapas)", "r": "Entre UPM + $\\sum \\pi_i \\hat{V}_2$"}, {"id": "p15", "l": "Smith y Jessen", "r": "Modelos $S_w^2(M)=AM^g$ para $M$ óptimo"}, {"id": "p16", "l": "Hanson-Pritzker", "r": "Varianza simple de respuesta $g/(2pq)$"}, {"id": "p17", "l": "Mecanismo MAR", "r": "Depende de $X$ observada, no de $Y$"}, {"id": "p18", "l": "Desigualdad de Tchebychev", "r": "$n_0 = S^2/(\\alpha E^2)$ sin normalidad"}, {"id": "p19", "l": "Muestreo de Bernoulli", "r": "Tamaño $n$ aleatorio con $\\pi_i = \\pi$"}, {"id": "p20", "l": "Combinaciones con repetición", "r": "No ordenadas con reposición $CR_{N,n}$"}];
+    const mg2Left = document.getElementById('mg2Left');
+    const mg2Right = document.getElementById('mg2Right');
+    const mg2Status = document.getElementById('mg2Status');
+    let selLeft = null, matchedCount = 0;
+    const rightShuffled = [...pairs].sort(() => Math.random() - 0.5);
+    pairs.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pair-btn'; b.dataset.id = p.id; b.innerHTML = p.l;
+      b.addEventListener('click', () => {
+        if (b.classList.contains('matched')) return;
+        mg2Left.querySelectorAll('.pair-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected'); selLeft = b;
+      });
+      mg2Left.appendChild(b);
+    });
+    rightShuffled.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pair-btn'; b.dataset.id = p.id; b.innerHTML = p.r;
+      b.addEventListener('click', () => {
+        if (!selLeft || b.classList.contains('matched')) return;
+        const ok = selLeft.dataset.id === b.dataset.id;
+        recordFirstTry('p_' + selLeft.dataset.id, ok);
+        tone(ok);
+        if (ok) {
+          selLeft.classList.remove('selected'); selLeft.classList.add('matched');
+          b.classList.add('matched'); selLeft = null; matchedCount++;
+          mg2Status.textContent = matchedCount === pairs.length ? '✓ ¡Todas emparejadas!' : `Parejas: ${matchedCount} / ${pairs.length}`;
+        } else {
+          mg2Status.textContent = '✗ Esa pareja no encaja, prueba otra.';
+        }
+      });
+      mg2Right.appendChild(b);
+    });
+
+    // ---------- Minijuego 3: Clasificación rápida (20 ítems) ----------
+    const rfItems = [{"q": "Ponderar por $1/\\pi_i$ en diseño sin reposición.", "ans": "HT / MAS / ESTRAT."}, {"q": "Ponderar por $1/(n p_i)$ con reposición.", "ans": "PPT / CONGLOM."}, {"q": "Afijación $n_h \\propto N_h S_h / \\sqrt{c_h}$.", "ans": "HT / MAS / ESTRAT."}, {"q": "Efecto de diseño $deff = 1 + (M-1)\\rho > 1$.", "ans": "PPT / CONGLOM."}, {"q": "No respuesta dependiente del valor oculto de $Y$.", "ans": "SESGO / OTROS"}, {"q": "Selección con probabilidad proporcional al tamaño (Brewer, Durbin).", "ans": "PPT / CONGLOM."}, {"q": "Factor de corrección finita $(1 - n/N)$.", "ans": "HT / MAS / ESTRAT."}, {"q": "Submuestreo de no respondedores (Hansen-Hurwitz / Rao).", "ans": "SESGO / OTROS"}, {"q": "Coincidencia de $k = N/n$ con ciclo periódico del marco.", "ans": "SESGO / OTROS"}, {"q": "Muestra autoponderada con $W_h = N_h/N$.", "ans": "HT / MAS / ESTRAT."}, {"q": "Regla de Durbin: varianza entre UPM + $\\sum \\pi_i \\hat{V}_2$.", "ans": "PPT / CONGLOM."}, {"q": "Índice de Hanson-Pritzker en entrevistas repetidas.", "ans": "SESGO / OTROS"}, {"q": "Tamaño conservador por Tchebychev $S^2/(\\alpha E^2)$.", "ans": "HT / MAS / ESTRAT."}, {"q": "Sesgo $O(1/n)$ en estimador de razón $\\bar{y}/\\bar{x}$.", "ans": "SESGO / OTROS"}, {"q": "Modelos de Smith y Jessen para tamaño óptimo $M$.", "ans": "PPT / CONGLOM."}, {"q": "Muestra en dos fases para estimar $W_h$ a bajo coste.", "ans": "SESGO / OTROS"}, {"q": "Semimuestras repetidas con $n_h = 2$ por estrato.", "ans": "HT / MAS / ESTRAT."}, {"q": "Unidades autorrepresentadas con $n p_i \\ge 1$ ($\\pi_i = 1$).", "ans": "PPT / CONGLOM."}, {"q": "Imputación por vecino más próximo bajo supuesto MAR.", "ans": "SESGO / OTROS"}, {"q": "Variaciones $V_{N,n}$ para muestras ordenadas sin reposición.", "ans": "HT / MAS / ESTRAT."}];
+    let rfIdx = 0, rfScore = 0;
+    const mg3Box = document.getElementById('mg3Box');
+    function renderRF() {
+      if (rfIdx >= rfItems.length) {
+        mg3Box.innerHTML = `<p style="font-weight:700">¡Ronda terminada! Aciertos: ${rfScore} / ${rfItems.length}</p>
+          <button type="button" class="btn-secondary" id="rfRestart">Jugar otra vez</button>`;
+        document.getElementById('rfRestart').addEventListener('click', () => { rfIdx = 0; rfScore = 0; renderRF(); });
+        return;
+      }
+      const item = rfItems[rfIdx];
+      mg3Box.innerHTML = `
+        <p style="font-family:var(--f-mono);font-size:12px;color:var(--text-muted);margin:0 0 6px">Pregunta ${rfIdx + 1} de ${rfItems.length} · Puntos: ${rfScore}</p>
+        <p class="q-prompt">${item.q}</p>
+        <div class="opts">
+          <button type="button" class="opt-btn" data-v="HT / MAS / ESTRAT.">HT / MAS / ESTRAT.</button>
+          <button type="button" class="opt-btn" data-v="PPT / CONGLOM.">PPT / CONGLOM.</button>
+          <button type="button" class="opt-btn" data-v="SESGO / OTROS">SESGO / OTROS</button>
+        </div>`;
+      mg3Box.querySelectorAll('.opt-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const ok = b.dataset.v === item.ans;
+          recordFirstTry('rf_' + rfIdx, ok);
+          tone(ok);
+          if (ok) rfScore++;
+          rfIdx++;
+          renderRF();
+        });
+      });
+      renderMath(mg3Box);
+    }
+    renderRF();
+
+    // ---------- Section 4: Diálogo ramificado (sin audio) ----------
+    const chatNodes = {"start": {"npc": "Tribunal CSE INE A1: «Diseñe la Encuesta de Presupuestos Familiares sobre $N = 18$ millones de hogares. ¿Cómo estructura el diseño general para equilibrar precisión y coste?»", "opts": [{"text": "Estratificado por CCAA/hábitat + conglomerados (secciones censales) en dos etapas.", "next": "n2"}, {"text": "MAS puro sin reposición sobre todo el padrón nacional directamente.", "next": "n2b"}]}, "n2": {"npc": "«Correcto. ¿Cómo selecciona las secciones censales (UPM) en primera etapa si sus tamaños $M_i$ son muy desiguales?»", "opts": [{"text": "Con probabilidad proporcional al tamaño (PPT, ej. Brewer/sistemático PPT), separando unidades con $n p_i \\ge 1$ como certeza.", "next": "n3"}, {"text": "Con igual probabilidad sin importar si la sección tiene 50 o 3.000 viviendas.", "next": "n3"}]}, "n2b": {"npc": "«Un MAS puro dispararía el coste de desplazamiento. Si pasa a estratificado + bietápico, ¿qué afijación da una muestra autoponderada?»", "opts": [{"text": "Afijación proporcional ($n_h \\propto N_h$) combinada con PPT en UPM y $m$ constante en segunda etapa.", "next": "n3"}, {"text": "Afijación de Neyman con $m$ aleatorio sin ponderar.", "next": "n3"}]}, "n3": {"npc": "«Si conoce una variable auxiliar $X$ correlacionada con el gasto $Y$, ¿qué estimador mejorado elegiría si la recta NO pasa por el origen?»", "opts": [{"text": "Estimador de regresión lineal (combinado si $n_h$ es pequeño; separado si $n_h$ es grande y $b_h$ difieren).", "next": "n4"}, {"text": "Estimador de producto aunque la correlación $\\rho$ sea positiva.", "next": "n4"}]}, "n4": {"npc": "«En campo aparece un 22% de no respuesta concentrada en hogares unipersonales. ¿Cómo distingue MAR de NMAR y qué aplica?»", "opts": [{"text": "Bajo MAR (depende de $X$ observada) repondero por clases; si temo NMAR (depende de $Y$), aplico submuestreo HH de no respondedores.", "next": "n5"}, {"text": "Sustituyo libremente por el vecino contiguo sin registrar ni ajustar pesos.", "next": "n5"}]}, "n5": {"npc": "«Para estimar la varianza compleja con $f_1$ despreciable, ¿qué método usa? ¿Y cómo mide la varianza simple de respuesta?»", "opts": [{"text": "Conglomerados últimos (varianza entre totales de UPM) y entrevistas repetidas con el índice de Hanson-Pritzker.", "next": "end"}, {"text": "Fórmula del MAS simple ignorando $deff$ y sin reentrevistas.", "next": "end"}]}, "end": {"npc": "«Sobresaliente. Ha cubierto diseño bietápico estratificado, PPT y certeza, estimadores mejorados, MAR/NMAR con HH, conglomerados últimos y Hanson-Pritzker.»", "opts": []}};
+    const chatLog = document.getElementById('chatLog');
+    const chatOpts = document.getElementById('chatOpts');
+    function addBubble(who, text) {
+      const b = document.createElement('div');
+      b.className = 'bubble ' + who;
+      b.innerHTML = `<span class="speaker">${who === 'npc' ? 'Tribunal INE A1' : 'Tú (Opositor)'}</span>${text}`;
+      chatLog.appendChild(b);
+      renderMath(b);
+    }
+    function runChat(nodeId) {
+      const node = chatNodes[nodeId];
+      addBubble('npc', node.npc);
+      chatOpts.innerHTML = '';
+      node.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt-btn';
+        b.innerHTML = o.text;
+        b.style.textAlign = 'left';
+        b.addEventListener('click', () => { addBubble('user', o.text); runChat(o.next); });
+        chatOpts.appendChild(b);
+      });
+      renderMath(chatOpts);
+    }
+    runChat('start');
+    document.getElementById('restartChatBtn').addEventListener('click', () => { chatLog.innerHTML = ''; runChat('start'); });
+
+    // ---------- Section E: Ejercicios numéricos paso a paso (Examen práctico CSE) ----------
+    const practicalCases = [
+      {
+        id: 'p1',
+        tag: 'Supuesto 1 · Form. J & Cap. 2',
+        title: 'Tamaño muestral, FPC y ajuste por diseño y no respuesta',
+        statement: 'Se diseña una encuesta sobre $N = 10\\,000$ hogares para estimar una proporción ($p \\approx 0{,}5$, $z_{\\alpha/2} = 2$) con error máximo $E = 0{,}04$. El diseño por conglomerados tiene $deff = 1{,}6$ y se espera una tasa de respuesta $r = 0{,}8$.',
+        steps: [
+          { label: 'Paso 1 · Tamaño inicial $n_0$ (población infinita):', ans: ['625'], display: '625', hint: '$$n_0 = \\frac{z_{\\alpha/2}^2 \\cdot p q}{E^2} = \\frac{4 \\cdot 0{,}25}{0{,}04^2} = \\frac{1}{0{,}0016} = 625$$' },
+          { label: 'Paso 2 · Tamaño corregido por población finita $n_{FPC}$ (redondeo al entero):', ans: ['588', '588.24', '588.2', '589'], display: '588', hint: '$$n_{FPC} = \\frac{n_0}{1 + n_0/N} = \\frac{625}{1 + 625/10\\,000} = \\frac{625}{1{,}0625} \\approx 588{,}24 \\to 588$$' },
+          { label: 'Paso 3 · Muestra bruta ajustada $n_{adj}$ (partiendo de $588$):', ans: ['1176', '1176.5', '1176.47', '1177'], display: '1176', hint: '$$n_{adj} = \\frac{n_{FPC} \\cdot deff}{r} = \\frac{588 \\cdot 1{,}6}{0{,}8} = 588 \\cdot 2 = 1176$$' }
+        ]
+      },
+      {
+        id: 'p2',
+        tag: 'Supuesto 2 · Form. C & Cap. 3',
+        title: 'Muestreo estratificado: afijación de Neyman vs óptima con costes',
+        statement: 'Una población se divide en $2$ estratos: Estrato 1 ($N_1 = 4000$, $S_1 = 10$, $c_1 = 16\\,\\text{€}$) y Estrato 2 ($N_2 = 2000$, $S_2 = 20$, $c_2 = 4\\,\\text{€}$). Se selecciona una muestra total de $n = 300$ unidades.',
+        steps: [
+          { label: 'Paso 1 · En afijación de Neyman ($n_h \\propto N_h S_h$), calcula $n_1$:', ans: ['150'], display: '150', hint: '$$N_1 S_1 = 4000 \\cdot 10 = 40\\,000; \\quad N_2 S_2 = 2000 \\cdot 20 = 40\\,000 \\implies n_1 = 300 \\cdot \\frac{1}{2} = 150$$' },
+          { label: 'Paso 2 · En afijación óptima con costes ($n_h \\propto N_h S_h / \\sqrt{c_h}$), calcula $n_1$:', ans: ['100'], display: '100', hint: '$$\\frac{N_1 S_1}{\\sqrt{c_1}} = \\frac{40\\,000}{4} = 10\\,000; \\quad \\frac{N_2 S_2}{\\sqrt{c_2}} = \\frac{40\\,000}{2} = 20\\,000 \\implies n_1 = 300 \\cdot \\frac{10\\,000}{30\\,000} = 100$$' },
+          { label: 'Paso 3 · En esa misma afijación óptima, calcula $n_2$:', ans: ['200'], display: '200', hint: '$$n_2 = n - n_1 = 300 - 100 = 200$$' }
+        ]
+      },
+      {
+        id: 'p3',
+        tag: 'Supuesto 3 · Form. A, E & Cap. 5',
+        title: 'PPT sin reposición (Brewer $n=2$) y estimador de Horvitz-Thompson',
+        statement: 'Se eligen $n = 2$ UPM por el método de Brewer entre $3$ municipios con probabilidades $p_1 = 0{,}2$, $p_2 = 0{,}3$ y $p_3 = 0{,}5$. Resultan seleccionados los municipios $1$ y $2$, con totales $x_1 = 40$ y $x_2 = 90$.',
+        steps: [
+          { label: 'Paso 1 · Probabilidad de inclusión de primer orden $\\pi_1$:', ans: ['0.4'], display: '0,4', hint: 'En Brewer ($n=2$), $\\pi_i = 2 p_i$ exactamente: $$\\pi_1 = 2 \\cdot 0{,}2 = 0{,}4$$' },
+          { label: 'Paso 2 · Probabilidad de inclusión $\\pi_2$:', ans: ['0.6'], display: '0,6', hint: '$$\\pi_2 = 2 \\cdot 0{,}3 = 0{,}6$$' },
+          { label: 'Paso 3 · Estimación del total poblacional $\\hat{X}_{HT}$:', ans: ['250'], display: '250', hint: '$$\\hat{X}_{HT} = \\frac{x_1}{\\pi_1} + \\frac{x_2}{\\pi_2} = \\frac{40}{0{,}4} + \\frac{90}{0{,}6} = 100 + 150 = 250$$' }
+        ]
+      },
+      {
+        id: 'p4',
+        tag: 'Supuesto 4 · Form. F, G & Cap. 6–7',
+        title: 'Diseño bietápico ($m_{opt}$, $deff$) y sesgo por no respuesta',
+        statement: 'En un diseño bietápico con $c_1 = 180\\,\\text{€}$ por UPM, $c_2 = 5\\,\\text{€}$ por vivienda y homogeneidad $\\rho = 0{,}1$. Además, se registra una fracción de no respuesta $W_2 = 0{,}25$ con $\\bar{Y}_1 = 120$ (respondedores) y $\\bar{Y}_2 = 80$ (no respondedores).',
+        steps: [
+          { label: 'Paso 1 · Tamaño óptimo de submuestra por UPM $m_{opt}$:', ans: ['18'], display: '18', hint: '$$m_{opt} = \\sqrt{\\frac{c_1}{c_2}\\frac{1-\\rho}{\\rho}} = \\sqrt{\\frac{180}{5} \\cdot \\frac{0{,}9}{0{,}1}} = \\sqrt{36 \\cdot 9} = 6 \\cdot 3 = 18$$' },
+          { label: 'Paso 2 · Efecto de diseño aproximado $deff$ para $M = 18$:', ans: ['2.7'], display: '2,7', hint: '$$deff \\approx 1 + (M - 1)\\rho = 1 + 17 \\cdot 0{,}1 = 2{,}7$$' },
+          { label: 'Paso 3 · Sesgo absoluto $B(\\bar{y}_r) = W_2(\\bar{Y}_1 - \\bar{Y}_2)$:', ans: ['10'], display: '10', hint: '$$B = 0{,}25 \\cdot (120 - 80) = 0{,}25 \\cdot 40 = 10$$' }
+        ]
+      }
+    ];
+
+    const practicalBox = document.getElementById('practicalBox');
+    function normNum(v) {
+      return (v || '').trim().replace(/\s+/g, '').replace(',', '.');
+    }
+    practicalCases.forEach(cs => {
+      const card = document.createElement('div');
+      card.className = 'inner-card';
+      card.style.marginBottom = '16px';
+      let stepsHtml = '';
+      cs.steps.forEach((st, idx) => {
+        const sid = `${cs.id}_s${idx}`;
+        stepsHtml += `
+          <div class="ex-row" style="padding:10px 0;border-top:1px solid var(--border-stone);display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <label for="${sid}" style="font-size:14.5px;font-weight:600">${st.label}</label>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <input id="${sid}" type="text" class="fill-in" style="width:110px" placeholder="Resultado" autocomplete="off">
+                <span class="cue-pill" id="${sid}_fb" style="display:none;font-size:14px"></span>
+              </div>
+            </div>
+            <details class="hint"><summary>Ver desarrollo KaTeX</summary><div class="hint-body">${st.hint}</div></details>
+          </div>`;
+      });
+      card.innerHTML = `
+        <span class="tag forest" style="margin-bottom:6px">${cs.tag}</span>
+        <h3 style="margin:4px 0 8px;font-size:17px">${cs.title}</h3>
+        <p style="margin:0 0 12px;font-size:14.5px;line-height:1.55">${cs.statement}</p>
+        ${stepsHtml}`;
+      practicalBox.appendChild(card);
+
+      cs.steps.forEach((st, idx) => {
+        const sid = `${cs.id}_s${idx}`;
+        const inp = document.getElementById(sid);
+        const fb = document.getElementById(`${sid}_fb`);
+        let fails = 0;
+        let solved = false;
+        const checkStep = () => {
+          if (solved) return;
+          const val = normNum(inp.value);
+          if (!val) return;
+          const ok = st.ans.includes(val);
+          recordFirstTry(sid, ok);
+          tone(ok);
+          fb.style.display = 'inline-flex';
+          if (ok) {
+            solved = true;
+            inp.style.borderColor = 'var(--ok-text)';
+            inp.style.background = 'var(--ok-bg)';
+            fb.style.background = 'var(--ok-bg)';
+            fb.style.color = 'var(--ok-text)';
+            fb.textContent = '✓ Correcto';
+          } else {
+            fails++;
+            inp.style.borderColor = 'var(--bad-text)';
+            inp.style.background = 'var(--bad-bg)';
+            if (fails >= 2) {
+              solved = true;
+              fb.style.background = 'var(--ok-bg)';
+              fb.style.color = 'var(--ok-text)';
+              fb.style.fontSize = '16px';
+              fb.innerHTML = `Solución: <strong>${st.display}</strong>`;
+            } else {
+              fb.style.background = 'var(--bad-bg)';
+              fb.style.color = 'var(--bad-text)';
+              fb.textContent = 'Revisa el cálculo (2º intento)';
+            }
+          }
+        };
+        inp.addEventListener('change', checkStep);
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkStep(); } });
+      });
+    });
+    renderMath(practicalBox);
+
+    // Initial KaTeX pass once deferred scripts load
+    window.addEventListener('DOMContentLoaded', () => renderMath(document.body));
+    window.addEventListener('load', () => renderMath(document.body));
+  </script>
+
+
+</body></html>
