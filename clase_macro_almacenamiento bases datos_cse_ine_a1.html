@@ -1,0 +1,1401 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE INE A1 · Macro-clase: Almacenamiento y Bases de Datos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#963C22',
+        'success': '#15803D',
+        'success-soft': '#DCFCE7',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'hero-surface': '#261216',
+        'on-hero-surface': '#F6F5F0',
+        'light-primary': '#77250D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#963C22',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#835244',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEBDAB',
+        'light-on-secondary-container': '#3B0900',
+        'light-tertiary': '#004858',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCF5FF',
+        'light-on-tertiary-container': '#001F27',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#191919',
+        'light-surface': '#F6F5F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface': '#191919',
+        'light-on-surface-variant': '#57554F',
+        'light-outline': '#89726C',
+        'light-outline-variant': '#D8D3C8',
+        'dark-primary': '#FFB5A0',
+        'dark-on-primary': '#601500',
+        'dark-primary-container': '#963C22',
+        'dark-on-primary-container': '#FFC1B0',
+        'dark-secondary': '#F8B7A6',
+        'dark-on-secondary': '#4D251A',
+        'dark-secondary-container': '#6B3D30',
+        'dark-on-secondary-container': '#E8AA98',
+        'dark-tertiary': '#8AD1E9',
+        'dark-on-tertiary': '#003642',
+        'dark-tertiary-container': '#006176',
+        'dark-on-tertiary-container': '#93DAF2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A110F',
+        'dark-on-background': '#F1DEDA',
+        'dark-surface': '#1A110F',
+        'dark-surface-container-lowest': '#150C0A',
+        'dark-surface-container-low': '#231917',
+        'dark-surface-container': '#271D1B',
+        'dark-surface-container-high': '#322825',
+        'dark-on-surface': '#F1DEDA',
+        'dark-on-surface-variant': '#DCC0B9',
+        'dark-outline': '#A48B85',
+        'dark-outline-variant': '#56423D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top sticky quick-nav -->
+    <nav aria-label="Navegación de la macro-clase" class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <a href="#sPlan" class="font-headline text-title-md text-light-primary shrink-0">CSE INE A1 · Bloque III</a>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <a href="#sPlan" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Plan</a>
+          <a href="#sMicro" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Reto 60s</a>
+          <a href="#sCal" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Pilares</a>
+          <a href="#sPat" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Esquemas</a>
+          <a href="#sTruco" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">25 Trampas</a>
+          <a href="#sHuecos" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Huecos</a>
+          <a href="#sCalc" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Cálculos</a>
+          <a href="#sCont" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Contrastes</a>
+          <a href="#sJuegos" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Juegos</a>
+          <a href="#sSupuestos" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Supuestos</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-gutter-md py-gutter-lg md:py-gutter-xl flex flex-col gap-section">
+      <!-- HERO -->
+      <header class="flex flex-col gap-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">
+          BLOQUE III · OPOSICIÓN CSE INE A1 · TEMARIO COMPLETO (T1–T4 + EXÁMENES 2022–2025)
+        </p>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+          Almacenamiento y Bases de Datos: del bit al SGBD
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+          Macro-clase integral sobre Representación de la Información (T1), Arquitectura del Hardware (T2), Sistemas Operativos (T3), Bases de Datos y SGBD (T4) y convocatorias 2022–2025. Auto-corrección con revelación tras el segundo fallo.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Cobertura</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">T1–T4 + Ex. 2022–2025</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Entrenamiento</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">160+ ítems interactivos</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Corrección</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Auto-check (revela al 2º fallo)</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ★ PLAN DE LA MACRO-CLASE -->
+      <section id="sPlan" class="bg-hero-surface text-on-hero-surface rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-hero-surface">
+              Plan de la macro-clase y chuletario clave
+            </h2>
+          </div>
+          <span data-design-text-token="label-lg" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            Bloque III · T1–T4
+          </span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-hero-surface">
+          Cobertura completa del temario oficial de Almacenamiento y Bases de Datos CSE INE A1 en seis bloques de entrenamiento.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <a href="#sPat" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque I · Tema 1 (1.1–1.3)</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">Bits, Memoria y Enteros C2</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Celdas, espacio de direcciones 2^n, signo-magnitud, C1, C2 y overflow mod 256.</p>
+          </a>
+
+          <a href="#sPat" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque II · Tema 1 (1.4–1.D)</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">IEEE 754, Texto y Ficheros</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Coma flotante 32/16 bits (sesgo 127/15), 1 implícito, ASCII, Unicode/UTF-8 y bytes.</p>
+          </a>
+
+          <a href="#sPat" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque III · Tema 2 (2.1–2.5)</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">Hardware, Caché y RAID</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Von Neumann, CPU (UC/ALU/PC/RI), localidad, HDD/SSD, RAID 0/1/5/6/10 y DMA.</p>
+          </a>
+
+          <a href="#sPat" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque IV · Tema 3 (3.1–3.C)</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">Sistemas Operativos</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Modo dual, procesos, memoria virtual, paginación/segmentación, planificación y CIA.</p>
+          </a>
+
+          <a href="#sPat" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque V · Tema 4 (4.1–4.5)</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">Bases de Datos y SGBD</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Ficheros vs SGBD, motor/DDL/DML/diccionario, ANSI/SPARC y jerárquico/red/relacional.</p>
+          </a>
+
+          <a href="#sSupuestos" class="block rounded-md border border-dark-outline-variant bg-dark-surface-container p-gutter-md hover:border-dark-primary transition-colors duration-state-change">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Bloque VI · Exámenes 2022–2025</p>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-hero-surface mb-gutter-xs">Convocatorias INE y Práctica</h3>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">Clúster vs SMP, arquitectura HW, SGBD, modelos de datos y supuestos paso a paso.</p>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+          <div class="rounded-md bg-dark-surface-container-low p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">C2 &amp; Overflow (8 bits)</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-hero-surface tabular-nums">[-2^(n-1), 2^(n-1)-1] · [-128, +127]</p>
+          </div>
+          <div class="rounded-md bg-dark-surface-container-low p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">IEEE 754 (32 / 16 bits)</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-hero-surface tabular-nums">(-1)^s × 1,f × 2^(E - sesgo) · 127 / 15</p>
+          </div>
+          <div class="rounded-md bg-dark-surface-container-low p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">RAID &amp; Direccionamiento</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-hero-surface tabular-nums">2^n celdas · RAID5: (n-1)·s · R10: 50%</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⚡ MICRO-RETO 60 SEGUNDOS -->
+      <section id="sMicro" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Micro-reto: 60 segundos sin mirar (banco de 20)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Seis preguntas relámpago sorteadas del banco completo del Bloque III.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="micro-timer" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant tabular-nums">60s</span>
+            <span id="micro-score" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant tabular-nums">0 / 6</span>
+          </div>
+        </div>
+
+        <div id="micro-body" class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pulsa «Empezar reto 60s» para lanzar una ronda de 6 preguntas contrarreloj.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="micro-start" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Empezar reto 60s</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 0 CALENTAMIENTO CONCEPTUAL -->
+      <section id="sCal" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-md">0</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Calentamiento conceptual (6 pilares del temario)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Una pregunta clave por cada bloque antes de desplegar la solución técnica.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">8 min</span>
+        </div>
+
+        <div id="cal-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <!-- P PATRONES CLAVE Y ESQUEMAS INTERACTIVOS -->
+      <section id="sPat" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">P</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Patrones clave y esquemas interactivos (temario completo)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Navega por las 6 pestañas para repasar T1–T4, tablas comparativas y el simulador de 8 bits.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">15 min</span>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div id="pat-tabs" role="tablist" aria-label="Bloques del temario" class="flex flex-wrap gap-gutter-sm"></div>
+          <div id="pat-panels" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg"></div>
+        </div>
+      </section>
+
+      <!-- 1 EL TRUCO: 25 TRAMPAS DE EXAMEN -->
+      <section id="sTruco" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">1</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">El truco: 25 trampas de examen (T1–T4 + INE 2022–2025)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Primer fallo: te pide revisar; segundo fallo: resalta la respuesta correcta y explica el mecanismo.</p>
+            </div>
+          </div>
+          <span id="truco-status" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 25</span>
+        </div>
+
+        <div id="truco-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- A FÓRMULAS, AUTORES Y CONCEPTOS CLAVE (25 HUECOS) -->
+      <section id="sHuecos" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">A</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Conceptos, siglas y mecanismos clave (25 huecos)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Auto-corrección instantánea; la solución aparece tras el segundo intento fallido.</p>
+            </div>
+          </div>
+          <span id="huecos-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 25</span>
+        </div>
+
+        <ol id="huecos-list" class="flex flex-col gap-gutter-sm"></ol>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+          <button id="huecos-check" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">Comprobar todo</button>
+          <button id="huecos-reset" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- B REGLAS MNEMOTÉCNICAS -->
+      <section id="sMnemo" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-md">B</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reglas mnemotécnicas y lectura rápida (8 anclas)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ocho bloques de lectura pausada con barra | para fijar siglas, umbrales y trampas de examen.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">8 min</span>
+        </div>
+
+        <div id="mnemo-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+      </section>
+
+      <!-- C CÁLCULOS RÁPIDOS Y CASOS PRÁCTICOS (25 HUECOS) -->
+      <section id="sCalc" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">C</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Cálculos rápidos y casos prácticos (25 huecos)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Binario, C2, overflow, IEEE 754, buses, caché, RAID, fragmentación y UTF-8 (revela al 2º fallo).</p>
+            </div>
+          </div>
+          <span id="calc-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 25</span>
+        </div>
+
+        <ol id="calc-list" class="flex flex-col gap-gutter-sm"></ol>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+          <button id="calc-check" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">Comprobar casos</button>
+          <button id="calc-reset" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- R CONTRASTES CLÁSICOS (25 ÍTEMS) -->
+      <section id="sCont" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">R</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Otra vez, sin mirar: 25 contrastes clásicos</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Elige la afirmación verdadera entre dos opciones muy parecidas de examen.</p>
+            </div>
+          </div>
+          <span id="cont-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 25</span>
+        </div>
+
+        <div id="cont-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <!-- J TRES MINIJUEGOS DE CONSOLIDACIÓN (60 ÍTEMS) -->
+      <section id="sJuegos" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">J</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tres minijuegos de consolidación (60 ítems)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">20 reglas para ordenar, 20 parejas de concepto y definición, y 20 clasificaciones ultrarrápidas.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">20 min</span>
+        </div>
+
+        <!-- Minijuego 1 -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Minijuego 1 · Ordena la regla (20 frases, auto-check 2º intento)</h3>
+            <span id="mj1-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 20</span>
+          </div>
+          <div id="mj1-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </div>
+
+        <!-- Minijuego 2 -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Minijuego 2 · Empareja concepto y definición (20 parejas)</h3>
+            <span id="mj2-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0 / 20 parejas</span>
+          </div>
+          <div id="mj2-board" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </div>
+
+        <!-- Minijuego 3 -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Minijuego 3 · Clasificación rápida (20 ítems)</h3>
+            <span id="mj3-status" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Pregunta 1 de 20 · Puntos: 0</span>
+          </div>
+          <div id="mj3-box" class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- D DEFENSA ANTE EL TRIBUNAL Y CHECKLIST -->
+      <section id="sTribunal" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">D</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Defensa ante el Tribunal CSE INE A1 y checklist de dominio</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Paso 1: Defiende 5 decisiones técnicas ante el tribunal. Paso 2: Verifica los 6 puntos de control.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">12 min</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">Tribunal INE A1</p>
+              <span id="trib-step" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">1 / 5</span>
+            </div>
+            <div id="trib-box" class="flex flex-col gap-gutter-md"></div>
+            <div>
+              <button id="trib-reset" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg">Reiniciar defensa</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">Lista de comprobación completa (Bloque III)</p>
+            <div id="checklist-box" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E EJERCICIOS PRÁCTICOS PASO A PASO -->
+      <section id="sSupuestos" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md">E</span>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Supuestos prácticos paso a paso (tipo examen CSE)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cuatro supuestos completos del CSE INE A1 con auto-corrección (revela al 2º fallo) y desarrollo desplegable.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">20 min</span>
+        </div>
+
+        <div id="supuestos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <footer class="border-t border-light-outline-variant pt-gutter-md text-light-on-surface-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg">CSE INE A1 · Almacenamiento y Bases de Datos · Macro-clase completa</p>
+        <p data-design-text-token="label-lg" class="font-label text-label-lg">Temario T1–T4 + Convocatorias 2022–2025</p>
+      </footer>
+    </main>
+  </div>
+
+<script>
+(function(){
+  const norm = s => String(s||'').trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[−–]/g,'-').replace(/,/g,'.').replace(/\s+/g,'');
+
+  const shuffle = arr => {
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  };
+
+  /* ===== 1. MICRO-RETO 60s (BANCO DE 20) ===== */
+  const MICRO_BANK = [
+    ["Rango de 8 bits en complemento a 2:", ["-128 a +127", "-127 a +127", "0 a 255"], 0],
+    ["¿Qué convenio tiene un único cero?", ["Complemento a 2", "Complemento a 1", "Signo-magnitud"], 0],
+    ["Sesgo del exponente en IEEE 754 de 32 bits:", ["127", "15", "1023"], 0],
+    ["Sesgo del exponente en IEEE 754 de 16 bits (2025):", ["15", "127", "31"], 0],
+    ["¿Cuántos bits usa el ASCII estándar?", ["7 bits", "8 bits", "16 bits"], 0],
+    ["¿Qué memoria busca por contenido (asociativa)?", ["Caché", "RAM (DRAM)", "Cinta magnética"], 0],
+    ["¿Qué memoria exige refresco y lectura destructiva?", ["DRAM", "SRAM", "Flash"], 0],
+    ["¿Qué determina la anchura del bus de direcciones?", ["Memoria máxima direccionable", "Bits transferidos a la vez", "Frecuencia del reloj"], 0],
+    ["Capacidad útil de RAID 5 con 4 discos de 4 TB:", ["12 TB", "8 TB", "16 TB"], 0],
+    ["¿Qué nivel RAID NO tolera el fallo de ningún disco?", ["RAID 0", "RAID 1", "RAID 5"], 0],
+    ["Registro de la CPU que apunta a la siguiente instrucción:", ["PC (Contador de Programa)", "RI (Registro de Instrucción)", "ALU"], 0],
+    ["¿Dónde se ejecutan las instrucciones privilegiadas?", ["Modo núcleo", "Modo usuario", "Cualquier modo"], 0],
+    ["Un proceso en Ejecución que pide E/S pasa a:", ["Bloqueado", "Terminado", "Nuevo"], 0],
+    ["¿Qué esquema de memoria genera fragmentación externa?", ["Particiones dinámicas / Segmentación", "Paginación", "Particiones fijas"], 0],
+    ["¿Qué distingue a un clúster de un multiprocesador?", ["Varios sistemas completos sin memoria compartida", "Un único sistema con varias CPU", "Carece de red"], 0],
+    ["Nivel ANSI/SPARC con el esquema lógico global:", ["Conceptual", "Externo", "Interno"], 0],
+    ["¿Qué es el diccionario de datos en un SGBD?", ["Catálogo de metadatos", "Lenguaje DDL", "Motor físico"], 0],
+    ["Modelo de datos que enlaza tablas por valores de clave:", ["Relacional", "En red", "Jerárquico"], 0],
+    ["En UTF-8, los caracteres ASCII (0–127) ocupan:", ["1 byte", "2 bytes", "4 bytes"], 0],
+    ["La técnica DMA permite:", ["Transferir datos sin CPU en cada byte", "Ampliar la caché L1", "Ejecutar sin sistema operativo"], 0]
+  ];
+  let microTimer=null, microLeft=60, microSet=[], microIdx=0, microPts=0;
+  const microBody=document.getElementById('micro-body');
+  const microT=document.getElementById('micro-timer');
+  const microS=document.getElementById('micro-score');
+  function renderMicroQ(){
+    if(microIdx>=microSet.length){
+      clearInterval(microTimer);
+      microBody.innerHTML=`<p class="font-title text-title-md text-light-on-surface">Ronda completada: ${microPts} / 6 aciertos en ${60-microLeft}s.</p>`;
+      return;
+    }
+    const q=microSet[microIdx];
+    const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
+    microBody.innerHTML=`
+      <p class="font-label text-label-sm text-accent uppercase">Pregunta ${microIdx+1} de 6</p>
+      <p class="font-title text-title-md text-light-on-surface">${q[0]}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" id="micro-ops"></div>
+    `;
+    const box=document.getElementById('micro-ops');
+    opts.forEach(o=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-left font-body text-body-md text-light-on-surface hover:border-accent transition-colors duration-state-change';
+      b.textContent=o.t;
+      b.onclick=()=>{
+        if(o.ok){microPts++; microS.textContent=`${microPts} / 6`;}
+        microIdx++;
+        renderMicroQ();
+      };
+      box.appendChild(b);
+    });
+  }
+  document.getElementById('micro-start').onclick=()=>{
+    clearInterval(microTimer);
+    microLeft=60; microIdx=0; microPts=0;
+    microSet=shuffle(MICRO_BANK).slice(0,6);
+    microT.textContent='60s'; microS.textContent='0 / 6';
+    renderMicroQ();
+    microTimer=setInterval(()=>{
+      microLeft--;
+      microT.textContent=`${microLeft}s`;
+      if(microLeft<=0){
+        clearInterval(microTimer);
+        microBody.innerHTML=`<p class="font-title text-title-md text-light-error">Tiempo agotado. Puntuación final: ${microPts} / 6.</p>`;
+      }
+    },1000);
+  };
+
+  /* ===== 2. CALENTAMIENTO CONCEPTUAL (6 PILARES) ===== */
+  const PILARES = [
+    ["BLOQUE I · REPRESENTACIÓN & C2", "1. ¿Por qué los procesadores usan complemento a 2 y qué ocurre exactamente cuando se produce overflow?", "C2 evita el doble cero (+0 y −0) y permite usar el mismo circuito sumador sin distinguir signo. Su rango con n bits es [−2^(n−1), 2^(n−1)−1]. Si hay overflow (acarreo que entra al bit de signo ≠ acarreo que sale), el programa NO se detiene: el resultado se trunca módulo 2^n y solo se activa el flag en el registro de estado."],
+    ["BLOQUE II · IEEE 754 & TEXTO", "2. ¿Qué papel juegan el sesgo y el «1 implícito» en IEEE 754, y en qué se diferencian Unicode y UTF-8?", "En IEEE 754, el exponente guarda E = e + sesgo (127 en 32 bits, 15 en 16 bits) para ser siempre positivo, y la mantisa omite el 1 inicial tras normalizar a 1,f × 2^e. Unicode es el estándar que asigna un código a cada carácter; UTF-8 es una de sus codificaciones (1 a 4 bytes, compatible con ASCII de 7 bits en 0–127)."],
+    ["BLOQUE III · HARDWARE & RAID", "3. ¿Qué justifica el cuello de botella de Von Neumann, cómo lo alivia la caché y en qué difieren RAID 5 y RAID 10?", "Von Neumann comparte un único bus para instrucciones y datos; la caché lo mitiga aprovechando la localidad temporal y espacial. RAID 5 usa striping + paridad distribuida (tolera 1 disco, útil (n−1)·s); RAID 10 combina mirroring + striping (50 % útil, tolera al menos 1 disco por espejo)."],
+    ["BLOQUE IV · SISTEMAS OPERATIVOS", "4. ¿Por qué el SO necesita modo dual y temporizador, y qué diferencia a un clúster de un multiprocesador?", "El modo dual impide que los programas de usuario ejecuten instrucciones privilegiadas; el temporizador evita que un proceso monopolice la CPU. Un multiprocesador es un único sistema con varias CPU y memoria/reloj compartidos; un clúster reúne varios sistemas completos en red para alta disponibilidad (conmutación por error)."],
+    ["BLOQUE V · BASES DE DATOS & SGBD", "5. ¿Cuál es la raíz de las cinco limitaciones de los ficheros y cómo las resuelven ANSI/SPARC y el SGBD?", "La raíz es la falta de control central (aislamiento, duplicación, dependencia, formatos incompatibles, consultas fijas). El SGBD (motor, DDL, DML, diccionario de datos) centraliza el control, y ANSI/SPARC (externo, conceptual, interno) aporta independencia lógica y física."],
+    ["BLOQUE VI · MODELOS & EXÁMENES INE", "6. ¿En qué se distinguen los modelos jerárquico, en red y relacional, y qué peso tiene cada tema en el INE?", "Jerárquico (árbol, un padre), en red (grafo, varios padres por punteros) y relacional (tablas enlazadas por valores de clave, lenguaje declarativo y alta independencia). En el CSE INE A1, T1 cae como problema (C2 y coma flotante en 2023–2025) y T2–T4 como cuestiones breves de manual."]
+  ];
+  const calGrid=document.getElementById('cal-grid');
+  PILARES.forEach(p=>{
+    const card=document.createElement('article');
+    card.className='bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm';
+    card.innerHTML=`
+      <div class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">${p[0]}</p>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${p[1]}</h3>
+        <div class="hidden rounded-sm bg-light-surface-container-low border-l-2 border-accent p-gutter-sm font-body text-body-md text-light-on-surface mt-gutter-xs">${p[2]}</div>
+      </div>
+      <div>
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-accent transition-colors duration-state-change">Ver clave técnica</button>
+      </div>
+    `;
+    const btn=card.querySelector('button'), ans=card.querySelector('div > div');
+    btn.onclick=()=>{
+      const open=ans.classList.toggle('hidden');
+      btn.textContent=open?'Ver clave técnica':'Ocultar clave técnica';
+    };
+    calGrid.appendChild(card);
+  });
+
+  /* ===== 3. PATRONES CLAVE Y ESQUEMAS (6 TABS + SIMULADOR 8 BITS) ===== */
+  const PAT_TABS = [
+    {
+      id: 't1a', label: '1. Bits, Enteros & C2',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Bits, Memoria Principal y Enteros con Signo</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Bit y Byte</p><p class="font-body text-body-md mt-gutter-xs">1 byte = 8 bits (256 valores). Para N valores hacen falta ⌈log₂ N⌉ bits. La extensión de fichero no cambia los bytes.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Espacio de direcciones</p><p class="font-body text-body-md mt-gutter-xs">Bus de direcciones de n bits → 2ⁿ celdas (32 bits × 1 byte = 4 GiB). Palabra: 32 o 64 bits.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Rango C2 y Overflow</p><p class="font-body text-body-md mt-gutter-xs">[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1] (8 bits: −128 a +127). Overflow: acarreo que entra al signo ≠ acarreo que sale; trunca mod 256.</p></div>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <p class="font-title text-title-md text-light-on-surface">Simulador interactivo de 8 bits: voltea bits y compara convenios</p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" id="sim-inv" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg">Invertir (C1)</button>
+                <button type="button" id="sim-inc" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg">+ 1</button>
+                <button type="button" id="sim-rnd" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg">Aleatorio</button>
+              </div>
+            </div>
+            <div id="sim-bits" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="sim-out" class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm"></div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 't1b', label: '2. IEEE 754 & Texto',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Coma Flotante (IEEE 754) y Códigos de Caracteres</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left font-body text-body-md">
+              <thead><tr class="bg-light-surface-container-low border-b border-light-outline-variant"><th class="p-gutter-sm font-label text-label-lg">Formato</th><th class="p-gutter-sm font-label text-label-lg">Signo</th><th class="p-gutter-sm font-label text-label-lg">Exponente</th><th class="p-gutter-sm font-label text-label-lg">Mantisa</th><th class="p-gutter-sm font-label text-label-lg">Sesgo</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant font-mono text-mono-md tabular-nums">
+                <tr><td class="p-gutter-sm font-body">16 bits (Ex. 2025)</td><td class="p-gutter-sm">1</td><td class="p-gutter-sm">5</td><td class="p-gutter-sm">10</td><td class="p-gutter-sm">15</td></tr>
+                <tr><td class="p-gutter-sm font-body">32 bits (Simple, Ex. 2024)</td><td class="p-gutter-sm">1</td><td class="p-gutter-sm">8</td><td class="p-gutter-sm">23</td><td class="p-gutter-sm">127</td></tr>
+                <tr><td class="p-gutter-sm font-body">64 bits (Doble)</td><td class="p-gutter-sm">1</td><td class="p-gutter-sm">11</td><td class="p-gutter-sm">52</td><td class="p-gutter-sm">1023</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Valores especiales IEEE 754</p><p class="font-body text-body-md mt-gutter-xs">E=0, f=0 → ±0 · E=0, f≠0 → Subnormal · E=todo 1, f=0 → ±∞ · E=todo 1, f≠0 → NaN.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">ASCII vs Unicode</p><p class="font-body text-body-md mt-gutter-xs">ASCII: 7 bits (128 símbolos); extendido: 8 bits. Unicode: estándar global; UTF-8 (1–4 bytes, 0–127 = ASCII), UTF-16 (16/32), UTF-32 (32 fijos).</p></div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 't2a', label: '3. Von Neumann & Caché',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Von Neumann, CPU y Jerarquía de Memoria</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">4 Componentes Von Neumann (Ex. 2023)</p><p class="font-body text-body-md mt-gutter-xs">1) CPU (UC, ALU, registros PC/RI/estado), 2) Memoria (programas y datos juntos), 3) E/S, 4) Buses. Cuello de botella: un único bus para instrucciones y datos.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Principio de Localidad</p><p class="font-body text-body-md mt-gutter-xs">Temporal (lo usado hace poco se volverá a usar) y espacial (lo cercano a lo usado también se usará). Justifica la caché SRAM.</p></div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left font-body text-body-md">
+              <thead><tr class="bg-light-surface-container-low border-b border-light-outline-variant"><th class="p-gutter-sm font-label text-label-lg">Acceso (Ex. 2025)</th><th class="p-gutter-sm font-label text-label-lg">Mecanismo</th><th class="p-gutter-sm font-label text-label-lg">Ejemplo</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr><td class="p-gutter-sm font-semibold">Aleatorio</td><td class="p-gutter-sm">Dirección única; tiempo independiente de posición</td><td class="p-gutter-sm">RAM (DRAM), ROM</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">Secuencial</td><td class="p-gutter-sm">Recorrido en orden desde el inicio</td><td class="p-gutter-sm">Cinta magnética</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">Directo</td><td class="p-gutter-sm">Salto al bloque y lectura secuencial interna</td><td class="p-gutter-sm">Discos magnéticos (HDD)</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">Asociativo</td><td class="p-gutter-sm">Búsqueda por contenido en paralelo</td><td class="p-gutter-sm">Memoria Caché</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 't2b', label: '4. RAID, Buses & E/S',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Almacenamiento Secundario, RAID y Buses</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left font-body text-body-md">
+              <thead><tr class="bg-light-surface-container-low border-b border-light-outline-variant"><th class="p-gutter-sm font-label text-label-lg">Nivel RAID</th><th class="p-gutter-sm font-label text-label-lg">Técnica</th><th class="p-gutter-sm font-label text-label-lg">Tolerancia y capacidad útil</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr><td class="p-gutter-sm font-semibold">RAID 0</td><td class="p-gutter-sm">Striping</td><td class="p-gutter-sm">0 discos tolerados · 100 % útil</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">RAID 1</td><td class="p-gutter-sm">Mirroring</td><td class="p-gutter-sm">1 disco (espejo) · 50 % útil</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">RAID 5</td><td class="p-gutter-sm">Striping + paridad distribuida</td><td class="p-gutter-sm">1 disco · (n−1)·s útil</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">RAID 6</td><td class="p-gutter-sm">Striping + doble paridad</td><td class="p-gutter-sm">2 discos · (n−2)·s útil</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">RAID 10</td><td class="p-gutter-sm">Mirroring + striping</td><td class="p-gutter-sm">1 por espejo · 50 % útil</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Buses del sistema</p><p class="font-body text-body-md mt-gutter-xs">Direcciones: fija memoria máxima (2ⁿ). Datos: bits simultáneos. Control: lectura/escritura, reloj, interrupciones.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Interrupciones y DMA</p><p class="font-body text-body-md mt-gutter-xs">Interrupciones evitan espera activa. DMA transfiere bloques periférico ↔ RAM sin CPU en cada byte.</p></div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 't3', label: '5. Sistemas Operativos',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Núcleo, Procesos, Memoria Virtual y Seguridad</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Núcleo y Modo Dual (Ex. 2025)</p><p class="font-body text-body-md mt-gutter-xs">Siempre en memoria, máximos privilegios. El temporizador devuelve el control al SO. Estados: Nuevo → Listo ↔ Ejecución → Bloqueado → Listo.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Paginación vs Segmentación</p><p class="font-body text-body-md mt-gutter-xs">Paginación: marcos fijos, fragmentación interna. Segmentación: tamaño variable, fragmentación externa. MMU traduce virtual → física.</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Clúster vs Multiprocesador (Ex. 2022)</p><p class="font-body text-body-md mt-gutter-xs">Multiprocesador: un sistema, memoria/reloj compartidos. Clúster: varios sistemas en red, alta disponibilidad y conmutación por error.</p></div>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-accent uppercase">Protección, Seguridad y Tríada CIA</p>
+            <p class="font-body text-body-md mt-gutter-xs">Protección: control interno (ACL, permisos). Seguridad: defensa integral frente al exterior (Confidencialidad, Integridad, Disponibilidad).</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 't4', label: '6. Bases de Datos & SGBD',
+      html: `
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-light-on-surface">SGBD, ANSI/SPARC y Modelos de Datos</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">Componentes del SGBD (Ex. 2023)</p><p class="font-body text-body-md mt-gutter-xs">Motor (acceso físico), DDL (esquema/restricciones), DML (consulta/edición) y Diccionario de datos (catálogo de metadatos).</p></div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md"><p class="font-label text-label-sm text-accent uppercase">ANSI/SPARC (3 niveles, 2 independencias)</p><p class="font-body text-body-md mt-gutter-xs">Externo (vistas), Conceptual (esquema lógico), Interno (físico). Independencia lógica (conceptual→vistas) y física (interno→conceptual).</p></div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left font-body text-body-md">
+              <thead><tr class="bg-light-surface-container-low border-b border-light-outline-variant"><th class="p-gutter-sm font-label text-label-lg">Modelo (Ex. 2024)</th><th class="p-gutter-sm font-label text-label-lg">Estructura</th><th class="p-gutter-sm font-label text-label-lg">Acceso y Lenguaje</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr><td class="p-gutter-sm font-semibold">Jerárquico</td><td class="p-gutter-sm">Árbol (1 único padre)</td><td class="p-gutter-sm">Navegacional desde la raíz · Procedimental</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">En red (CODASYL)</td><td class="p-gutter-sm">Grafo (varios padres)</td><td class="p-gutter-sm">Punteros entre registros · Procedimental</td></tr>
+                <tr><td class="p-gutter-sm font-semibold">Relacional (Codd)</td><td class="p-gutter-sm">Tablas (relaciones) enlazadas por claves</td><td class="p-gutter-sm">Por valores, sin punteros · Declarativo (SQL)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    }
+  ];
+  const patTabs=document.getElementById('pat-tabs'), patPanels=document.getElementById('pat-panels');
+  let simVal=246;
+  function initSim(){
+    const g=document.getElementById('sim-bits'), out=document.getElementById('sim-out');
+    if(!g||!out)return;
+    function render(){
+      g.innerHTML='';
+      for(let i=7;i>=0;i--){
+        const on=(simVal>>i)&1;
+        const b=document.createElement('button');
+        b.type='button';
+        b.className=`w-10 h-11 rounded-sm font-mono text-mono-md border transition-colors duration-state-change ${on?'bg-light-primary-container text-light-on-primary-container border-light-primary-container':'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant'}`;
+        b.textContent=on;
+        b.onclick=()=>{simVal^=(1<<i); render();};
+        g.appendChild(b);
+      }
+      const neg=simVal>127, m=simVal&127, c1=neg?-((~simVal)&255):simVal, c2=neg?simVal-256:simVal;
+      const sm=(neg&&m===0)?'−0':(neg?`−${m}`:String(m));
+      const c1s=(simVal===255)?'−0':(c1<0?`−${-c1}`:String(c1));
+      const rows=[['Sin signo',String(simVal)],['Signo-mag.',sm],['Comp. a 1',c1s],['Comp. a 2',String(c2)],['Hex','0x'+simVal.toString(16).toUpperCase().padStart(2,'0')]];
+      out.innerHTML=rows.map(r=>`<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm"><p class="font-label text-label-sm text-light-on-surface-variant">${r[0]}</p><p class="font-mono text-mono-md text-light-on-surface tabular-nums">${r[1]}</p></div>`).join('');
+    }
+    document.getElementById('sim-inv').onclick=()=>{simVal=(~simVal)&255; render();};
+    document.getElementById('sim-inc').onclick=()=>{simVal=(simVal+1)&255; render();};
+    document.getElementById('sim-rnd').onclick=()=>{simVal=Math.floor(Math.random()*256); render();};
+    render();
+  }
+  PAT_TABS.forEach((t,idx)=>{
+    const btn=document.createElement('button');
+    btn.type='button'; btn.role='tab'; btn.id='tab-'+t.id;
+    btn.setAttribute('aria-selected', idx===0?'true':'false');
+    btn.className=idx===0
+      ?'px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg'
+      :'px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low';
+    btn.textContent=t.label;
+    btn.onclick=()=>{
+      patTabs.querySelectorAll('[role="tab"]').forEach((x,j)=>{
+        const act=j===idx;
+        x.setAttribute('aria-selected', act?'true':'false');
+        x.className=act
+          ?'px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg'
+          :'px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low';
+      });
+      patPanels.innerHTML=t.html;
+      if(t.id==='t1a') initSim();
+    };
+    patTabs.appendChild(btn);
+  });
+  patPanels.innerHTML=PAT_TABS[0].html;
+  initSim();
+
+  /* ===== 4. EL TRUCO: 25 TRAMPAS DE EXAMEN ===== */
+  const TRUCOS = [
+    ["1. En complemento a 2 con 8 bits, cuando una suma produce overflow:", ["El resultado se trunca módulo 256 y el programa sigue", "El procesador detiene el programa con excepción fatal", "El bit de signo se corrige automáticamente"], "El overflow activa el flag de desbordamiento en el registro de estado, pero el cálculo se trunca mod 256 y continúa."],
+    ["2. El rango representable en complemento a 2 con n bits es asimétrico porque:", ["El cero ocupa una única combinación binaria", "Existen dos ceros (+0 y −0)", "Se reserva un bit para paridad"], "Al haber un solo cero (000...0), queda una combinación negativa extra: [−2^(n−1), 2^(n−1)−1]."],
+    ["3. En IEEE 754, el exponente se codifica mediante:", ["Exceso o sesgo (E = e + sesgo)", "Complemento a 2", "Signo-magnitud"], "Siempre es positivo en el campo almacenado: sesgo 127 en 32 bits y 15 en 16 bits."],
+    ["4. El «1 implícito» de IEEE 754 hace referencia a:", ["El primer dígito de la mantisa normalizada (1,f) que no se almacena", "Un bit adicional de signo para valores subnormales", "El acarreo del exponente"], "Tras normalizar a 1,f × 2^e, el 1 entero se sobreentiende y solo se guarda f."],
+    ["5. En IEEE 754, si el exponente es todo unos y la mantisa distinta de cero, representa:", ["NaN (Not a Number)", "Infinito (±∞)", "Número subnormal"], "Todo unos con mantisa 0 es ±∞; con mantisa ≠ 0 es NaN."],
+    ["6. Si cambiamos la extensión de un fichero .txt a .jpg:", ["No se altera ni un solo byte de su contenido", "El sistema operativo recodifica los bytes a imagen", "Se añade una cabecera MIME al principio"], "La extensión es solo una convención de software para elegir aplicación."],
+    ["7. En UTF-8, los caracteres del código ASCII básico (0–127):", ["Ocupan 1 byte y coinciden bit a bit con ASCII", "Ocupan 2 bytes fijos", "Se codifican igual que en UTF-16"], "UTF-8 es compatible hacia atrás con ASCII de 7 bits en el primer byte."],
+    ["8. ¿Qué diferencia a Unicode de UTF-8?", ["Unicode es el estándar de códigos; UTF-8 es una de sus codificaciones", "Son sinónimos exactos", "Unicode usa 7 bits y UTF-8 usa 8"], "Unicode asigna el código al carácter; UTF-8, UTF-16 y UTF-32 son sus formas de codificación."],
+    ["9. ¿Qué memoria utiliza búsqueda asociativa (por contenido)?", ["La memoria caché", "La memoria principal DRAM", "La memoria ROM"], "La caché compara etiquetas en paralelo para localizar el dato al instante."],
+    ["10. La DRAM frente a la SRAM se caracteriza por:", ["Lectura destructiva y necesidad de refresco periódico", "No ser volátil", "No necesitar refresco y usarse en cachés L1"], "DRAM es más densa y barata (RAM principal); SRAM es más rápida y sin refresco (caché)."],
+    ["11. El cuello de botella de la arquitectura Von Neumann se debe a:", ["Compartir un único bus para instrucciones y datos", "Tener registros demasiado pequeños", "Carecer de unidad de control"], "La arquitectura Harvard separa memorias y buses de instrucciones y datos."],
+    ["12. El registro que apunta a la siguiente instrucción a ejecutar es:", ["El contador de programa (PC)", "El registro de instrucción (RI)", "El registro de estado"], "PC apunta a la siguiente; RI guarda la instrucción que se está ejecutando ahora."],
+    ["13. La anchura del bus de direcciones determina:", ["La memoria máxima direccionable (2ⁿ celdas)", "Los bits que viajan simultáneamente en cada transferencia", "La frecuencia del reloj"], "No confundir con el bus de datos (bits transferidos a la vez)."],
+    ["14. La técnica DMA permite a un periférico:", ["Transferir datos a RAM sin intervención de la CPU en cada byte", "Consultar continuamente a la CPU (polling)", "Ampliar el tamaño de página"], "Libera a la CPU durante transferencias de bloques."],
+    ["15. ¿Qué nivel RAID NO tolera el fallo de ningún disco?", ["RAID 0", "RAID 1", "RAID 5"], "RAID 0 hace striping sin redundancia: si cae un disco se pierden todos los datos."],
+    ["16. Con 4 discos de 4 TB cada uno, la capacidad útil en RAID 5 es:", ["12 TB", "8 TB", "16 TB"], "Fórmula RAID 5: (n − 1) · s = 3 · 4 TB = 12 TB."],
+    ["17. En un sistema operativo, las instrucciones privilegiadas solo corren en:", ["Modo núcleo", "Modo usuario", "Modo interactivo"], "Es el fundamento del modo dual para proteger el sistema."],
+    ["18. Un proceso en estado Ejecución que solicita una operación de E/S pasa a:", ["Bloqueado", "Listo", "Terminado"], "Al finalizar la E/S vuelve a la cola de Listo (no directo a Ejecución)."],
+    ["19. ¿Qué esquema de gestión de memoria produce fragmentación externa?", ["Particiones dinámicas / Segmentación", "Paginación", "Particiones fijas"], "La paginación elimina la fragmentación externa, pero sufre fragmentación interna en la última página."],
+    ["20. En la asignación de ficheros en disco, la asignación indexada (i-nodo):", ["Permite acceso directo rápido sin fragmentación externa", "Obliga a recorrer todos los bloques previos", "Impide que el fichero crezca"], "Un bloque índice apunta a todos los bloques de datos del fichero."],
+    ["21. ¿En qué se diferencia un clúster de un multiprocesador (INE 2022)?", ["El clúster reúne varios sistemas completos sin memoria ni reloj compartidos", "El clúster comparte siempre la misma RAM física", "El multiprocesador no tolera alta disponibilidad"], "El clúster logra alta disponibilidad mediante conmutación por error entre nodos en red."],
+    ["22. Diferencia entre protección y seguridad en un SO:", ["Protección son mecanismos internos de acceso; seguridad incluye defensa externa", "Son términos idénticos", "La seguridad solo gestiona permisos de ficheros"], "La protección aplica políticas internas (ACL); la seguridad abarca amenazas externas, administrativas y legales."],
+    ["23. En un SGBD, el diccionario de datos es:", ["Un catálogo de metadatos que describe la propia base", "El lenguaje para insertar filas", "El motor de discos"], "El SGBD lo consulta para validar esquemas, tipos y permisos."],
+    ["24. En la arquitectura ANSI/SPARC, la independencia física significa que:", ["Cambiar discos o índices no afecta al esquema conceptual", "Cambiar el esquema conceptual no afecta a las vistas", "No existen datos redundantes"], "La otra independencia (conceptual → vistas) es la independencia lógica."],
+    ["25. En el modelo relacional (INE 2024), las tablas se enlazan mediante:", ["Valores de clave (claves ajenas), sin punteros físicos", "Punteros físicos en disco como en CODASYL", "Un único padre jerárquico obligatorio"], "«Relación» significa tabla (conjunto de tuplas); los enlaces son lógicos por valores."]
+  ];
+  const trucoList=document.getElementById('truco-list'), trucoSt=document.getElementById('truco-status');
+  let trucoDone=0;
+  TRUCOS.forEach((t,idx)=>{
+    const card=document.createElement('article');
+    card.className='bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm';
+    const opts=shuffle(t[1].map((txt,i)=>({txt,ok:i===0})));
+    let fails=0, solved=false;
+    card.innerHTML=`
+      <p class="font-title text-title-md text-light-on-surface">${t[0]}</p>
+      <div class="grid grid-cols-1 gap-gutter-xs" data-ops></div>
+      <p class="hidden font-body text-body-md rounded-sm p-gutter-sm" data-fb></p>
+    `;
+    const opsBox=card.querySelector('[data-ops]'), fb=card.querySelector('[data-fb]');
+    opts.forEach(o=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-left font-body text-body-md text-light-on-surface hover:border-accent transition-colors duration-state-change';
+      b.textContent=o.txt;
+      b.onclick=()=>{
+        if(solved)return;
+        if(o.ok){
+          solved=true; trucoDone++;
+          b.className='px-gutter-md py-gutter-sm rounded-sm bg-success-soft border border-success text-left font-body text-body-md text-success font-semibold';
+          fb.className='font-body text-body-md rounded-sm p-gutter-sm bg-success-soft text-success';
+          fb.textContent='✓ Correcto. '+t[2];
+          trucoSt.textContent=`${trucoDone} / 25`;
+        } else {
+          fails++;
+          b.className='px-gutter-md py-gutter-sm rounded-sm bg-light-error-container border border-light-error text-left font-body text-body-md text-light-on-error-container';
+          b.disabled=true;
+          if(fails===1){
+            fb.className='font-body text-body-md rounded-sm p-gutter-sm bg-warning-soft text-warning';
+            fb.textContent='Primer fallo: revisa el concepto y prueba otra opción.';
+          } else {
+            solved=true; trucoDone++;
+            opsBox.querySelectorAll('button').forEach((btn,k)=>{
+              btn.disabled=true;
+              if(opts[k].ok) btn.className='px-gutter-md py-gutter-sm rounded-sm bg-success-soft border border-success text-left font-body text-body-md text-success font-semibold';
+            });
+            fb.className='font-body text-body-md rounded-sm p-gutter-sm bg-light-error-container text-light-on-error-container';
+            fb.textContent='2º fallo — Clave: '+t[2];
+            trucoSt.textContent=`${trucoDone} / 25`;
+          }
+        }
+      };
+      opsBox.appendChild(b);
+    });
+    trucoList.appendChild(card);
+  });
+
+  /* ===== 5. 25 HUECOS CONCEPTUALES ===== */
+  const HUECOS = [
+    ["1. El conjunto de 8 bits se denomina ", "byte", "."],
+    ["2. El convenio de enteros con signo usado por los procesadores es el complemento a ", "2|dos", "."],
+    ["3. Cuando en C2 el acarreo que entra al signo difiere del que sale, hay ", "overflow|desbordamiento", "."],
+    ["4. En IEEE 754, el primer 1 de la mantisa normalizada es el 1 ", "implicito", "."],
+    ["5. En IEEE 754 de 32 bits, el sesgo del exponente vale ", "127", "."],
+    ["6. El estándar mundial de caracteres cuyas codificaciones son UTF-8/16/32 es ", "unicode", "."],
+    ["7. La memoria que se busca por contenido y no por dirección es la ", "cache", "."],
+    ["8. La RAM principal usa tecnología ", "dram", ", que exige refresco periódico."],
+    ["9. El cuello de botella de la arquitectura de ", "von neumann", " se debe a un único bus compartido."],
+    ["10. El registro de CPU que guarda la instrucción en curso es el ", "ri|ir|registro de instruccion", "."],
+    ["11. La técnica que permite a un periférico transferir datos a RAM sin CPU en cada byte es ", "dma", "."],
+    ["12. El nivel RAID basado en espejo (mirroring) al 50 % es RAID ", "1", "."],
+    ["13. El nivel RAID con striping y paridad distribuida que tolera 1 disco es RAID ", "5", "."],
+    ["14. El bus cuya anchura fija la memoria máxima direccionable es el bus de ", "direcciones", "."],
+    ["15. La parte fundamental del SO que permanece siempre en memoria es el ", "nucleo|kernel", "."],
+    ["16. Para evitar que un proceso monopolice la CPU, el SO usa un ", "temporizador|reloj", "."],
+    ["17. Un proceso que pide E/S pasa de Ejecución al estado ", "bloqueado", "."],
+    ["18. La unidad de hardware que traduce direcciones virtuales a físicas es la ", "mmu", "."],
+    ["19. La asignación de memoria en marcos fijos sin fragmentación externa es la ", "paginacion", "."],
+    ["20. La tolerancia a fallos en un clúster se logra mediante ", "conmutacion por error|failover", "."],
+    ["21. La raíz de las cinco limitaciones de los ficheros es la falta de control ", "central|centralizado", "."],
+    ["22. El sublenguaje del SGBD que define tablas y restricciones es el ", "ddl", "."],
+    ["23. El catálogo de metadatos de un SGBD es el ", "diccionario de datos|diccionario", "."],
+    ["24. El nivel ANSI/SPARC que define las vistas de cada usuario es el ", "externo", "."],
+    ["25. El modelo de datos propuesto por Codd en 1970 basado en tablas es el ", "relacional", "."]
+  ];
+  function buildFillGroup(listEl, scoreEl, items, checkBtn, resetBtn){
+    const inputs=[], tries=items.map(()=>0);
+    listEl.innerHTML='';
+    items.forEach((it,i)=>{
+      const li=document.createElement('li');
+      li.className='bg-light-surface-container-low rounded-sm p-gutter-sm font-body text-body-md text-light-on-surface flex flex-wrap items-center gap-gutter-xs';
+      li.innerHTML=`<span>${it[0]}</span><input type="text" aria-label="Respuesta ${i+1}" class="w-36 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-accent focus:ring-1 focus:ring-accent"><span>${it[2]}</span><span class="hidden text-label-lg font-label ml-gutter-xs" data-sol></span>`;
+      inputs.push(li.querySelector('input'));
+      listEl.appendChild(li);
+    });
+    checkBtn.onclick=()=>{
+      let okCount=0;
+      inputs.forEach((inp,i)=>{
+        const alts=items[i][1].split('|'), sol=inp.parentElement.querySelector('[data-sol]');
+        const isOk=alts.some(a=>norm(a)===norm(inp.value));
+        if(isOk){
+          okCount++;
+          inp.className='w-36 px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success font-mono text-mono-md text-success';
+          sol.classList.add('hidden');
+        } else {
+          tries[i]++;
+          inp.className='w-36 px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container border border-light-error font-mono text-mono-md text-light-on-error-container';
+          sol.classList.remove('hidden');
+          if(tries[i]>=2){
+            sol.className='font-label text-label-lg text-light-error ml-gutter-xs';
+            sol.textContent='→ '+alts[0];
+          } else {
+            sol.className='font-label text-label-lg text-warning ml-gutter-xs';
+            sol.textContent='(revisa)';
+          }
+        }
+      });
+      scoreEl.textContent=`${okCount} / ${items.length}`;
+    };
+    resetBtn.onclick=()=>{
+      inputs.forEach((inp,i)=>{
+        tries[i]=0; inp.value='';
+        inp.className='w-36 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface';
+        inp.parentElement.querySelector('[data-sol]').classList.add('hidden');
+      });
+      scoreEl.textContent=`0 / ${items.length}`;
+    };
+  }
+  buildFillGroup(document.getElementById('huecos-list'), document.getElementById('huecos-score'), HUECOS, document.getElementById('huecos-check'), document.getElementById('huecos-reset'));
+
+  /* ===== 6. REGLAS MNEMOTÉCNICAS ===== */
+  const MNEMOS = [
+    ["C2 y Overflow", "Invertir + 1 | un solo cero | rango [-128, +127] | acarreo entrada ≠ salida = overflow | trunca mod 256, no para."],
+    ["IEEE 754 (32 y 16)", "Signo 1 | Exp 8 (sesgo 127) o 5 (sesgo 15) | Mantisa 23 o 10 | 1 implícito | |x|≥1 ⇒ E≥sesgo."],
+    ["Acceso a Memoria", "Aleatorio = RAM/ROM | Secuencial = cinta | Directo = HDD | Asociativo = caché (por contenido)."],
+    ["RAID y Buses", "RAID 0 = 0 fallos | RAID 1/10 = 50% | RAID 5 = (n−1)s | Bus direcciones = capacidad | Bus datos = ancho."],
+    ["Núcleo y Procesos", "Kernel siempre en RAM | Modo núcleo = privilegiadas | Temporizador = expropiación | E/S → Bloqueado → Listo."],
+    ["Memoria Virtual", "Paginación = tamaño fijo (frag. interna) | Segmentación = variable (frag. externa) | MMU traduce."],
+    ["ANSI/SPARC y SGBD", "Externo (vistas) | Conceptual (lógico) | Interno (físico) | Motor + DDL + DML + Diccionario (metadatos)."],
+    ["Modelos de Datos", "Jerárquico = árbol (1 padre) | Red = grafo (punteros) | Relacional = tablas + claves (declarativo)."]
+  ];
+  const mnemoGrid=document.getElementById('mnemo-grid');
+  MNEMOS.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md';
+    d.innerHTML=`<p class="font-label text-label-sm text-accent uppercase mb-gutter-xs">${m[0]}</p><p class="font-body text-body-md text-light-on-surface">${m[1]}</p>`;
+    mnemoGrid.appendChild(d);
+  });
+
+  /* ===== 7. 25 CÁLCULOS RÁPIDOS ===== */
+  const CALCS = [
+    ["1. Bits necesarios para distinguir 1000 valores distintos:", "10", "bits"],
+    ["2. 0xB7 en decimal vale:", "183", ""],
+    ["3. Representa −37 en complemento a 2 con 8 bits:", "11011011", ""],
+    ["4. El patrón 10011100 en C2 (8 bits) vale en decimal:", "-100", ""],
+    ["5. Valor mínimo representable en C2 con 8 bits:", "-128", ""],
+    ["6. Valor máximo representable en C2 con 12 bits:", "2047", ""],
+    ["7. 47 − 73 en C2 de 8 bits da en decimal:", "-26", ""],
+    ["8. Bits mínimos en C2 para representar −75:", "8", "bits"],
+    ["9. Bits mínimos en C2 para representar −200:", "9", "bits"],
+    ["10. 100 + 50 en C2 de 8 bits se lee como (overflow):", "-106", ""],
+    ["11. a=100 (8 bits C2); a=a+a imprime:", "-56", ""],
+    ["12. Tras ello, a=a+a imprime:", "-112", ""],
+    ["13. Exponente sesgado (binario) de 13,25 en 32 bits (sesgo 127):", "10000010", ""],
+    ["14. Exponente sesgado (binario) de 6,5 en 16 bits (sesgo 15):", "10001", ""],
+    ["15. El patrón 0 10011 0100000000 en 16 bits (sesgo 15) vale:", "20", ""],
+    ["16. La palabra «año» en UTF-8 ocupa:", "4", "bytes"],
+    ["17. Bus de direcciones de 32 bits (celdas de 1 byte) direcciona:", "4", "GiB"],
+    ["18. Tiempo medio con 90 % aciertos, caché 2 ns y RAM 100 ns (solo RAM en fallo):", "11.8|11,8", "ns"],
+    ["19. Capacidad útil de RAID 5 con 4 discos de 4 TB:", "12", "TB"],
+    ["20. Capacidad útil de RAID 10 con 4 discos de 4 TB:", "8", "TB"],
+    ["21. Capacidad útil de RAID 6 con 5 discos de 4 TB:", "12", "TB"],
+    ["22. Discos tolerados en RAID 0:", "0", "discos"],
+    ["23. Huecos de 256 KB y 64 KB con proceso de 272 KB → frag. externa:", "320", "KB"],
+    ["24. Partición fija de 512 KB con proceso de 128 KB → frag. interna:", "384", "KB"],
+    ["25. Espera media FIFO para P1=5, P2=3, P3=1 (llegan en t=0):", "4.33|4,33", "u.t."]
+  ];
+  buildFillGroup(document.getElementById('calc-list'), document.getElementById('calc-score'), CALCS, document.getElementById('calc-check'), document.getElementById('calc-reset'));
+
+  /* ===== 8. 25 CONTRASTES CLÁSICOS ===== */
+  const CONTRASTES = [
+    ["COMPLEMENTO A 1 VS A 2", "C2 tiene un único cero y rango [−128, +127] en 8 bits", "C1 tiene un único cero y es el estándar de la ALU"],
+    ["OVERFLOW EN C2", "Trunca el resultado mod 2ⁿ y activa el flag de desbordamiento", "Detiene inmediatamente la ejecución del programa"],
+    ["IEEE 754 EXPONENTE", "Usa sesgo (e + 127 o e + 15) para ser siempre positivo", "Usa complemento a 2 con bit de signo"],
+    ["1 IMPLÍCITO", "No se almacena en la mantisa normalizada", "Ocupa el bit más significativo de la mantisa"],
+    ["ASCII VS EXTENDIDO", "ASCII estándar usa 7 bits (128 símbolos)", "ASCII estándar usa 8 bits (256 símbolos)"],
+    ["UNICODE VS UTF-8", "Unicode es el estándar de códigos; UTF-8 una codificación", "Unicode y UTF-8 son exactamente lo mismo"],
+    ["EXTENSIÓN DE FICHERO", "Convención de software; cambiarla no altera los bytes", "Marca física del disco que recodifica el contenido"],
+    ["BUS DIRECCIONES VS DATOS", "Bus de direcciones fija la memoria máxima direccionable", "Bus de datos fija la memoria máxima direccionable"],
+    ["PC VS RI EN LA CPU", "PC apunta a la siguiente instrucción; RI guarda la actual", "RI apunta a la siguiente; PC guarda la actual"],
+    ["SRAM VS DRAM", "SRAM no requiere refresco y se usa en caché", "DRAM no requiere refresco y es más rápida que SRAM"],
+    ["ACCESO ASOCIATIVO", "Caché: busca por contenido en paralelo", "Disco magnético: busca por contenido en paralelo"],
+    ["VON NEUMANN VS HARVARD", "Von Neumann comparte bus para datos e instrucciones", "Von Neumann separa buses de datos e instrucciones"],
+    ["DMA VS POLLING", "DMA transfiere bloques sin CPU en cada byte", "DMA obliga a la CPU a consultar al periférico sin parar"],
+    ["RAID 5 VS RAID 10", "RAID 5 tolera 1 disco con utilidad (n−1)·s", "RAID 5 deja siempre el 50 % de capacidad útil"],
+    ["MODO DUAL DEL SO", "Instrucciones privilegiadas solo en modo núcleo", "Instrucciones privilegiadas en modo usuario"],
+    ["ESTADO BLOQUEADO", "Al terminar la E/S el proceso pasa a Listo", "Al terminar la E/S pasa directo a Ejecución"],
+    ["PAGINACIÓN VS SEGMENTACIÓN", "Paginación: tamaño fijo y fragmentación interna", "Paginación: tamaño variable y fragmentación externa"],
+    ["ASIGNACIÓN INDEXADA", "Acceso directo rápido sin fragmentación externa", "Obliga a recorrer punteros bloque a bloque"],
+    ["CLÚSTER VS MULTIPROCESADOR", "Clúster: varios sistemas completos en red (alta disponibilidad)", "Clúster: una sola máquina con memoria compartida"],
+    ["PROTECCIÓN VS SEGURIDAD", "Protección: mecanismos internos (ACL); Seguridad: defensa externa", "Protección y seguridad son sinónimos exactos"],
+    ["BASE DE DATOS VS SGBD", "BD son los datos; SGBD el software que los gestiona", "SGBD son los datos; BD el software"],
+    ["DICCIONARIO DE DATOS", "Catálogo de metadatos que describe la BD", "Lenguaje de consultas ad hoc del usuario"],
+    ["INDEPENDENCIA FÍSICA", "Cambiar discos o índices no afecta al esquema conceptual", "Cambiar el esquema conceptual no afecta a las vistas"],
+    ["VENTAJAS VS DESVENTAJAS SGBD", "Mayor impacto de un fallo central es una desventaja", "Mayor impacto de un fallo central es una ventaja"],
+    ["MODELO RELACIONAL", "Enlaza tablas por valores de clave, sin punteros físicos", "Enlaza registros mediante punteros físicos en disco"]
+  ];
+  const contGrid=document.getElementById('cont-grid'), contScore=document.getElementById('cont-score');
+  let contPts=0;
+  CONTRASTES.forEach(c=>{
+    const card=document.createElement('div');
+    card.className='bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs';
+    const ops=shuffle([{t:c[1],ok:true},{t:c[2],ok:false}]);
+    let done=false;
+    card.innerHTML=`<p class="font-label text-label-sm text-accent uppercase">${c[0]}</p><div class="flex flex-col gap-gutter-xs" data-c></div>`;
+    const box=card.querySelector('[data-c]');
+    ops.forEach(o=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-left font-body text-body-md text-light-on-surface hover:border-accent transition-colors duration-state-change';
+      b.textContent=o.t;
+      b.onclick=()=>{
+        if(done)return; done=true;
+        if(o.ok){
+          contPts++; contScore.textContent=`${contPts} / 25`;
+          b.className='px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success text-left font-body text-body-md text-success font-semibold';
+        } else {
+          b.className='px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container border border-light-error text-left font-body text-body-md text-light-on-error-container';
+          box.querySelectorAll('button').forEach((x,k)=>{if(ops[k].ok) x.className='px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success text-left font-body text-body-md text-success font-semibold';});
+        }
+        box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      };
+      box.appendChild(b);
+    });
+    contGrid.appendChild(card);
+  });
+
+  /* ===== 9. MINIJUEGO 1: ORDENA LA REGLA (20 FRASES) ===== */
+  const REGLAS_20 = [
+    ["1 · Bit y convenio", "El convenio de interpretación decide el significado del bit."],
+    ["2 · Rango en C2", "En complemento a dos solo existe un cero."],
+    ["3 · Overflow en C2", "El desbordamiento trunca el resultado y continúa."],
+    ["4 · IEEE 754 sesgo", "El exponente guarda el valor más el sesgo."],
+    ["5 · Mantisa normalizada", "El uno implícito de la mantisa no se almacena."],
+    ["6 · Extensión de fichero", "Cambiar la extensión no altera ni un byte."],
+    ["7 · Unicode y UTF-8", "UTF-8 coincide con ASCII en los primeros 127."],
+    ["8 · Von Neumann", "Un único bus compartido genera el cuello de botella."],
+    ["9 · Caché y localidad", "La caché explota la localidad temporal y espacial."],
+    ["10 · Registro PC", "El contador de programa apunta a la siguiente instrucción."],
+    ["11 · Bus de direcciones", "La anchura de direcciones fija la memoria máxima."],
+    ["12 · DMA", "La DMA transfiere bloques sin intervención constante de CPU."],
+    ["13 · RAID 0", "RAID cero ofrece velocidad sin tolerancia a fallos."],
+    ["14 · RAID 5", "RAID cinco reparte la paridad y tolera un disco."],
+    ["15 · Núcleo del SO", "El núcleo permanece siempre en memoria en modo privilegiado."],
+    ["16 · Estado bloqueado", "Al terminar la entrada salida pasa a listo."],
+    ["17 · Paginación", "La paginación evita la fragmentación externa en memoria."],
+    ["18 · Clúster", "El clúster reúne sistemas completos para alta disponibilidad."],
+    ["19 · ANSI/SPARC", "La arquitectura ANSI SPARC define tres niveles de abstracción."],
+    ["20 · Modelo relacional", "El modelo relacional enlaza tablas mediante valores de clave."]
+  ];
+  const mj1List=document.getElementById('mj1-list'), mj1Score=document.getElementById('mj1-score');
+  let mj1Pts=0;
+  REGLAS_20.forEach(r=>{
+    const words=r[1].split(' '), card=document.createElement('div');
+    card.className='bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm';
+    let chosen=[], fails=0, solved=false;
+    card.innerHTML=`
+      <p class="font-label text-label-sm text-accent uppercase">${r[0]}</p>
+      <div class="min-h-9 p-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface" data-ans>Pulsa las palabras en orden...</div>
+      <div class="flex flex-wrap gap-gutter-xs" data-pool></div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" data-chk class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Comprobar</button>
+        <button type="button" data-clr class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg">Limpiar</button>
+        <span class="font-label text-label-lg ml-gutter-xs" data-msg></span>
+      </div>
+    `;
+    const ansBox=card.querySelector('[data-ans]'), pool=card.querySelector('[data-pool]'), msg=card.querySelector('[data-msg]');
+    function drawPool(){
+      pool.innerHTML='';
+      shuffle(words.map((w,i)=>({w,i}))).forEach(obj=>{
+        const b=document.createElement('button');
+        b.type='button'; b.dataset.idx=obj.i;
+        b.className='px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-lg text-light-on-surface hover:border-accent';
+        b.textContent=obj.w;
+        b.onclick=()=>{
+          if(solved)return;
+          b.disabled=true; b.classList.add('opacity-40');
+          chosen.push(obj.w);
+          ansBox.textContent=chosen.join(' ');
+        };
+        pool.appendChild(b);
+      });
+    }
+    drawPool();
+    card.querySelector('[data-clr]').onclick=()=>{
+      if(solved)return;
+      chosen=[]; ansBox.textContent='Pulsa las palabras en orden...'; msg.textContent='';
+      pool.querySelectorAll('button').forEach(b=>{b.disabled=false; b.classList.remove('opacity-40');});
+    };
+    card.querySelector('[data-chk]').onclick=()=>{
+      if(solved)return;
+      if(chosen.join(' ')===r[1]){
+        solved=true; mj1Pts++; mj1Score.textContent=`${mj1Pts} / 20`;
+        msg.className='font-label text-label-lg text-success'; msg.textContent='✓ Correcto';
+      } else {
+        fails++;
+        if(fails>=2){
+          solved=true; mj1Pts++; mj1Score.textContent=`${mj1Pts} / 20`;
+          ansBox.textContent=r[1];
+          msg.className='font-label text-label-lg text-light-error'; msg.textContent='Revelada (2º fallo)';
+        } else {
+          msg.className='font-label text-label-lg text-warning'; msg.textContent='Revisa el orden';
+        }
+      }
+    };
+    mj1List.appendChild(card);
+  });
+
+  /* ===== 10. MINIJUEGO 2: 20 PAREJAS ===== */
+  const PAIRS_20 = [
+    ["Complemento a 2", "Invertir bits y sumar 1; un solo cero"],
+    ["IEEE 754 (32 bits)", "1 signo + 8 exp (sesgo 127) + 23 mantisa"],
+    ["IEEE 754 (16 bits)", "1 signo + 5 exp (sesgo 15) + 10 mantisa"],
+    ["ASCII estándar", "7 bits para 128 símbolos latinos"],
+    ["UTF-8", "1 a 4 bytes; 0–127 coincide con ASCII"],
+    ["SRAM", "Caché: rápida y sin refresco"],
+    ["DRAM", "RAM principal: lectura destructiva y refresco"],
+    ["Acceso asociativo", "Búsqueda por contenido en paralelo (caché)"],
+    ["Von Neumann", "Un único bus compartido para código y datos"],
+    ["Registro PC", "Apunta a la siguiente instrucción a ejecutar"],
+    ["DMA", "Transfiere bloques sin CPU en cada byte"],
+    ["RAID 0", "Striping puro sin tolerancia a fallos"],
+    ["RAID 5", "Paridad distribuida; útil (n−1)·s"],
+    ["Modo núcleo", "Máximos privilegios para el kernel del SO"],
+    ["MMU", "Traduce direcciones virtuales a físicas"],
+    ["Paginación", "Marcos fijos; evita fragmentación externa"],
+    ["Clúster", "Varios sistemas en red; alta disponibilidad"],
+    ["Diccionario de datos", "Catálogo de metadatos del SGBD"],
+    ["ANSI/SPARC", "Niveles externo, conceptual e interno"],
+    ["Modelo relacional", "Tablas enlazadas por claves, sin punteros"]
+  ];
+  const mj2Board=document.getElementById('mj2-board'), mj2Score=document.getElementById('mj2-score');
+  let mj2Sel=null, mj2Found=0;
+  const colL=document.createElement('div'), colR=document.createElement('div');
+  colL.className=colR.className='flex flex-col gap-gutter-xs';
+  shuffle(PAIRS_20.map((p,i)=>({t:p[0],i}))).forEach(x=>{
+    const b=document.createElement('button'); b.type='button'; b.dataset.k=x.i;
+    b.className='px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-left font-title text-label-lg text-light-on-surface hover:border-accent';
+    b.textContent=x.t;
+    b.onclick=()=>{
+      if(b.disabled)return;
+      colL.querySelectorAll('button').forEach(y=>{if(!y.disabled)y.classList.remove('border-accent','bg-light-secondary-container');});
+      mj2Sel=b; b.classList.add('border-accent','bg-light-secondary-container');
+    };
+    colL.appendChild(b);
+  });
+  shuffle(PAIRS_20.map((p,i)=>({t:p[1],i}))).forEach(x=>{
+    const b=document.createElement('button'); b.type='button'; b.dataset.k=x.i;
+    b.className='px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-left font-body text-body-md text-light-on-surface hover:border-accent';
+    b.textContent=x.t;
+    b.onclick=()=>{
+      if(!mj2Sel||b.disabled)return;
+      if(mj2Sel.dataset.k===b.dataset.k){
+        mj2Sel.disabled=true; b.disabled=true;
+        mj2Sel.className='px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success text-left font-title text-label-lg text-success';
+        b.className='px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success text-left font-body text-body-md text-success';
+        mj2Sel=null; mj2Found++;
+        mj2Score.textContent=`${mj2Found} / 20 parejas`;
+      } else {
+        b.classList.add('bg-light-error-container','border-light-error');
+        setTimeout(()=>b.classList.remove('bg-light-error-container','border-light-error'),400);
+      }
+    };
+    colR.appendChild(b);
+  });
+  mj2Board.appendChild(colL); mj2Board.appendChild(colR);
+
+  /* ===== 11. MINIJUEGO 3: CLASIFICACIÓN RÁPIDA (20 ÍTEMS) ===== */
+  const CLASIF_20 = [
+    ["Complemento a 2 y truncado mod 256", 0], ["Sesgo 127 en IEEE 754 de 32 bits", 0], ["Arquitectura de Von Neumann", 0],
+    ["Principio de localidad en caché", 0], ["RAID 5 con paridad distribuida", 0], ["DMA y bus de direcciones", 0],
+    ["ASCII de 7 bits frente a UTF-8", 0], ["Modo dual y temporizador del kernel", 1], ["Estado bloqueado tras pedir E/S", 1],
+    ["Tabla de páginas y fallo de página", 1], ["Fragmentación externa en segmentación", 1], ["Planificación Round Robin y SSTF", 1],
+    ["Clúster frente a multiprocesador SMP", 1], ["Tríada CIA y listas ACL", 1], ["Cinco limitaciones de los ficheros", 2],
+    ["Motor, DDL, DML y diccionario de datos", 2], ["Arquitectura ANSI/SPARC en 3 niveles", 2], ["Independencia lógica y física", 2],
+    ["Modelo en red CODASYL por punteros", 2], ["Modelo relacional de Codd (1970)", 2]
+  ];
+  const CATS=['T1–T2 · Bits & Hardware','T3 · Sistemas Operativos','T4 · Bases de Datos'];
+  let mj3Idx=0, mj3Pts=0;
+  const mj3St=document.getElementById('mj3-status'), mj3Box=document.getElementById('mj3-box');
+  function renderMj3(){
+    if(mj3Idx>=CLASIF_20.length){
+      mj3Box.innerHTML=`<p class="font-title text-title-md text-success">Clasificación completada: ${mj3Pts} / 20 aciertos.</p>`;
+      return;
+    }
+    const it=CLASIF_20[mj3Idx];
+    mj3St.textContent=`Pregunta ${mj3Idx+1} de 20 · Puntos: ${mj3Pts}`;
+    mj3Box.innerHTML=`
+      <p class="font-title text-title-md text-light-on-surface">${it[0]}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" id="mj3-btns"></div>
+    `;
+    const row=document.getElementById('mj3-btns');
+    CATS.forEach((c,ci)=>{
+      const b=document.createElement('button'); b.type='button';
+      b.className='px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-accent';
+      b.textContent=c;
+      b.onclick=()=>{if(ci===it[1])mj3Pts++; mj3Idx++; renderMj3();};
+      row.appendChild(b);
+    });
+  }
+  renderMj3();
+
+  /* ===== 12. DEFENSA ANTE EL TRIBUNAL & CHECKLIST ===== */
+  const TRIBUNAL = [
+    ["1. ¿Qué arquitectura de hardware y estrategia de caché justifica para evitar el cuello de botella de Von Neumann?", "Separar memoria/caché L1 de instrucciones y datos (Harvard en L1) y aprovechar la localidad temporal y espacial con SRAM.", "Usar únicamente un disco HDD más grande sin caché."],
+    ["2. Para un servidor estadístico del INE con 4 discos de 4 TB, ¿qué RAID elige para equilibrar capacidad útil y tolerancia a 1 fallo?", "RAID 5 (12 TB útiles, paridad distribuida) o RAID 10 (8 TB útiles, mayor rendimiento en escritura aleatoria).", "RAID 0 (16 TB útiles, sin tolerancia a fallos)."],
+    ["3. ¿Cómo garantiza alta disponibilidad ante la caída completa de un servidor de aplicaciones?", "Un clúster de varios sistemas completos en red con almacenamiento compartido y conmutación por error.", "Un único sistema monoprocesador sin redundancia."],
+    ["4. ¿Por qué migrar de ficheros aislados por aplicación a un SGBD relacional?", "Para eliminar duplicación e inconsistencia, lograr independencia lógica/física (ANSI/SPARC) y consultas declarativas SQL.", "Para incrustar la estructura física en el código de cada programa."],
+    ["5. En un supuesto de 8 bits en C2, ¿por qué «a = 100; a = a + a» imprime −56 sin lanzar error?", "Porque C2 en 8 bits tiene rango [−128, 127]; el overflow trunca 200 mod 256 = −56 y solo activa el flag de estado.", "Porque el compilador convierte la variable a coma flotante."]
+  ];
+  let tribIdx=0;
+  const tribBox=document.getElementById('trib-box'), tribStep=document.getElementById('trib-step');
+  function renderTrib(){
+    const t=TRIBUNAL[tribIdx]; tribStep.textContent=`${tribIdx+1} / 5`;
+    const ops=shuffle([{txt:t[1],ok:true},{txt:t[2],ok:false}]);
+    tribBox.innerHTML=`<p class="font-title text-title-md text-light-on-surface">${t[0]}</p><div class="flex flex-col gap-gutter-xs" id="trib-ops"></div><p class="hidden font-body text-body-md p-gutter-sm rounded-sm" id="trib-fb"></p>`;
+    const box=document.getElementById('trib-ops'), fb=document.getElementById('trib-fb');
+    ops.forEach(o=>{
+      const b=document.createElement('button'); b.type='button';
+      b.className='px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-left font-body text-body-md text-light-on-surface hover:border-accent';
+      b.textContent=o.txt;
+      b.onclick=()=>{
+        fb.classList.remove('hidden');
+        if(o.ok){
+          fb.className='font-body text-body-md p-gutter-sm rounded-sm bg-success-soft text-success';
+          fb.textContent='✓ Defensa sólida ante el tribunal.';
+          setTimeout(()=>{if(tribIdx<4){tribIdx++; renderTrib();}},900);
+        } else {
+          fb.className='font-body text-body-md p-gutter-sm rounded-sm bg-light-error-container text-light-on-error-container';
+          fb.textContent='✗ Argumento débil: revisa la alternativa correcta.';
+        }
+      };
+      box.appendChild(b);
+    });
+  }
+  renderTrib();
+  document.getElementById('trib-reset').onclick=()=>{tribIdx=0; renderTrib();};
+
+  const CHECKS = [
+    "Domino bits, bytes, espacio de direcciones (2ⁿ), C2 y truncado por overflow mod 256.",
+    "Codifico y decodifico IEEE 754 en 32 bits (sesgo 127) y 16 bits (sesgo 15) con 1 implícito.",
+    "Distingo Von Neumann, CPU (UC, ALU, PC, RI), caché (localidad), buses, DMA y niveles RAID.",
+    "Controlo modo dual, estados de proceso, memoria virtual (paginación vs segmentación) y clúster vs SMP.",
+    "Domino BD vs SGBD, motor/DDL/DML/diccionario, ANSI/SPARC y modelos jerárquico, en red y relacional.",
+    "Tengo interiorizadas las 8 cuestiones literales del INE (2022–2025) y los supuestos prácticos."
+  ];
+  const chkBox=document.getElementById('checklist-box');
+  let savedChk={};
+  try{savedChk=JSON.parse(localStorage.getItem('abd-macro-chk-v1')||'{}');}catch(e){}
+  CHECKS.forEach((c,i)=>{
+    const lbl=document.createElement('label');
+    lbl.className='flex items-center gap-gutter-sm p-gutter-xs rounded-sm hover:bg-light-surface-container-low cursor-pointer font-body text-body-md text-light-on-surface';
+    lbl.innerHTML=`<input type="checkbox" ${savedChk[i]?'checked':''} class="rounded-sm border-light-outline text-accent focus:ring-accent"><span>${c}</span>`;
+    lbl.querySelector('input').onchange=e=>{
+      savedChk[i]=e.target.checked;
+      try{localStorage.setItem('abd-macro-chk-v1',JSON.stringify(savedChk));}catch(err){}
+    };
+    chkBox.appendChild(lbl);
+  });
+
+  /* ===== 13. CUATRO SUPUESTOS PRÁCTICOS PASO A PASO ===== */
+  const SUPUESTOS = [
+    {
+      tag: "SUPUESTO 1 · T1 (EX. 2023 & 2025)",
+      title: "Complemento a 2, resta directa y overflow en 8 bits",
+      desc: "Se opera con enteros con signo en C2 de 8 bits. Calcula la resta 47 − 73 y traza x = 120; x = x + 10; x = x + 10.",
+      steps: [
+        ["Paso 1 · C2 de 73 en 8 bits (binario):", "10110111", "73 = 01001001 → invertir 10110110 + 1 = 10110111."],
+        ["Paso 2 · Resultado decimal de 47 − 73:", "-26", "47 + (−73) = −26 (en binario: 11100110)."],
+        ["Paso 3 · x = 120; x = x + 10 imprime (overflow mod 256):", "-126", "130 − 256 = −126. Luego −126 + 10 = −116."]
+      ]
+    },
+    {
+      tag: "SUPUESTO 2 · T1 (EX. 2024 & 2025)",
+      title: "Coma flotante IEEE 754 en 32 bits y 16 bits",
+      desc: "Codifica −0,75 en 32 bits (sesgo 127) y 6,5 en 16 bits (1+5+10, sesgo 15), y decodifica 1 01101 1000000000 (16 bits).",
+      steps: [
+        ["Paso 1 · Exponente sesgado de −0,75 en 32 bits (binario):", "01111110", "0,75 = 1,1 × 2⁻¹ → E = −1 + 127 = 126 = 01111110."],
+        ["Paso 2 · Mantisa de 10 bits de 6,5 en 16 bits:", "1010000000", "6,5 = 110,1 = 1,101 × 2² → mantisa 101 + 7 ceros."],
+        ["Paso 3 · Valor decimal de 1 01101 1000000000 (16 bits):", "-0.375|-0,375", "s=1, E=13 → e=−2; 1,1₂ = 1,5 → −1,5 × 2⁻² = −0,375."]
+      ]
+    },
+    {
+      tag: "SUPUESTO 3 · T2 (HARDWARE & RAID)",
+      title: "Direccionamiento, caché y capacidad útil RAID",
+      desc: "Memoria de 512 KB en palabras de 64 bits (8 B) con páginas de 8 KB. Caché 2 ns (90 % aciertos), RAM 100 ns. Cabina de 4 discos de 4 TB.",
+      steps: [
+        ["Paso 1 · Bits de dirección (512 KB / 8 B = 64 K palabras):", "16", "2¹⁶ = 65 536 direcciones."],
+        ["Paso 2 · Tiempo medio de acceso (ns, solo RAM en fallo):", "11.8|11,8", "0,9 × 2 + 0,1 × 100 = 1,8 + 10 = 11,8 ns."],
+        ["Paso 3 · Capacidad útil en RAID 5 frente a RAID 10 (TB):", "12", "RAID 5: (4−1)×4 = 12 TB (en RAID 10 serían 8 TB)."]
+      ]
+    },
+    {
+      tag: "SUPUESTO 4 · T3 & T4 (SO & SGBD)",
+      title: "Fragmentación, planificación CPU y ANSI/SPARC",
+      desc: "Huecos libres de 256 KB y 64 KB para un proceso de 272 KB; tres procesos en t=0 (P1=5, P2=3, P3=1) con SJF; y nivel lógico global en ANSI/SPARC.",
+      steps: [
+        ["Paso 1 · Fragmentación externa total (KB):", "320", "256 + 64 = 320 KB disponibles pero no contiguos."],
+        ["Paso 2 · Espera media con SJF (P3, P2, P1):", "1.67|1,67", "(0 + 1 + 4) / 3 = 1,67 u.t."],
+        ["Paso 3 · Nivel ANSI/SPARC con el esquema lógico global:", "conceptual", "Externo = vistas; Conceptual = lógico; Interno = físico."]
+      ]
+    }
+  ];
+  const supGrid=document.getElementById('supuestos-grid');
+  SUPUESTOS.forEach(s=>{
+    const card=document.createElement('article');
+    card.className='bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md';
+    card.innerHTML=`
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase mb-gutter-xs">${s.tag}</p>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-xs">${s.title}</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${s.desc}</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm" data-steps></div>
+    `;
+    const box=card.querySelector('[data-steps]');
+    s.steps.forEach((st,si)=>{
+      let fails=0;
+      const row=document.createElement('div');
+      row.className='bg-light-surface-container-low rounded-sm p-gutter-sm flex flex-col gap-gutter-xs';
+      row.innerHTML=`
+        <p class="font-label text-label-lg text-light-on-surface">${st[0]}</p>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <input type="text" aria-label="Supuesto paso ${si+1}" class="w-36 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+          <button type="button" data-chk class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Comprobar</button>
+          <button type="button" data-dev class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg">Ver desarrollo</button>
+        </div>
+        <p class="hidden font-body text-label-lg text-light-on-surface-variant" data-msg></p>
+      `;
+      const inp=row.querySelector('input'), msg=row.querySelector('[data-msg]');
+      row.querySelector('[data-chk]').onclick=()=>{
+        const alts=st[1].split('|');
+        const ok=alts.some(a=>norm(a)===norm(inp.value));
+        msg.classList.remove('hidden');
+        if(ok){
+          inp.className='w-36 px-gutter-sm py-gutter-xs rounded-sm bg-success-soft border border-success font-mono text-mono-md text-success';
+          msg.className='font-label text-label-lg text-success';
+          msg.textContent='✓ Correcto. '+st[2];
+        } else {
+          fails++;
+          inp.className='w-36 px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container border border-light-error font-mono text-mono-md text-light-on-error-container';
+          if(fails>=2){
+            msg.className='font-label text-label-lg text-light-error';
+            msg.textContent='2º fallo — Solución: '+alts[0]+' · '+st[2];
+          } else {
+            msg.className='font-label text-label-lg text-warning';
+            msg.textContent='Primer fallo: revisa el cálculo y vuelve a intentar.';
+          }
+        }
+      };
+      row.querySelector('[data-dev]').onclick=()=>{
+        msg.classList.toggle('hidden');
+        msg.className='font-body text-label-lg text-light-on-surface-variant';
+        msg.textContent=`Desarrollo: ${st[2]} (Resultado: ${st[1].split('|')[0]})`;
+      };
+      box.appendChild(row);
+    });
+    supGrid.appendChild(card);
+  });
+})();
+</script>
+
+
+</body></html>
