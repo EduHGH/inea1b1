@@ -24984,6 +24984,9 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
 
 
 
+
+
+
 #inicio-mode-bar {
   display: flex;
   flex-wrap: wrap;
@@ -25146,81 +25149,79 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
   color: rgb(var(--c-tinta));
   resize: vertical;
 }
-#mega-podcast-panel {
-  border-radius: 20px;
-  background: rgb(var(--c-blanco));
-  border: 2px solid rgb(var(--c-borde-suave));
-  box-shadow: 0 2px 10px rgba(20, 20, 18, 0.06);
-  padding: 16px 18px;
-  margin-bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-#mega-podcast-panel[hidden] {
-  display: none !important;
-}
-.mega-pod-controls {
+#mega-block-filter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-}
-.mega-pod-select {
-  font-size: 12.5px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: rgb(var(--c-marfil));
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgb(var(--c-blanco));
   border: 1px solid rgb(var(--c-borde-suave));
-  color: rgb(var(--c-tinta));
-  max-width: 100%;
+  box-shadow: 0 1px 3px rgba(20, 20, 18, 0.06);
 }
-.mega-pod-transcript {
-  max-height: 240px;
-  overflow-y: auto;
+#mega-block-filter[hidden] {
+  display: none !important;
+}
+.mega-filter-pills {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 6px;
-  padding: 10px;
+}
+.ej-schema-guide {
+  border: 1px solid rgb(var(--c-borde-suave));
   border-radius: 14px;
   background: rgb(var(--c-marfil));
-  border: 1px solid rgb(var(--c-borde-suave));
+  padding: 10px 14px;
 }
-.mega-pod-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.45;
+.ej-schema-guide summary {
+  list-style: none;
   cursor: pointer;
-  transition: background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.mega-pod-line:hover {
-  background: rgb(var(--c-beige));
+.ej-schema-guide summary::-webkit-details-marker {
+  display: none;
 }
-.mega-pod-line.is-speaking {
-  background: rgb(var(--c-melocoton));
-  font-weight: 600;
+.ej-schema-guide-img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 10px auto 0;
+  border-radius: 10px;
+  border: 1px solid rgb(var(--c-borde-suave));
+  background: #F6F4EC;
 }
-.mega-pod-spk {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  shrink: 0;
-  white-space: nowrap;
+:root[data-theme="dark"] .ej-schema-guide-img {
+  filter: brightness(0.92) contrast(1.03);
 }
-.mega-pod-spk.is-a {
-  background: rgb(var(--c-blanco));
-  border: 1px solid rgb(var(--c-foco));
-  color: rgb(var(--c-tinta));
+#ej-img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 15, 14, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 12px;
 }
-.mega-pod-spk.is-b {
-  background: rgb(var(--c-tinta));
-  color: rgb(var(--c-blanco));
+#ej-img-lightbox[hidden] {
+  display: none !important;
+}
+#ej-img-lightbox-img {
+  max-width: 95vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  background: #F6F4EC;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 </style>
@@ -25430,43 +25431,20 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
       <div id="grupo-explicacion" class="scroll-mt-24 flex flex-col gap-gutter-md">
 
         <!-- SECCIÓN 0 · A TENER EN CUENTA (EXPLICACIÓN) -->
-        <section id="mega-podcast-panel" hidden aria-label="Podcast Mega-Breve estilo Notebook">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-melocoton text-tinta font-semibold">🎙️ Audio Resumen · Estilo Gemini Notebook</span>
-              <h2 class="font-serif text-xl font-bold text-tinta mt-1">Podcast Mega-Breve: Explicaciones y Resolución de Ejercicios</h2>
-              <p class="text-xs text-tinta-suave">Lectura conversacional casi literal de las 56 clases y de cómo resolver cada bloque con voces naturales del navegador.</p>
-            </div>
-            <span id="mega-pod-status" class="font-mono text-xs px-2.5 py-1 rounded-full bg-marfil border border-borde-suave text-tinta">Listo</span>
+        <div id="mega-block-filter" hidden role="region" aria-label="Filtro rápido por bloque en Mega-Breve">
+          <div class="flex flex-col">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-tinta-suave">Filtro rápido Mega-Breve</span>
+            <span id="mega-filter-status" class="text-xs font-semibold text-tinta">Mostrando las 56 clases completas</span>
           </div>
-
-          <div class="mega-pod-controls">
-            <select id="mega-pod-ep" class="mega-pod-select font-semibold flex-1 min-w-[220px]" aria-label="Episodio del podcast"></select>
-            <button id="mega-pod-prev" type="button" class="exp-vlab-btn" title="Episodio anterior">⏮</button>
-            <button id="mega-pod-play" type="button" class="exp-vlab-btn font-semibold">▶ Escuchar</button>
-            <button id="mega-pod-stop" type="button" class="exp-vlab-btn" title="Detener">⏹</button>
-            <button id="mega-pod-next" type="button" class="exp-vlab-btn" title="Siguiente episodio">⏭</button>
-            <select id="mega-pod-rate" class="mega-pod-select font-mono" aria-label="Velocidad de reproducción">
-              <option value="0.95">0.95x</option>
-              <option value="1.05" selected>1.05x</option>
-              <option value="1.2">1.2x</option>
-              <option value="1.35">1.35x</option>
-            </select>
+          <div class="mega-filter-pills" role="group" aria-label="Filtrar contenido por bloque">
+            <button type="button" class="tz-toggle-btn is-active" data-mb-filter="all" aria-pressed="true">Todos (56)</button>
+            <button type="button" class="tz-toggle-btn" data-mb-filter="tema" aria-pressed="false">Informática (T1–T4)</button>
+            <button type="button" class="tz-toggle-btn" data-mb-filter="der" aria-pressed="false">Derecho (D1–D4)</button>
+            <button type="button" class="tz-toggle-btn" data-mb-filter="dem" aria-pressed="false">Demografía (I–II)</button>
+            <button type="button" class="tz-toggle-btn" data-mb-filter="cn" aria-pressed="false">Cuentas Nac. (I–II)</button>
+            <button type="button" id="mega-reset-all-btn" class="tz-toggle-btn" title="Restablecer filtro por bloque y buscador normativo">↺ Reiniciar filtros</button>
           </div>
-
-          <div class="mega-pod-controls text-xs">
-            <label class="flex items-center gap-1.5">
-              <span class="font-mono text-tinta-suave">Voz Laura:</span>
-              <select id="mega-pod-voice-a" class="mega-pod-select max-w-[210px]"></select>
-            </label>
-            <label class="flex items-center gap-1.5">
-              <span class="font-mono text-tinta-suave">Voz Carlos:</span>
-              <select id="mega-pod-voice-b" class="mega-pod-select max-w-[210px]"></select>
-            </label>
-          </div>
-
-          <div id="mega-pod-transcript" class="mega-pod-transcript" aria-live="polite"></div>
-        </section>
+        </div>
 
         <section id="sec-explicacion" aria-label="Explicación de la clase" class="bg-blanco rounded-md shadow-[0_1px_3px_rgba(20,20,18,0.10)] p-5 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -27273,6 +27251,249 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
           head.appendChild(hSubEn);
         }
         card.appendChild(head);
+
+        (function attachEjercicioDiagram() {
+          const curCls = (typeof ALL_CLASSES !== 'undefined' && typeof claseIdx !== 'undefined' && ALL_CLASSES[claseIdx]) ? ALL_CLASSES[claseIdx] : null;
+          const arcStr = (curCls && curCls.arc) ? String(curCls.arc).toLowerCase() : '';
+          const nomStr = String(ej.nombre || '').toLowerCase();
+          const idStr = String(ej.id || '').toLowerCase();
+
+          let imgSrc = '../images/esquema_ej_informatica.jpg';
+          let guideTitle = 'Esquema de resolución · Sistemas e Informática';
+          let steps = [
+            '1. Identifica la capa técnica o arquitectura (OSI/TCP-IP, SO, BD o seguridad ENS).',
+            '2. Comprueba la regla exacta (forma normal, propiedades ACID, protocolo/puerto o complejidad).',
+            '3. Descarta distractores verificando términos absolutos o parámetros invertidos.'
+          ];
+
+          if (idStr === 'huecos' || idStr === 'completar_tabla') {
+            imgSrc = '../images/esquema_ej_huecos_formulas.jpg';
+            guideTitle = 'Esquema de resolución · Huecos, cifras y fórmulas';
+            steps = [
+              '1. Lee el contexto completo para identificar la norma, fórmula o magnitud pedida.',
+              '2. Fija la unidad exacta (días hábiles/naturales, %, ‰, euros o años) antes de responder.',
+              '3. Comprueba coherencia gramatical y dimensional tras rellenar cada hueco.'
+            ];
+          } else if (idStr === 'emparejar' || idStr === 'clasificar' || idStr === 'clasificacion_criterios') {
+            imgSrc = '../images/esquema_ej_emparejar_clasificar.jpg';
+            guideTitle = 'Esquema de resolución · Emparejar y clasificar bloques';
+            steps = [
+              '1. Define el criterio excluyente o frontera entre cada categoría antes de asignar.',
+              '2. Ancla primero los pares o elementos inequívocos (artículo, fórmula o sigla única).',
+              '3. Resuelve los restantes por descarte cruzado y revisa que no haya solapamientos.'
+            ];
+          } else if (idStr === 'correccion' || idStr === 'ordenar' || idStr === 'vf_justificado') {
+            imgSrc = '../images/esquema_ej_trampas_ordenar.jpg';
+            guideTitle = 'Esquema de resolución · Trampas OEP y orden lógico';
+            steps = [
+              '1. Busca palabras trampa: cuantificadores absolutos ("siempre", "nunca"), sujetos invertidos o cifras alteradas.',
+              '2. En ordenación, fija primero el origen/hecho causante, luego el procedimiento/fórmula y al final el resultado.',
+              '3. Verifica la relación causa-efecto entre cada paso consecutivo.'
+            ];
+          } else if (idStr === 'ramificado' || idStr === 'roleplay' || idStr === 'dialogo_abierto' || idStr === 'escritura' || idStr === 'dibujar_esquema') {
+            imgSrc = '../images/esquema_ej_supuesto_transversal.jpg';
+            guideTitle = 'Esquema de resolución · Supuesto transversal y tribunal';
+            steps = [
+              '1. Diagnóstico: delimita los hechos y el problema jurídico, técnico o estadístico.',
+              '2. Marco aplicable: cita la norma exacta (CE, LPAC, LFEP 12/1989, RGPD, SEC 2010) o método.',
+              '3. Procedimiento y conclusión: desarrolla el cálculo o trámite paso a paso y justifica la decisión.'
+            ];
+          } else if (nomStr.includes('cuentas') || nomStr.includes('pib') || nomStr.includes('leontief') || nomStr.includes('sec') || nomStr.includes('ipc') || arcStr.startsWith('cn')) {
+            imgSrc = '../images/esquema_ej_cuentas_nacionales.jpg';
+            guideTitle = 'Esquema de resolución · Cuentas Nacionales (SEC 2010)';
+            steps = [
+              '1. Identifica la vía del PIB: Oferta (VAB + Impuestos − Subvenciones), Demanda (C+G+FBC+X−M) o Rentas.',
+              '2. En Input-Output, distingue matriz de coeficientes técnicos A de la inversa de Leontief (I − A)⁻¹.',
+              '3. En índices, comprueba si la ponderación es en periodo base (Laspeyres) o corriente (Paasche).'
+            ];
+          } else if (nomStr.includes('demograf') || nomStr.includes('mortalidad') || nomStr.includes('lexis') || nomStr.includes('poblaci') || arcStr.startsWith('dem')) {
+            imgSrc = '../images/esquema_ej_demografia.jpg';
+            guideTitle = 'Esquema de resolución · Demografía y proyecciones';
+            steps = [
+              '1. Verifica numerador (eventos del periodo) y denominador (población media a riesgo) en cada tasa.',
+              '2. En el diagrama de Lexis, distingue edad cumplida, periodo calendario y cohorte de nacimiento.',
+              '3. Sigue la cadena de la tabla de mortalidad: qx → lx → dx → Lx → Tx → ex.'
+            ];
+          } else if (nomStr.includes('derecho') || nomStr.includes('lfep') || nomStr.includes('rgpd') || nomStr.includes('ley') || nomStr.includes('constituc') || arcStr.startsWith('der')) {
+            imgSrc = '../images/esquema_ej_derecho.jpg';
+            guideTitle = 'Esquema de resolución · Derecho y Estadística Pública';
+            steps = [
+              '1. Sitúa el rango normativo (CE, Ley Orgánica/Ordinaria, Reglamento) y el órgano competente.',
+              '2. Comprueba plazos (días hábiles vs. naturales) y el verbo legal ("deberá" obligatorio vs. "podrá" facultativo).',
+              '3. Aplica las reglas de secreto estadístico (LFEP 12/1989) y protección de datos (RGPD).'
+            ];
+          }
+
+          const detalles = document.createElement('details');
+          detalles.className = 'ej-schema-guide';
+          detalles.open = false;
+
+          const sum = document.createElement('summary');
+          sum.className = 'font-label text-label-sm font-semibold text-tinta';
+          const sumLeft = document.createElement('span');
+          sumLeft.textContent = '📐 ' + guideTitle;
+          const sumRight = document.createElement('span');
+          sumRight.className = 'px-2 py-0.5 rounded bg-blanco border border-borde-suave text-[11px] font-mono text-tinta-suave';
+          sumRight.textContent = 'Mostrar / Ocultar esquema';
+          sum.append(sumLeft, sumRight);
+          detalles.appendChild(sum);
+
+          const imgBar = document.createElement('div');
+          imgBar.className = 'mt-2.5 flex justify-end';
+          const zoomBtn = document.createElement('button');
+          zoomBtn.type = 'button';
+          zoomBtn.className = 'ej-zoom-btn px-2.5 py-1 rounded border border-borde bg-blanco text-tinta font-label text-label-sm hover:bg-beige transition-colors';
+          zoomBtn.textContent = '⛶ Ampliar imagen';
+          const openZoom = () => {
+            if (window.openEjImageLightbox) {
+              window.openEjImageLightbox(imgSrc, guideTitle);
+            }
+          };
+          zoomBtn.addEventListener('click', openZoom);
+          imgBar.appendChild(zoomBtn);
+          detalles.appendChild(imgBar);
+
+          const img = document.createElement('img');
+          img.src = imgSrc;
+          img.alt = guideTitle;
+          img.loading = 'lazy';
+          img.className = 'ej-schema-guide-img cursor-zoom-in';
+          img.title = 'Pulsa para ampliar a pantalla completa';
+          img.addEventListener('click', openZoom);
+          detalles.appendChild(img);
+
+          if (!window.openEjImageLightbox) {
+            window.openEjImageLightbox = function (src, title) {
+              let lb = document.getElementById('ej-img-lightbox');
+              if (!lb) {
+                lb = document.createElement('div');
+                lb.id = 'ej-img-lightbox';
+                lb.setAttribute('role', 'dialog');
+                lb.setAttribute('aria-modal', 'true');
+                lb.innerHTML =
+                  '<div class="w-full max-w-5xl flex items-center justify-between gap-3 text-white">' +
+                    '<span id="ej-img-lightbox-title" class="font-label text-sm font-semibold"></span>' +
+                    '<button type="button" id="ej-img-lightbox-close" class="px-3 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-mono text-xs cursor-pointer">✕ Cerrar</button>' +
+                  '</div>' +
+                  '<img id="ej-img-lightbox-img" src="" alt="">';
+                document.body.appendChild(lb);
+                const closeLb = () => { lb.hidden = true; };
+                lb.querySelector('#ej-img-lightbox-close').addEventListener('click', closeLb);
+                lb.addEventListener('click', (ev) => {
+                  if (ev.target === lb) closeLb();
+                });
+                document.addEventListener('keydown', (ev) => {
+                  if (ev.key === 'Escape' && !lb.hidden) closeLb();
+                });
+              }
+              lb.querySelector('#ej-img-lightbox-title').textContent = title || 'Esquema de resolución';
+              const lbImg = lb.querySelector('#ej-img-lightbox-img');
+              lbImg.src = src;
+              lbImg.alt = title || 'Esquema de resolución';
+              lb.hidden = false;
+            };
+          }
+
+          const stepGrid = document.createElement('div');
+          stepGrid.className = 'mt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5';
+          const stepAccents = ['border-l-[#D46A4E]', 'border-l-[#2F6F6D]', 'border-l-[#1E1D1A]'];
+          const badgeColors = ['bg-[#D46A4E] text-white', 'bg-[#2F6F6D] text-white', 'bg-tinta text-arena'];
+          steps.forEach((st, sIdx) => {
+            const cardSt = document.createElement('div');
+            cardSt.className = 'rounded-md bg-blanco border border-borde-suave border-l-4 ' + (stepAccents[sIdx % 3]) + ' p-3 flex flex-col gap-1.5 shadow-[0_1px_2px_rgba(20,20,18,0.04)]';
+            const topRow = document.createElement('div');
+            topRow.className = 'flex items-center gap-2';
+            const numBadge = document.createElement('span');
+            numBadge.className = 'w-5 h-5 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-bold shrink-0 ' + (badgeColors[sIdx % 3]);
+            numBadge.textContent = String(sIdx + 1);
+            const stTitle = document.createElement('span');
+            stTitle.className = 'font-label text-[11px] uppercase tracking-wider font-semibold text-tinta';
+            stTitle.textContent = 'Paso ' + (sIdx + 1);
+            topRow.append(numBadge, stTitle);
+
+            const stBody = document.createElement('p');
+            stBody.className = 'font-body text-xs text-tinta-suave leading-snug';
+            stBody.textContent = st.replace(/^\d+\.\s*/, '');
+            cardSt.append(topRow, stBody);
+            stepGrid.appendChild(cardSt);
+          });
+          detalles.appendChild(stepGrid);
+
+          // Mapa visual de conceptos y detalles clave aplicados a este ejercicio
+          const stripHtml = (v) => String(v || '').replace(/<[^>]+>/g, '').trim();
+          const rowCols = (r) => Array.isArray(r) ? r.map(stripHtml) : [stripHtml(r && r.person), stripHtml(r && r.form), stripHtml(r && r.example)];
+          const allRows = (curCls && curCls.grammarSection && Array.isArray(curCls.grammarSection.rows))
+            ? curCls.grammarSection.rows
+            : [];
+          let candidateRows = allRows;
+          if (allRows.length > 12) {
+            const kw = nomStr.includes('inform') ? /osi|tcp|sql|acid|3fn|ens|cifr|cpu|vlan|http/i
+              : (nomStr.includes('derecho') ? /ce|lpac|lfep|rgpd|ley|secreto|plazo|recurso|contrato/i
+              : (nomStr.includes('demograf') || nomStr.includes('cuentas') ? /pib|vab|leontief|sec|laspeyres|paasche|lexis|tasa|mortalidad|fecundidad/i
+              : null));
+            if (kw) {
+              const matched = allRows.filter(r => kw.test(rowCols(r).join(' ')));
+              if (matched.length >= 2) candidateRows = matched;
+            }
+          }
+
+          const detailRows = candidateRows.slice(0, 4);
+          if (detailRows.length > 0) {
+            const mapWrap = document.createElement('div');
+            mapWrap.className = 'mt-3 pt-3 border-t border-borde-suave flex flex-col gap-2';
+            const mapHeader = document.createElement('div');
+            mapHeader.className = 'flex items-center justify-between';
+            const mapTitle = document.createElement('span');
+            mapTitle.className = 'font-mono text-[10px] uppercase tracking-wider font-semibold text-tinta-suave';
+            mapTitle.textContent = '🧩 Conceptos y detalles clave para resolverlo';
+            mapHeader.appendChild(mapTitle);
+            mapWrap.appendChild(mapHeader);
+
+            const mapGrid = document.createElement('div');
+            mapGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+            detailRows.forEach((row) => {
+              const cols = rowCols(row);
+              const c0 = cols[0] || '';
+              const c1 = cols[1] || '';
+              const c2 = cols[2] || '';
+              const itemCard = document.createElement('div');
+              itemCard.className = 'rounded-md bg-blanco border border-borde-suave p-2.5 flex flex-col gap-1';
+              const tag = document.createElement('div');
+              tag.className = 'font-label text-xs font-semibold text-tinta';
+              tag.textContent = c0.length > 64 ? c0.slice(0, 61) + '…' : c0;
+              itemCard.appendChild(tag);
+              if (c1) {
+                const ruleEl = document.createElement('div');
+                ruleEl.className = 'font-body text-[11px] text-tinta-suave leading-snug';
+                ruleEl.textContent = c1.length > 120 ? c1.slice(0, 117) + '…' : c1;
+                itemCard.appendChild(ruleEl);
+              }
+              if (c2) {
+                const exEl = document.createElement('div');
+                exEl.className = 'font-mono text-[10px] text-tinta-suave bg-marfil rounded px-1.5 py-1 mt-0.5';
+                exEl.textContent = '↳ ' + (c2.length > 90 ? c2.slice(0, 87) + '…' : c2);
+                itemCard.appendChild(exEl);
+              }
+              mapGrid.appendChild(itemCard);
+            });
+            mapWrap.appendChild(mapGrid);
+            detalles.appendChild(mapWrap);
+          }
+
+          // Callout con detalle decisivo de examen
+          if (curCls && curCls.explanation) {
+            const expObj = curCls.explanation;
+            const reglaTxt = stripHtml(expObj.formulaRight || expObj.culturalExample || (expObj.formulaSub && expObj.formulaSub.es) || '');
+            if (reglaTxt) {
+              const callout = document.createElement('div');
+              callout.className = 'mt-2.5 rounded-md border border-[#D46A4E]/40 bg-[#D46A4E]/10 px-3 py-2 text-xs font-body text-tinta leading-snug';
+              callout.textContent = '⚡ Detalle decisivo: ' + (reglaTxt.length > 190 ? reglaTxt.slice(0, 187) + '…' : reglaTxt);
+              detalles.appendChild(callout);
+            }
+          }
+
+          card.appendChild(detalles);
+        })();
 
         let lastActiveInput = null;
 
@@ -30623,8 +30844,7 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
     </div>
     <div id="mega-timer-list" hidden class="mega-timer-list"></div>
     <div class="mega-timer-actions">
-      <button id="mega-timer-podcast-btn" type="button" class="exp-vlab-btn">🎙️ Podcast</button>
-      <button id="mega-timer-summary-btn" type="button" class="exp-vlab-btn">📊 Resumen</button>
+      <button id="mega-timer-summary-btn" type="button" class="exp-vlab-btn">📊 Resumen final</button>
       <button id="mega-timer-export-btn" type="button" class="exp-vlab-btn">📋 Exportar</button>
     </div>
   </aside>
@@ -32797,15 +33017,22 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
     const dedupGramRows = [];
     const dedupFlashcards = [];
     const dedupErrors = [];
+    const allModelParagraphs = [];
+    const allReadingParagraphs = [];
+    const allReadingQuestions = [];
+    const allVerbRows = [];
+    const allOpenTurns = [];
+    const allRoleLines = [];
+    const allFormulaChips = [];
+    const allMarkers = [];
 
     allClasses.forEach((c) => {
       const tag = '[Cl.' + c.num + '] ';
       const bucket = c.arc.startsWith('tema') ? 'info' : (c.arc.startsWith('der') ? 'der' : 'demcn');
 
-      // 1. Selects (1-2 unique per class) -> shape: { before, after, opciones, correcta, en }
-      let selCount = 0;
+      // 1. ALL unique Selects
       (c.selects || []).forEach((s) => {
-        if (selCount < 2 && takeUnique(s.answer + ' ' + s.before)) {
+        if (takeUnique('sel_' + s.answer + ' ' + s.before)) {
           dedupSelects[bucket].push({
             id: 'mb_' + s.id,
             before: tag + s.before,
@@ -32815,14 +33042,12 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
             en: s.en || '',
             fr: s.fr || ''
           });
-          selCount++;
         }
       });
 
-      // 2. Gaps (1 unique per class, never repeating same answer as selects) -> shape: { antes, despues, correcta, width, en }
-      let gapCount = 0;
+      // 2. ALL unique Gaps (never repeating same question as selects)
       (c.gaps || []).forEach((g) => {
-        if (gapCount < 1 && takeUnique(g.answer + ' ' + g.before)) {
+        if (takeUnique('gap_' + g.answer + ' ' + g.before)) {
           dedupGaps.push({
             id: 'mb_' + g.id,
             antes: tag + g.before,
@@ -32832,33 +33057,32 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
             fr: g.fr || '',
             width: g.width || '7em'
           });
-          gapCount++;
         }
       });
 
-      // 3. Pairs (1 unique per class)
-      let pairCount = 0;
+      // 3. ALL unique Pairs
       (c.pairs || []).forEach((p) => {
-        if (pairCount < 1 && takeUnique(p.left)) {
+        if (takeUnique('pair_' + p.left + ' ' + p.right)) {
           dedupPairs.push({ left: tag + p.left, right: p.right });
-          pairCount++;
         }
       });
 
-      // 4. Sort items (1 unique per class, mapped to 4 macro-buckets)
+      // 4. ALL unique Sort items (mapped to 4 macro-buckets)
       const macroBucketIdx = c.arc.startsWith('tema') ? 0 : (c.arc.startsWith('der') ? 1 : (c.arc.startsWith('dem') ? 2 : 3));
-      const firstSort = (c.sort && c.sort.items && c.sort.items[0]);
-      if (firstSort && takeUnique('sort_' + firstSort.text)) {
-        dedupSort.push({ texto: tag + firstSort.text, bucketIdx: macroBucketIdx });
-      }
+      (c.sort && c.sort.items || []).forEach((it) => {
+        if (takeUnique('sort_' + it.text)) {
+          dedupSort.push({ texto: tag + it.text, bucketIdx: macroBucketIdx });
+        }
+      });
 
-      // 5. Order (1 every 2 classes)
-      const firstOrd = (c.order && c.order[0]);
-      if (firstOrd && dedupOrder.length < 18 && takeUnique('ord_' + firstOrd.ok)) {
-        dedupOrder.push({ piezas: firstOrd.pieces, correcta: firstOrd.ok, en: firstOrd.en || '' });
-      }
+      // 5. ALL unique Order items
+      (c.order || []).forEach((ord) => {
+        if (takeUnique('ord_' + ord.ok)) {
+          dedupOrder.push({ piezas: ord.pieces, correcta: ord.ok, en: ord.en || '' });
+        }
+      });
 
-      // 6. Correction traps (from explanation.formulaWrong/Right) -> shape: { mala, solucion, en }
+      // 6. ALL unique Correction traps (from formulaWrong/Right + interferenceWrong/Right)
       if (c.explanation && c.explanation.formulaWrong && c.explanation.formulaRight && takeUnique('corr_' + c.explanation.formulaRight)) {
         dedupCorr.push({
           mala: tag + c.explanation.formulaWrong,
@@ -32866,10 +33090,23 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
           en: c.explanation.formulaRule || ''
         });
       }
+      if (c.explanation && c.explanation.interferenceWrong && c.explanation.interferenceRight) {
+        const wParts = c.explanation.interferenceWrong.split('/').map(s => s.trim());
+        const rParts = c.explanation.interferenceRight.split('/').map(s => s.trim());
+        wParts.forEach((wp, idx) => {
+          if (rParts[idx] && takeUnique('corr_int_' + rParts[idx])) {
+            dedupCorr.push({
+              mala: tag + wp,
+              solucion: rParts[idx],
+              en: c.explanation.interferenceNote || ''
+            });
+          }
+        });
+      }
 
-      // 7. Grammar rows (deduplicated)
+      // 7. ALL unique Grammar rows
       if (c.grammarSection && Array.isArray(c.grammarSection.rows)) {
-        c.grammarSection.rows.slice(0, 2).forEach((r) => {
+        c.grammarSection.rows.forEach((r) => {
           if (takeUnique('gram_' + r.person + '_' + r.form)) {
             dedupGramRows.push({
               person: tag + r.person,
@@ -32882,33 +33119,75 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
         });
       }
 
-      // 8. Flashcards (1 per class)
-      if (c.flashcards && c.flashcards[0] && takeUnique('fc_' + c.flashcards[0].es)) {
-        const fc = c.flashcards[0];
-        dedupFlashcards.push({
-          id: 'mb_' + fc.id,
-          kind: fc.kind || 'vocab',
-          es: tag + fc.es,
-          en: fc.en || '',
-          fr: fc.fr || '',
-          example: fc.example || '',
-          exampleEn: fc.exampleEn || '',
-          exampleFr: fc.exampleFr || ''
-        });
+      // 8. ALL unique Flashcards
+      (c.flashcards || []).forEach((fc) => {
+        if (takeUnique('fc_' + fc.es)) {
+          dedupFlashcards.push({
+            id: 'mb_' + fc.id,
+            kind: fc.kind || 'vocab',
+            es: tag + fc.es,
+            en: fc.en || '',
+            fr: fc.fr || '',
+            example: fc.example || '',
+            exampleEn: fc.exampleEn || '',
+            exampleFr: fc.exampleFr || ''
+          });
+        }
+      });
+
+      if (c.explanation && c.explanation.interferenceWrong) {
+        dedupErrors.push({ wrong: tag + c.explanation.interferenceWrong, right: c.explanation.interferenceRight });
       }
 
-      if (c.explanation && c.explanation.interferenceWrong && dedupErrors.length < 24) {
-        dedupErrors.push({ wrong: tag + c.explanation.interferenceWrong, right: c.explanation.interferenceRight });
+      // 9. ALL explanations, model texts, readings, verb tables & dialogues
+      if (c.explanation) {
+        (c.explanation.formulaChips || []).forEach(ch => { if (takeUnique('chip_' + ch)) allFormulaChips.push(ch); });
+        (c.explanation.markers || []).forEach(mk => { if (takeUnique('mk_' + mk)) allMarkers.push(mk); });
+        const expLine = '[[m:' + tag + (c.shortTitle || c.title) + ':]] ' + (c.grammar || '') +
+          (c.explanation.formulaRule ? ' ' + c.explanation.formulaRule : '') +
+          (c.explanation.markersNote ? ' ' + c.explanation.markersNote : '') +
+          (c.explanation.culturalNote ? ' ' + c.explanation.culturalNote : '');
+        allModelParagraphs.push(expLine);
+      }
+      if (c.modelText && Array.isArray(c.modelText.paragraphs)) {
+        c.modelText.paragraphs.forEach(p => {
+          if (takeUnique('mod_' + p)) allModelParagraphs.push(tag + p);
+        });
+      }
+      if (c.reading && Array.isArray(c.reading.paragraphs)) {
+        c.reading.paragraphs.forEach(p => {
+          if (takeUnique('read_' + p)) allReadingParagraphs.push(tag + p);
+        });
+        (c.reading.questions || []).forEach(q => {
+          if (takeUnique('rq_' + q.q)) allReadingQuestions.push({ q: tag + q.q, a: q.a });
+        });
+      }
+      if (c.verbTables && Array.isArray(c.verbTables.verbs)) {
+        c.verbTables.verbs.forEach(v => {
+          if (takeUnique('vt_' + v.infinitive + '_' + v.meaning)) {
+            allVerbRows.push({ infinitive: tag + v.infinitive, meaning: v.meaning, forms: v.forms });
+          }
+        });
+      }
+      if (c.openDialogue && Array.isArray(c.openDialogue.turns)) {
+        c.openDialogue.turns.forEach(t => {
+          if (takeUnique('od_' + t.say)) allOpenTurns.push({ ...t, say: tag + t.say });
+        });
+      }
+      if (c.rolePlay && Array.isArray(c.rolePlay.lines)) {
+        c.rolePlay.lines.forEach(l => {
+          if (takeUnique('rp_' + l.text)) allRoleLines.push({ ...l, speaker: tag + l.speaker });
+        });
       }
     });
 
     const megaClass = {
       num: 'MB',
       arc: 'tema1',
-      shortTitle: 'Mega-Breve · 56 en 1',
-      title: 'Clase Única Mega-Breve · Las 56 Clases Concentradas',
-      grammar: 'Síntesis integral sin repeticiones: Informática (T1–T4), Derecho (D1–D4), Demografía (I–II) y Cuentas Nacionales (I–II).',
-      continuityFrom: 'Modo intensivo de repaso global: cada concepto aparece una única vez y el cronómetro registra tu tiempo por ejercicio.',
+      shortTitle: 'Mega-Breve · 56 en 1 (Completo)',
+      title: 'Clase Única Mega-Breve · Todo el Contenido de las 56 Clases',
+      grammar: 'Contenido íntegro de las 56 clases sin repeticiones: Informática (T1–T4), Derecho (D1–D4), Demografía (I–II) y Cuentas Nacionales (I–II).',
+      continuityFrom: 'Modo intensivo integral: incluye todas las explicaciones, tablas, tarjetas, lecturas y ejercicios únicos de las 56 clases.',
       gaps: dedupGaps,
       selects: [...dedupSelects.info, ...dedupSelects.der, ...dedupSelects.demcn],
       order: dedupOrder,
@@ -32918,32 +33197,29 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
         items: dedupSort.map((s, i) => ({ id: 'mb_s' + i, text: s.texto, bucketIdx: s.bucketIdx }))
       },
       rolePlay: {
-        title: 'Defensa oral exprés · 4 Bloques INE A1',
-        subtitle: 'Sintetiza la respuesta técnica exacta como ante el tribunal.',
-        lines: [
-          { speaker: 'Tribunal', text: 'Resume la diferencia entre independencia lógica/física en ANSI-SPARC y los 4 niveles de aislamiento ACID.', en: '', fr: '' },
-          { speaker: 'Tribunal', text: 'Explica el secreto estadístico (LFEP), el diagrama de Lexis y la secuencia B.1g → B.9 en SEC 2010.', en: '', fr: '' }
-        ]
+        title: 'Defensa oral completa · 56 Clases INE A1',
+        subtitle: 'Todas las intervenciones del tribunal de las 56 clases.',
+        lines: allRoleLines
       },
       patternSentence: {
-        es: 'Todo el temario CSE · INE A1 concentrado en una sola sesión cronometrada y sin repeticiones.',
+        es: 'Todo el temario CSE · INE A1 (56 clases completas) concentrado en una sola sesión cronometrada y sin repeticiones.',
         en: 'All 56 classes concentrated into a single timed session.',
         fr: 'All 56 classes concentrated.'
       },
       explanation: {
         schema: [
-          { top: 'Informática', bottom: 'Binario · HW · SO · BD', active: true },
-          { top: 'Derecho', bottom: 'CE · Admin · LFEP · ENS', active: false },
-          { top: 'Demografía', bottom: 'Lexis · Chiang · Pirámide', active: false },
-          { top: 'Cuentas Nac.', bottom: 'PIB · B.9 · Leontief', active: false }
+          { top: 'Informática', bottom: 'T1–T4 (Clases 01–16)', active: true },
+          { top: 'Derecho', bottom: 'D1–D4 (Clases 17–30)', active: false },
+          { top: 'Demografía', bottom: 'Dem I–II (Clases 31–38)', active: false },
+          { top: 'Cuentas Nac.', bottom: 'CN I–II (Clases 39–56)', active: false }
         ],
-        formulaChips: ['2ⁿ valores', 'AMAT = h·t_c+(1-h)·t_m', 'ACID', 'Art. 167/168 CE', 'LFEP 12/1989', 'SMR = D_obs/D_esp', 'X = (I−A)⁻¹Y', 'B.1g → B.9'],
-        formulaRule: 'Esta clase única concentra los conceptos únicos de las 56 clases sin duplicarlos entre ejercicios.',
+        formulaChips: allFormulaChips,
+        formulaRule: 'Incluye el 100% de las explicaciones, fórmulas, normas y ejercicios únicos de las 56 clases sin duplicarlos.',
         formulaWrong: 'Repasar por separado conceptos ya dominados',
-        formulaRight: 'Una sola pasada cronometrada ejercicio a ejercicio',
+        formulaRight: 'Una sola pasada completa cronometrada ejercicio a ejercicio',
         formulaSub: { en: '', fr: '' },
-        markers: ['Informática', 'Derecho', 'Demografía', 'Cuentas Nacionales', 'Sin repeticiones'],
-        markersNote: 'Usa el buscador de la tabla normativa y técnica para saltar a cualquier artículo, fórmula o comando.',
+        markers: allMarkers,
+        markersNote: 'Usa el buscador de la tabla normativa y técnica para saltar a cualquier artículo, fórmula o comando de las 56 clases.',
         markersSub: { en: '', fr: '' },
         interferenceWrong: 'Confundir conceptos repetidos en distintos temas',
         interferenceRight: 'Cada ítem indica su clase de origen [Cl.XX]',
@@ -32958,8 +33234,8 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
         col2: 'Fórmula / Norma',
         col3: 'Aplicación / Clave',
         rows: dedupGramRows,
-        leftBox: { title: 'Cobertura del modo Mega-Breve', en: '', fr: '', lines: ['56 clases concentradas en una única sesión.', 'Cada concepto aparece en un único ejercicio sin repeticiones.'] },
-        rightBox: { title: 'Uso del cronómetro', en: '', fr: '', lines: ['El reloj cambia automáticamente al ejercicio en el que haces clic o escribes.', 'Abre «Desglose» para ver los segundos dedicados a cada bloque.'] }
+        leftBox: { title: 'Cobertura total (56 clases)', en: '', fr: '', lines: ['Incluye todas las filas normativas y técnicas únicas de las 56 clases.', 'Cada ítem conserva su etiqueta [Cl.XX] de origen.'] },
+        rightBox: { title: 'Uso del cronómetro', en: '', fr: '', lines: ['El reloj cambia automáticamente al ejercicio en el que haces clic o escribes.', 'Abre «Desglose» o «Resumen final» para ver los segundos dedicados a cada bloque.'] }
       },
       branchingDialogue: {
         title: 'Supuesto exprés multidisciplinar',
@@ -32977,40 +33253,27 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
         }
       },
       openDialogue: {
-        title: 'Síntesis rápida',
+        title: 'Síntesis completa de las 56 clases',
         interlocutor: 'Preparador',
-        turns: [{ say: 'Cita un principio clave de cada uno de los 4 grandes bloques (Informática, Derecho, Demografía, CN).', hint: 'ACID / LFEP / Lexis / SEC 2010', sampleAnswer: 'ACID en BD, secreto estadístico en LFEP 12/1989, diagrama de Lexis en Demografía y cascada B.1g→B.9 en SEC 2010.', keywords: ['ACID', 'LFEP', 'Lexis', 'B.9'] }]
+        turns: allOpenTurns
       },
       flashcards: dedupFlashcards,
       verbTables: {
-        tense: 'Resumen 12 Bloques',
-        note: 'Una referencia rápida por cada bloque temático del curso.',
-        verbs: [
-          { infinitive: 'Informática', meaning: 'T1–T4', forms: ['SI vs IEC', 'Von Neumann', 'FIFO/SJF/RR', 'ANSI-SPARC', 'ACID'] },
-          { infinitive: 'Derecho', meaning: 'D1–D4', forms: ['CE 167/168', 'LPAC 3/6m', 'LFEP 4 años', 'RGPD 72h', 'ENS D-A-I-C-T'] },
-          { infinitive: 'Demografía y CN', meaning: 'Dem & CN', forms: ['Lexis', 'Chiang eₓ', 'SMR', 'PIB 3 ópticas', 'B.1g → B.9', 'Leontief'] }
-        ]
+        tense: 'Síntesis completa · 56 Clases',
+        note: 'Todas las tablas de referencia rápida de las 56 clases.',
+        verbs: allVerbRows
       },
       modelText: {
-        paragraphs: [
-          '[[m:Informática (T1–T4):]] representación binaria y IEEE 754, ciclo de Von Neumann y caché AMAT, planificación CPU y paginación TLB, y SGBD con arquitectura ANSI-SPARC y transacciones ACID.',
-          '[[u:Derecho (D1–D4):]] Constitución de 1978, LPAC/TREBEP/PGE, Ley 12/1989 (LFEP) y RGPD, e Igualdad, Transparencia y ENS/ENI.',
-          '[[m:Demografía y Cuentas Nacionales:]] diagrama de Lexis, tabla de vida y estandarización, pirámides y ecuación compensadora, y SEC 2010 (3 ópticas del PIB, cascada B.9 e Input-Output).'
-        ],
+        paragraphs: allModelParagraphs,
         en: '', fr: '',
-        fijate: 'Cada ejercicio de esta clase única agrupa ítems únicos de las 56 clases sin repetirlos.',
+        fijate: 'Recorre aquí todas las explicaciones y textos modelo de las 56 clases sin repeticiones.',
         fijateEn: '', fijateFr: ''
       },
       reading: {
-        title: 'Mapa global del temario CSE · INE A1',
-        paragraphs: [
-          'La preparación del Cuerpo Superior de Estadísticos del Estado integra fundamentos informáticos, marco jurídico-estadístico, análisis demográfico y contabilidad nacional SEC 2010.',
-          'En este modo Mega-Breve recorres todo el contenido en una única sesión cronometrada.'
-        ],
-        pills: ['56 clases', 'Sin repeticiones', 'Cronómetro por ejercicio'],
-        questions: [
-          { q: '¿Qué evita este modo respecto al repaso tradicional?', a: 'Evita repetir el mismo concepto en múltiples ejercicios distintos.' }
-        ]
+        title: 'Compendio completo de lecturas · 56 Clases CSE INE A1',
+        paragraphs: allReadingParagraphs,
+        pills: ['56 clases completas', 'Sin repeticiones', 'Cronómetro por ejercicio'],
+        questions: allReadingQuestions
       },
       palabrasClave: []
     };
@@ -33354,339 +33617,62 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
       });
     }
 
-    // ── Podcast Mega-Breve estilo Gemini Notebook (2 voces naturales) ──
-    const podState = {
-      episodes: [],
-      epIdx: 0,
-      lineIdx: 0,
-      playing: false,
-      paused: false,
-      voices: [],
-      voiceA: null,
-      voiceB: null
-    };
+    let activeMegaFilter = 'all';
 
-    function cleanSpeech(s) {
-      return String(s || '')
-        .replace(/\[\[m:|\]\]|\[\[u:/g, '')
-        .replace(/\[Cl\.([^\]]+)\]/g, 'Clase $1.')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
+    function applyMegaFilter(filterKey) {
+      if (!megaBreveActive || !window.__hubBridge) return;
+      activeMegaFilter = filterKey || 'all';
+      const allCls = window.__hubBridge.getAllClasses();
+      const filteredCls = activeMegaFilter === 'all'
+        ? allCls
+        : allCls.filter(c => c.arc && c.arc.startsWith(activeMegaFilter));
+      const bundle = buildMegaBreveBundle(filteredCls);
+      window.__hubBridge.activateMega(bundle.megaClass, bundle.megaEjercicios);
+      timerState.names = bundle.megaEjercicios.map(e => e.nombre);
+      timerState.activeEj = 0;
+      timerState.touched = new Set([0]);
+      ensureBottomMegaActions();
+      updateTimerUI();
 
-    function buildPodcastEpisodes(allClasses, megaClass, megaEjercicios) {
-      const eps = [];
-      const addClassGroup = (title, filterFn, intro) => {
-        const lines = [
-          { spk: 'A', text: 'Bienvenidos a este episodio de Mega-Breve: ' + title + '.' },
-          { spk: 'B', text: intro }
-        ];
-        allClasses.filter(filterFn).forEach((c, idx) => {
-          const host = idx % 2 === 0 ? 'A' : 'B';
-          const other = host === 'A' ? 'B' : 'A';
-          const exp = c.explanation || {};
-          lines.push({
-            spk: host,
-            text: 'Clase ' + c.num + ', ' + cleanSpeech(c.shortTitle || c.title) + '. ' + cleanSpeech(c.grammar)
-          });
-          const detail = [exp.formulaRule, exp.markersNote, exp.culturalNote].filter(Boolean).map(cleanSpeech).join(' ');
-          if (detail) {
-            lines.push({ spk: other, text: detail });
-          }
+      const filterBar = document.getElementById('mega-block-filter');
+      const statusEl = document.getElementById('mega-filter-status');
+      if (filterBar) {
+        filterBar.hidden = false;
+        filterBar.querySelectorAll('[data-mb-filter]').forEach(b => {
+          const isCur = b.getAttribute('data-mb-filter') === activeMegaFilter;
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-pressed', String(isCur));
         });
-        eps.push({ title, lines });
-      };
-
-      addClassGroup(
-        'Ep. 1 · Explicaciones Informática (T1–T4)',
-        c => c.arc.startsWith('tema'),
-        'Vamos a recorrer casi literalmente las claves de representación binaria, arquitectura, sistemas operativos y bases de datos.'
-      );
-      addClassGroup(
-        'Ep. 2 · Explicaciones Derecho y Estadística (D1–D4)',
-        c => c.arc.startsWith('der'),
-        'Repasamos ahora la Constitución, procedimiento administrativo, Ley de la Función Estadística Pública, RGPD y Esquema Nacional de Seguridad.'
-      );
-      addClassGroup(
-        'Ep. 3 · Explicaciones Demografía y Cuentas Nacionales',
-        c => c.arc.startsWith('dem') || c.arc.startsWith('cn'),
-        'Cerramos la teoría con Lexis, tablas de vida, pirámides, las tres ópticas del PIB, la cascada B.9 y el modelo Input-Output de Leontief.'
-      );
-
-      // Ep. 4 · Esquema normativo y técnico
-      const gramLines = [
-        { spk: 'A', text: 'Episodio 4: Esquema normativo y técnico consolidado de las 56 clases.' },
-        { spk: 'B', text: 'Leemos las referencias exactas, fórmulas y normas clave de la tabla.' }
-      ];
-      (megaClass.grammarSection && megaClass.grammarSection.rows || []).slice(0, 40).forEach((r, i) => {
-        gramLines.push({
-          spk: i % 2 === 0 ? 'A' : 'B',
-          text: cleanSpeech(r.person) + ': ' + cleanSpeech(r.form) + '. Clave de aplicación: ' + cleanSpeech(r.example)
-        });
-      });
-      eps.push({ title: 'Ep. 4 · Esquema normativo y técnico', lines: gramLines });
-
-      // Ep. 5..13 · Cómo solucionar cada uno de los 9 bloques de ejercicios
-      const howToById = {
-        seleccion: 'Para resolver este test único, lee primero el enunciado completo, descarta las opciones que mezclan plazos o conceptos de otro bloque y verifica la palabra clave exacta.',
-        huecos: 'En los huecos de cifras y fórmulas, fija primero la unidad o el artículo de referencia y escribe el dato exacto sin aproximaciones.',
-        emparejar: 'Para emparejar columnas con rapidez, une primero los acrónimos o leyes inequívocas y deja para el final los conceptos próximos por descarte.',
-        clasificar: 'Al clasificar en los 4 macrobloques, identifica si el término pertenece a sistemas/BD, marco jurídico, dinámica poblacional o contabilidad SEC 2010.',
-        correccion: 'En las trampas de examen OEP, detecta el verbo o la cifra alterada respecto a la norma literal y sustitúyela por la formulación exacta.',
-        ordenar: 'Para ordenar definiciones esenciales, coloca primero el sujeto o concepto definido, después el verbo técnico y cierra con la condición o excepción legal.',
-        ramificado: 'En el supuesto transversal final, comprueba todas las condiciones acumulativas antes de elegir la rama de respuesta.'
-      };
-
-      (megaEjercicios || []).forEach((ej, idx) => {
-        const epNum = idx + 5;
-        const lines = [
-          { spk: 'A', text: 'Episodio ' + epNum + ': Cómo solucionar el bloque ' + cleanSpeech(ej.nombre) + '.' },
-          { spk: 'B', text: (howToById[ej.id] || '') + ' ' + cleanSpeech(ej.indicacion) }
-        ];
-        (ej.frases || []).slice(0, 18).forEach((f, fIdx) => {
-          const spk = fIdx % 2 === 0 ? 'A' : 'B';
-          if (ej.id === 'seleccion') {
-            lines.push({ spk, text: cleanSpeech(f.before) + ' espacio ' + cleanSpeech(f.after) + ' Solución correcta: ' + cleanSpeech(f.correcta) + '.' });
-          } else if (ej.id === 'huecos') {
-            lines.push({ spk, text: cleanSpeech(f.antes) + ' hueco ' + cleanSpeech(f.despues) + ' Dato exacto: ' + cleanSpeech(f.correcta) + '.' });
-          } else if (ej.id === 'emparejar' && Array.isArray(f.pares)) {
-            f.pares.forEach(p => {
-              lines.push({ spk, text: cleanSpeech(p[0]) + ' se empareja con: ' + cleanSpeech(p[1]) + '.' });
-            });
-          } else if (ej.id === 'clasificar' && Array.isArray(f.items)) {
-            f.items.slice(0, 16).forEach((it, ii) => {
-              lines.push({ spk: ii % 2 === 0 ? 'A' : 'B', text: cleanSpeech(it.texto) + ' va en el bloque ' + cleanSpeech(f.buckets[it.bucketIdx]) + '.' });
-            });
-          } else if (ej.id === 'correccion') {
-            lines.push({ spk, text: 'Trampa habitual: ' + cleanSpeech(f.mala) + '. Formulación correcta: ' + cleanSpeech(f.solucion) + '.' });
-          } else if (ej.id === 'ordenar') {
-            lines.push({ spk, text: 'Definición ordenada: ' + cleanSpeech(f.correcta) + '.' });
-          } else if (ej.id === 'ramificado' && f.nodes && f.nodes.start) {
-            lines.push({ spk: 'A', text: 'Pregunta del tribunal: ' + cleanSpeech(f.nodes.start.prompt) });
-            const okChoice = (f.nodes.start.choices || []).find(ch => ch.ok);
-            if (okChoice) lines.push({ spk: 'B', text: 'Respuesta correcta: ' + cleanSpeech(okChoice.text) + '. ' + cleanSpeech(okChoice.feedback) });
-          }
-        });
-        eps.push({ title: 'Ep. ' + epNum + ' · ' + cleanSpeech(ej.nombre), lines });
-      });
-      return eps;
-    }
-
-    function rankSpanishVoices() {
-      if (!('speechSynthesis' in window)) return [];
-      const all = window.speechSynthesis.getVoices() || [];
-      const es = all.filter(v => /^es/i.test(v.lang));
-      const pool = es.length ? es : all;
-      const score = (v) => {
-        let s = 0;
-        if (/es-ES/i.test(v.lang)) s += 30;
-        if (/natural|online|neural|google|microsoft|apple|siri|premium/i.test(v.name)) s += 40;
-        if (/helena|elvira|laura|monica|paulina|alvaro|jorge|diego/i.test(v.name)) s += 15;
-        return s;
-      };
-      return pool.slice().sort((a, b) => score(b) - score(a));
-    }
-
-    function populatePodcastVoices() {
-      const selA = document.getElementById('mega-pod-voice-a');
-      const selB = document.getElementById('mega-pod-voice-b');
-      if (!selA || !selB) return;
-      const voices = rankSpanishVoices();
-      podState.voices = voices;
-      if (!voices.length) {
-        selA.innerHTML = '<option value="">Voz del sistema (A)</option>';
-        selB.innerHTML = '<option value="">Voz del sistema (B)</option>';
-        podState.voiceA = null;
-        podState.voiceB = null;
-        return;
       }
-      const opts = voices.map((v, i) => '<option value="' + i + '">' + esc(v.name + ' (' + v.lang + ')') + '</option>').join('');
-      selA.innerHTML = opts;
-      selB.innerHTML = opts;
-      selA.selectedIndex = 0;
-      selB.selectedIndex = voices.length > 1 ? 1 : 0;
-      podState.voiceA = voices[0] || null;
-      podState.voiceB = voices[voices.length > 1 ? 1 : 0] || voices[0] || null;
-    }
-
-    function renderPodcastTranscript() {
-      const box = document.getElementById('mega-pod-transcript');
-      const ep = podState.episodes[podState.epIdx];
-      if (!box || !ep) return;
-      box.innerHTML = ep.lines.map((ln, i) => {
-        const isA = ln.spk === 'A';
-        const cur = i === podState.lineIdx && (podState.playing || podState.paused);
-        return '<div class="mega-pod-line ' + (cur ? 'is-speaking' : '') + '" data-pod-line="' + i + '">' +
-          '<span class="mega-pod-spk ' + (isA ? 'is-a' : 'is-b') + '">' + (isA ? '🎙️ Laura' : '🎧 Carlos') + '</span>' +
-          '<span>' + esc(ln.text) + '</span>' +
-        '</div>';
-      }).join('');
-      const activeEl = box.querySelector('.mega-pod-line.is-speaking');
-      if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      box.querySelectorAll('[data-pod-line]').forEach(el => {
-        el.onclick = () => {
-          podState.lineIdx = +el.getAttribute('data-pod-line');
-          podState.playing = true;
-          podState.paused = false;
-          speakCurrentPodcastLine();
+      if (statusEl) {
+        const labels = {
+          all: 'Mostrando las 56 clases completas',
+          tema: 'Filtrado: Informática T1–T4 (' + filteredCls.length + ' clases)',
+          der: 'Filtrado: Derecho y Estadística D1–D4 (' + filteredCls.length + ' clases)',
+          dem: 'Filtrado: Demografía I–II (' + filteredCls.length + ' clases)',
+          cn: 'Filtrado: Cuentas Nacionales I–II (' + filteredCls.length + ' clases)'
         };
+        statusEl.textContent = labels[activeMegaFilter] || labels.all;
+      }
+    }
+
+    const filterBarEl = document.getElementById('mega-block-filter');
+    if (filterBarEl) {
+      filterBarEl.querySelectorAll('[data-mb-filter]').forEach(btn => {
+        btn.onclick = () => applyMegaFilter(btn.getAttribute('data-mb-filter'));
       });
-    }
-
-    function updatePodcastStatus(txt) {
-      const st = document.getElementById('mega-pod-status');
-      const playBtn = document.getElementById('mega-pod-play');
-      if (st) st.textContent = txt;
-      if (playBtn) {
-        playBtn.textContent = podState.playing && !podState.paused ? '⏸ Pausar' : (podState.paused ? '▶ Reanudar' : '▶ Escuchar');
+      const resetAllBtn = document.getElementById('mega-reset-all-btn');
+      if (resetAllBtn) {
+        resetAllBtn.onclick = () => {
+          const inp = document.getElementById('gram-search-input');
+          if (inp) inp.value = '';
+          if (activeMegaFilter !== 'all') {
+            applyMegaFilter('all');
+          }
+          if (window.applyGramSearchFilter) window.applyGramSearchFilter();
+        };
       }
     }
-
-    function speakCurrentPodcastLine() {
-      const ep = podState.episodes[podState.epIdx];
-      if (!ep || !('speechSynthesis' in window)) {
-        updatePodcastStatus('Sin síntesis de voz');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      if (!podState.playing || podState.paused) return;
-      if (podState.lineIdx >= ep.lines.length) {
-        if (podState.epIdx < podState.episodes.length - 1) {
-          podState.epIdx++;
-          podState.lineIdx = 0;
-          const epSel = document.getElementById('mega-pod-ep');
-          if (epSel) epSel.value = String(podState.epIdx);
-        } else {
-          podState.playing = false;
-          podState.lineIdx = 0;
-          renderPodcastTranscript();
-          updatePodcastStatus('Completado');
-          return;
-        }
-      }
-      const curEp = podState.episodes[podState.epIdx];
-      const ln = curEp.lines[podState.lineIdx];
-      renderPodcastTranscript();
-      updatePodcastStatus('Reproduciendo ' + (podState.lineIdx + 1) + '/' + curEp.lines.length);
-
-      const u = new SpeechSynthesisUtterance(ln.text);
-      const rateEl = document.getElementById('mega-pod-rate');
-      const baseRate = rateEl ? parseFloat(rateEl.value) || 1.05 : 1.05;
-      u.lang = 'es-ES';
-      if (ln.spk === 'A') {
-        if (podState.voiceA) u.voice = podState.voiceA;
-        u.pitch = 1.04;
-        u.rate = baseRate;
-      } else {
-        if (podState.voiceB) u.voice = podState.voiceB;
-        u.pitch = podState.voiceB && podState.voiceB !== podState.voiceA ? 0.98 : 0.90;
-        u.rate = baseRate;
-      }
-      const myEp = podState.epIdx;
-      const myLine = podState.lineIdx;
-      u.onend = () => {
-        if (!podState.playing || podState.paused || podState.epIdx !== myEp || podState.lineIdx !== myLine) return;
-        podState.lineIdx++;
-        speakCurrentPodcastLine();
-      };
-      u.onerror = () => {
-        if (!podState.playing) return;
-        podState.playing = false;
-        updatePodcastStatus('Pausado');
-      };
-      window.speechSynthesis.speak(u);
-    }
-
-    function stopPodcast() {
-      podState.playing = false;
-      podState.paused = false;
-      podState.lineIdx = 0;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      renderPodcastTranscript();
-      updatePodcastStatus('Listo');
-    }
-
-    function initPodcast(allClasses, megaClass, megaEjercicios) {
-      const panel = document.getElementById('mega-podcast-panel');
-      const epSel = document.getElementById('mega-pod-ep');
-      if (!panel || !epSel) return;
-      podState.episodes = buildPodcastEpisodes(allClasses, megaClass, megaEjercicios);
-      podState.epIdx = 0;
-      podState.lineIdx = 0;
-      podState.playing = false;
-      podState.paused = false;
-      epSel.innerHTML = podState.episodes.map((ep, i) => '<option value="' + i + '">' + esc(ep.title) + '</option>').join('');
-      populatePodcastVoices();
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = populatePodcastVoices;
-      }
-      panel.hidden = false;
-      renderPodcastTranscript();
-      updatePodcastStatus('Listo');
-    }
-
-    const podBtn = document.getElementById('mega-timer-podcast-btn');
-    const podEpSel = document.getElementById('mega-pod-ep');
-    const podPlay = document.getElementById('mega-pod-play');
-    const podStop = document.getElementById('mega-pod-stop');
-    const podPrev = document.getElementById('mega-pod-prev');
-    const podNext = document.getElementById('mega-pod-next');
-    const podVoiceA = document.getElementById('mega-pod-voice-a');
-    const podVoiceB = document.getElementById('mega-pod-voice-b');
-
-    if (podBtn) {
-      podBtn.onclick = () => {
-        const panel = document.getElementById('mega-podcast-panel');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-    }
-    if (podEpSel) {
-      podEpSel.onchange = () => {
-        podState.epIdx = parseInt(podEpSel.value, 10) || 0;
-        podState.lineIdx = 0;
-        if (podState.playing) speakCurrentPodcastLine();
-        else renderPodcastTranscript();
-      };
-    }
-    if (podPlay) {
-      podPlay.onclick = () => {
-        if (podState.playing && !podState.paused) {
-          podState.paused = true;
-          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-          updatePodcastStatus('En pausa');
-        } else {
-          podState.playing = true;
-          podState.paused = false;
-          speakCurrentPodcastLine();
-        }
-      };
-    }
-    if (podStop) podStop.onclick = () => stopPodcast();
-    if (podPrev) {
-      podPrev.onclick = () => {
-        if (podState.epIdx > 0) {
-          podState.epIdx--;
-          podState.lineIdx = 0;
-          if (podEpSel) podEpSel.value = String(podState.epIdx);
-          if (podState.playing) speakCurrentPodcastLine();
-          else renderPodcastTranscript();
-        }
-      };
-    }
-    if (podNext) {
-      podNext.onclick = () => {
-        if (podState.epIdx < podState.episodes.length - 1) {
-          podState.epIdx++;
-          podState.lineIdx = 0;
-          if (podEpSel) podEpSel.value = String(podState.epIdx);
-          if (podState.playing) speakCurrentPodcastLine();
-          else renderPodcastTranscript();
-        }
-      };
-    }
-    if (podVoiceA) podVoiceA.onchange = () => { podState.voiceA = podState.voices[+podVoiceA.value] || null; };
-    if (podVoiceB) podVoiceB.onchange = () => { podState.voiceB = podState.voices[+podVoiceB.value] || null; };
 
     function setToggleUI(isMega) {
       if (btnBloques) {
@@ -33702,12 +33688,23 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
     window.enterMegaBreveMode = function () {
       if (!window.__hubBridge) return;
       megaBreveActive = true;
+      activeMegaFilter = 'all';
       setToggleUI(true);
       const allCls = window.__hubBridge.getAllClasses();
       const bundle = buildMegaBreveBundle(allCls);
       window.__hubBridge.activateMega(bundle.megaClass, bundle.megaEjercicios);
       startMegaTimer(bundle.megaEjercicios.map(e => e.nombre));
-      initPodcast(allCls, bundle.megaClass, bundle.megaEjercicios);
+      const fb = document.getElementById('mega-block-filter');
+      if (fb) {
+        fb.hidden = false;
+        fb.querySelectorAll('[data-mb-filter]').forEach(b => {
+          const isCur = b.getAttribute('data-mb-filter') === 'all';
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-pressed', String(isCur));
+        });
+      }
+      const st = document.getElementById('mega-filter-status');
+      if (st) st.textContent = 'Mostrando las 56 clases completas';
     };
 
     window.exitMegaBreveMode = function () {
@@ -33715,9 +33712,8 @@ hueco();arriba();})();</script>  <aside id="mega-timer-bar" hidden aria-label="C
       megaBreveActive = false;
       setToggleUI(false);
       stopMegaTimer();
-      stopPodcast();
-      const panel = document.getElementById('mega-podcast-panel');
-      if (panel) panel.hidden = true;
+      const fb = document.getElementById('mega-block-filter');
+      if (fb) fb.hidden = true;
       window.__hubBridge.restoreNormal();
     };
 
